@@ -11,6 +11,7 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #38bdf8;
+      --purple-neon: #a855f7;
       --border: rgba(255, 255, 255, 0.08);
     }
 
@@ -71,10 +72,35 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
+    /* Cover එකට පහළින් මැද එන Purple Neon Border Profile Photo */
+    .profile-center-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: -12px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .neon-avatar {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 25%;
+      border: 3px solid #c084fc;
+      box-shadow:
+        0 0 12px rgba(168, 85, 247, 0.9),
+        0 0 26px rgba(147, 51, 234, 0.65),
+        0 0 42px rgba(126, 34, 206, 0.35);
+      background-color: var(--card);
+    }
+
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 20px 20px 80px;
     }
 
     header {
@@ -206,6 +232,10 @@
       .top-cover {
         height: 245px;
       }
+      .neon-avatar {
+        width: 124px;
+        height: 124px;
+      }
       header {
         flex-direction: column;
         gap: 12px;
@@ -226,6 +256,11 @@
   </div>
 
   <div class="container">
+    <!-- Cover Photo එකට පහළින් මැද එන Purple Neon Border Profile Photo -->
+    <div class="profile-center-wrap">
+      <img src="5fe114b0c7332d50f68092313a14fb21.jpg" alt="Chanuka Sankalpa" class="neon-avatar" />
+    </div>
+
     <header>
       <div class="brand">chanux<span>.</span></div>
       <nav>
