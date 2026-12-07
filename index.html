@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hashii | Personal Website</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #151b2b, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      margin-bottom: 36px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #061018;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Hashii<span>.</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#work">What I Do</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="about">
+      <span class="tag">Sri Lanka • G.C.E. A/L & Creator</span>
+      <h1>Welcome, I'm Chanuka Sankalapa.</h1>
+      <p>
+        මම G.C.E. Advanced Level (Physics, Combined Maths, Chemistry, ICT) හදාරන ශිෂ්‍යයෙක්.
+        ඊට අමතරව Short-form Video Editing, PC Customizations සහ Tech Projects සමඟ කටයුතු කරනවා.
+      </p>
+      <a class="btn" href="#contact">සම්බන්ධ වෙන්න</a>
+    </section>
+
+    <section id="work">
+      <h2>මම කරන දේවල්</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Video & Content Creation</h3>
+          <p>CapCut භාවිතයෙන් short-form edits, quotes, සහ visual branding නිර්මාණය කිරීම.</p>
+        </div>
+        <div class="card">
+          <h3>PC & OS Tweaking</h3>
+          <p>Windows customization, performance optimization, සහ scripts/automation අත්හදා බැලීම.</p>
+        </div>
+        <div class="card">
+          <h3>A/L Studies & Tech</h3>
+          <p>Physics, Combined Maths, Chemistry සහ ICT සමඟ අලුත් web/tech දේවල් ඉගෙනීම.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-box" id="contact">
+      <div>
+        <h3>Contact</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Social links හෝ email එක මෙතැනට ඇතුළත් කරන්න.
+        </p>
+      </div>
+      <div>
+        <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Hashii. Built with HTML, CSS &amp; JS on GitHub Pages.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
