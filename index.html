@@ -6,13 +6,13 @@
   <title>Chanuka Sankalpa | Personal Website</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: #131722;
+      --bg: #000000;
+      --card: #090b0f;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #38bdf8;
       --accent-2: #a855f7;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -27,10 +27,7 @@
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.11), transparent 40%),
-        radial-gradient(circle at top, #151b2b, var(--bg) 65%);
+      background-color: #000000;
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
@@ -49,7 +46,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Monochrome Anime Cover Photo Blend & Deep Bottom Shade */
+    /* Monochrome Anime Cover Photo Blend & Deep Black Bottom Shade */
     .top-cover {
       position: relative;
       width: 100%;
@@ -57,11 +54,11 @@
       background-image:
         linear-gradient(
           to bottom,
-          rgba(11, 13, 18, 0.35) 0%,
-          rgba(11, 13, 18, 0.22) 32%,
-          rgba(11, 13, 18, 0.68) 62%,
-          rgba(11, 13, 18, 0.94) 85%,
-          #0b0d12 100%
+          rgba(0, 0, 0, 0.35) 0%,
+          rgba(0, 0, 0, 0.22) 32%,
+          rgba(0, 0, 0, 0.72) 62%,
+          rgba(0, 0, 0, 0.95) 85%,
+          #000000 100%
         ),
         url("white-haired-anime-girl-in-monochrome-close-up-backiee-4K.jpg");
       background-size: cover;
@@ -82,9 +79,9 @@
       background: linear-gradient(
         to bottom,
         transparent 42%,
-        rgba(11, 13, 18, 0.55) 70%,
-        rgba(11, 13, 18, 0.92) 90%,
-        #0b0d12 100%
+        rgba(0, 0, 0, 0.6) 70%,
+        rgba(0, 0, 0, 0.94) 90%,
+        #000000 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -143,7 +140,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg);
+      background: #000000;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.22s ease;
@@ -153,7 +150,6 @@
       transform: scale(1.03);
     }
 
-    /* Rotating Instagram Gradient Ring + Story Upload Style Motion */
     .insta-story-ring::before {
       content: "";
       position: absolute;
@@ -170,7 +166,6 @@
       animation: instaStorySpin 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    /* Subtle segmented sweep overlay like Instagram story loading/active ring */
     .insta-story-ring::after {
       content: "";
       position: absolute;
@@ -178,7 +173,7 @@
       background: repeating-conic-gradient(
         from 0deg,
         transparent 0deg 22deg,
-        rgba(11, 13, 18, 0.85) 22deg 27deg
+        rgba(0, 0, 0, 0.88) 22deg 27deg
       );
       opacity: 0;
       animation: instaStoryPulse 3.4s ease-in-out infinite;
@@ -193,7 +188,7 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: center 25%;
-      border: 4px solid var(--bg);
+      border: 4px solid #000000;
       background-color: var(--card);
     }
 
@@ -240,10 +235,10 @@
       margin-bottom: 40px;
       padding: 14px 18px;
       border-radius: 14px;
-      background: rgba(19, 23, 34, 0.78);
+      background: rgba(9, 11, 15, 0.84);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     }
 
     .brand {
@@ -325,7 +320,7 @@
     }
 
     .moving-dashed-box:hover {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 22px rgba(56, 189, 248, 0.16);
     }
 
     .moving-dashed-box::before {
@@ -495,7 +490,7 @@
       justify-content: center;
       gap: 8px;
       background: var(--accent);
-      color: #061018;
+      color: #000000;
       font-weight: 600;
       text-decoration: none;
       padding: 10px 20px;
@@ -696,7 +691,7 @@
 
     .quick-input {
       flex: 1 1 240px;
-      background: rgba(11, 13, 18, 0.75);
+      background: #000000;
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
       padding: 10px 14px;
@@ -780,7 +775,7 @@
       position: fixed;
       bottom: 24px;
       left: 24px;
-      background: rgba(19, 23, 34, 0.88);
+      background: #090b0f;
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 9px 14px;
@@ -808,10 +803,10 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #131722;
+      background: #090b0f;
       color: var(--text);
       border: 1px solid rgba(56, 189, 248, 0.5);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(56, 189, 248, 0.25);
       padding: 11px 16px;
       border-radius: 10px;
       font-size: 0.88rem;
