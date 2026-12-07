@@ -87,7 +87,7 @@
       width: 158px;
       height: 158px;
       border-radius: 50%;
-      padding: 5px; /* Stroke එකේ ඝනකම (thickness) */
+      padding: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -123,7 +123,7 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: center 25%;
-      border: 3px solid var(--bg); /* Story ring එකයි photo එකයි අතර gap එක */
+      border: 3px solid var(--bg);
       background-color: var(--card);
     }
 
@@ -173,9 +173,74 @@
       color: var(--text);
     }
 
-    .hero {
+    /* Boxes වටේ Move වන White Broken/Dashed Border */
+    .moving-dashed-box {
+      position: relative;
       background: var(--card);
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .moving-dashed-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.9) 0 12px,
+          transparent 12px 24px
+        ) top left / 48px 1.5px repeat-x,
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.9) 0 12px,
+          transparent 12px 24px
+        ) bottom left / 48px 1.5px repeat-x,
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9) 0 12px,
+          transparent 12px 24px
+        ) top left / 1.5px 48px repeat-y,
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9) 0 12px,
+          transparent 12px 24px
+        ) top right / 1.5px 48px repeat-y;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: dashMarch 2.4s linear infinite;
+    }
+
+    @keyframes dashMarch {
+      0% {
+        background-position:
+          0 0,
+          0 100%,
+          0 0,
+          100% 0;
+      }
+      100% {
+        background-position:
+          48px 0,
+          -48px 100%,
+          0 48px,
+          100% -48px;
+      }
+    }
+
+    .hero {
       border-radius: 18px;
       padding: 36px;
       margin-bottom: 36px;
@@ -230,13 +295,6 @@
       margin-bottom: 40px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
     .card h3 {
       font-size: 1.05rem;
       margin-bottom: 8px;
@@ -249,9 +307,6 @@
     }
 
     .contact-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
       padding: 24px;
       display: flex;
       flex-wrap: wrap;
@@ -345,7 +400,7 @@
       </nav>
     </header>
 
-    <section class="hero" id="about">
+    <section class="hero moving-dashed-box" id="about">
       <span class="tag">Sri Lanka • G.C.E. A/L & Creator</span>
       <h1>Welcome, I'm Chanuka Sankalapa.</h1>
       <p>
@@ -357,22 +412,22 @@
     <section id="work">
       <h2>මම කරන දේවල්</h2>
       <div class="grid">
-        <div class="card">
+        <div class="card moving-dashed-box">
           <h3>Video & Content Creation</h3>
           <p>CapCut භාවිතයෙන් short-form edits, quotes, සහ visual branding නිර්මාණය කිරීම.</p>
         </div>
-        <div class="card">
+        <div class="card moving-dashed-box">
           <h3>PC & OS Tweaking</h3>
           <p>Windows customization, performance optimization, සහ scripts/automation අත්හදා බැලීම.</p>
         </div>
-        <div class="card">
+        <div class="card moving-dashed-box">
           <h3>A/L Studies & Tech</h3>
           <p>Physics, Combined Maths, Chemistry සහ ICT සමඟ අලුත් web/tech දේවල් ඉගෙනීම.</p>
         </div>
       </div>
     </section>
 
-    <section class="contact-box" id="contact">
+    <section class="contact-box moving-dashed-box" id="contact">
       <div>
         <h3>Contact</h3>
         <p style="color: var(--muted); font-size: 0.92rem;">
@@ -396,7 +451,4 @@
   </div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+    document
