@@ -173,70 +173,54 @@
       color: var(--text);
     }
 
-    /* Boxes වටේ Move වන White Broken/Dashed Border */
+    /* Boxes වටේ Move වන නොකැඩුණු White Line Border */
     .moving-dashed-box {
       position: relative;
       background: var(--card);
       border-radius: 14px;
       padding: 22px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .moving-dashed-box::before {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.5px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.9) 0 12px,
-          transparent 12px 24px
-        ) top left / 48px 1.5px repeat-x,
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.9) 0 12px,
-          transparent 12px 24px
-        ) bottom left / 48px 1.5px repeat-x,
-        repeating-linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.9) 0 12px,
-          transparent 12px 24px
-        ) top left / 1.5px 48px repeat-y,
-        repeating-linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.9) 0 12px,
-          transparent 12px 24px
-        ) top right / 1.5px 48px repeat-y;
-      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask-composite: exclude;
+      inset: -140%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 250deg,
+        rgba(255, 255, 255, 0.25) 285deg,
+        #ffffff 315deg,
+        rgba(255, 255, 255, 0.35) 340deg,
+        transparent 360deg
+      );
+      animation: whiteLineOrbit 4s linear infinite;
       pointer-events: none;
-      animation: dashMarch 2.4s linear infinite;
     }
 
-    @keyframes dashMarch {
+    .moving-dashed-box::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: calc(14px - 1.5px);
+      background: var(--card);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .moving-dashed-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes whiteLineOrbit {
       0% {
-        background-position:
-          0 0,
-          0 100%,
-          0 0,
-          100% 0;
+        transform: rotate(0deg);
       }
       100% {
-        background-position:
-          48px 0,
-          -48px 100%,
-          0 48px,
-          100% -48px;
+        transform: rotate(360deg);
       }
     }
 
@@ -244,6 +228,10 @@
       border-radius: 18px;
       padding: 36px;
       margin-bottom: 36px;
+    }
+
+    .hero::after {
+      border-radius: calc(18px - 1.5px);
     }
 
     .tag {
@@ -438,17 +426,4 @@
         <!-- පහළ href එකේ 947XXXXXXXX තැනට ඔබේ WhatsApp number එක (country code 94 සමඟ, + නැතුව) දාන්න -->
         <a class="btn-wa" href="https://wa.me/947XXXXXXXX?text=Hi%20Chanuka%2C%20I%20visited%20your%20website!" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-          </svg>
-          WhatsApp
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      &copy; <span id="year"></span> Hashii. Built with HTML, CSS &amp; JS on GitHub Pages.
-    </footer>
-  </div>
-
-  <script>
-    document
+            <path d="M20.
