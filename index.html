@@ -49,17 +49,18 @@
       transition: width 0.08s linear;
     }
 
-    /* Monochrome Anime Cover Photo Blend & Shade */
+    /* Monochrome Anime Cover Photo Blend & Deep Bottom Shade */
     .top-cover {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 380px;
       background-image:
         linear-gradient(
           to bottom,
-          rgba(11, 13, 18, 0.45) 0%,
-          rgba(11, 13, 18, 0.25) 35%,
-          rgba(11, 13, 18, 0.72) 75%,
+          rgba(11, 13, 18, 0.35) 0%,
+          rgba(11, 13, 18, 0.22) 32%,
+          rgba(11, 13, 18, 0.68) 62%,
+          rgba(11, 13, 18, 0.94) 85%,
           #0b0d12 100%
         ),
         url("white-haired-anime-girl-in-monochrome-close-up-backiee-4K.jpg");
@@ -69,8 +70,24 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 30px;
+      padding-bottom: 34px;
       animation: coverFadeDown 0.85s ease both;
+      overflow: hidden;
+    }
+
+    .top-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 42%,
+        rgba(11, 13, 18, 0.55) 70%,
+        rgba(11, 13, 18, 0.92) 90%,
+        #0b0d12 100%
+      );
+      pointer-events: none;
+      z-index: 1;
     }
 
     @keyframes coverFadeDown {
@@ -85,6 +102,7 @@
     }
 
     .top-cover-overlay {
+      position: relative;
       text-align: center;
       padding: 0 20px;
       z-index: 2;
@@ -95,14 +113,14 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 14px rgba(56, 189, 248, 0.35);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 0 14px rgba(56, 189, 248, 0.35);
     }
 
     .top-cover-overlay .cover-sub {
       color: #e5e7eb;
       font-size: 0.95rem;
       margin-top: 4px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
     /* Insta Story Style Moving Light Blue Neon Border + Gentle Float Animation */
@@ -110,7 +128,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-top: -12px;
+      margin-top: -10px;
       margin-bottom: 24px;
       position: relative;
       z-index: 4;
@@ -796,7 +814,7 @@
     }
 
     @media (max-width: 600px) {
-      .top-cover { height: 245px; }
+      .top-cover { height: 260px; }
       .neon-ring { width: 132px; height: 132px; padding: 4px; }
       header {
         flex-direction: column;
