@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,12 +20,30 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: radial-gradient(circle at top, #151b2b, var(--bg) 60%);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #38bdf8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+      z-index: 999;
+      transition: width 0.08s linear;
     }
 
     /* Monochrome Anime Cover Photo Blend & Shade */
@@ -147,8 +165,11 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 44px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(19, 23, 34, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
     }
 
     .brand {
@@ -170,7 +191,7 @@
     }
 
     nav a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
 
     /* Continuous Moving White Line Border around Boxes */
@@ -181,6 +202,12 @@
       padding: 22px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .moving-dashed-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.14);
     }
 
     .moving-dashed-box::before {
@@ -224,10 +251,26 @@
       }
     }
 
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .hero {
       border-radius: 18px;
       padding: 36px;
       margin-bottom: 36px;
+    }
+
+    .hero:hover {
+      transform: none;
     }
 
     .hero::after {
@@ -251,260 +294,31 @@
 
     .hero p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 650px;
       margin-bottom: 20px;
     }
 
-    .mini-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
       margin-bottom: 24px;
     }
 
-    .mini-pill {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
+    .highlight-item {
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 5px 11px;
-      border-radius: 8px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #061018;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 10px;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 18px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      margin-bottom: 40px;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-      color: var(--accent);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .contact-box {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .contact-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-    }
-
-    .social-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 15px;
       border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      padding: 12px 14px;
     }
 
-    .social-card svg {
-      width: 19px;
-      height: 19px;
-      fill: currentColor;
-      flex-shrink: 0;
+    .highlight-label {
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
     }
 
-    .social-card:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .social-card.fb:hover {
-      border-color: #3b82f6;
-      box-shadow: 0 0 16px rgba(59, 130, 246, 0.35);
-    }
-
-    .social-card.ig:hover {
-      border-color: #e879f9;
-      box-shadow: 0 0 16px rgba(232, 121, 249, 0.35);
-    }
-
-    .social-card.tg:hover {
-      border-color: #38bdf8;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
-    }
-
-    .social-card.wa {
-      background: rgba(37, 211, 102, 0.12);
-      border-color: rgba(37, 211, 102, 0.35);
-      color: #86efac;
-    }
-
-    .social-card.wa:hover {
-      border-color: #25d366;
-      box-shadow: 0 0 16px rgba(37, 211, 102, 0.35);
-      background: rgba(37, 211, 102, 0.18);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 48px;
-    }
-
-    @media (max-width: 600px) {
-      .top-cover {
-        height: 245px;
-      }
-      .neon-ring {
-        width: 132px;
-        height: 132px;
-        padding: 4px;
-      }
-      header {
-        flex-direction: column;
-        gap: 12px;
-      }
-      nav a {
-        margin: 0 10px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <!-- Blending & Shading Cover Photo Section at Top -->
-  <div class="top-cover">
-    <div class="top-cover-overlay">
-      <div class="cover-title">Chanuka Sankalpa</div>
-      <div class="cover-sub">Creator • Editor • Tech Explorer</div>
-    </div>
-  </div>
-
-  <div class="container">
-    <!-- Moving Light Blue Neon Story Ring below Cover Photo -->
-    <div class="profile-center-wrap">
-      <div class="neon-ring">
-        <img src="avatar.jpg" alt="Chanuka Sankalpa" class="neon-avatar" />
-      </div>
-    </div>
-
-    <header>
-      <div class="brand">chanux<span>.</span></div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#work">What I Do</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <section class="hero moving-dashed-box" id="about">
-      <span class="tag">Sri Lanka • G.C.E. A/L &amp; Creator</span>
-      <h1>Welcome, I'm Chanuka Sankalapa.</h1>
-      <p>
-        I'm a student studying for the G.C.E. Advanced Level (science stream).
-      </p>
-      <div class="mini-pills">
-        <span class="mini-pill">CapCut Edits</span>
-        <span class="mini-pill">Windows Tweaks</span>
-        <span class="mini-pill">A/L Science &amp; ICT</span>
-      </div>
-      <a class="btn" href="#contact">Get in Touch</a>
-    </section>
-
-    <section id="work">
-      <h2>What I Do</h2>
-      <div class="grid">
-        <div class="card moving-dashed-box">
-          <h3>Video &amp; Content Creation</h3>
-          <p>Creating short-form edits, quotes, and visual branding using CapCut.</p>
-        </div>
-        <div class="card moving-dashed-box">
-          <h3>PC &amp; OS Tweaking</h3>
-          <p>Exploring Windows customization, performance optimization, and automation scripts.</p>
-        </div>
-        <div class="card moving-dashed-box">
-          <h3>A/L Studies &amp; Tech</h3>
-          <p>Studying Physics, Combined Maths, Chemistry, and ICT while learning new web and tech tools.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-box moving-dashed-box" id="contact">
-      <div class="contact-top">
-        <div>
-          <h3>Social Profiles &amp; Contact</h3>
-          <p style="color: var(--muted); font-size: 0.92rem;">
-            Connect with me on Facebook, Instagram, Telegram, or WhatsApp.
-          </p>
-        </div>
-      </div>
-
-      <div class="social-grid">
-        <!-- Replace with your Facebook profile or page URL -->
-        <a class="social-card fb" href="https://facebook.com" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
-          </svg>
-          Facebook
-        </a>
-
-        <!-- Replace with your Instagram profile URL -->
-        <a class="social-card ig" href="https://instagram.com" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
-          </svg>
-          Instagram
-        </a>
-
-        <!-- Replace with your Telegram username or channel URL (e.g., https://t.me/username) -->
-        <a class="social-card tg" href="https://t.me" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21.94 4.66c.19-.8-.58-1.48-1.34-1.18L2.5 10.6c-.82.32-.77 1.5.08 1.75l4.43 1.38 1.71 5.45c.24.76 1.21.97 1.73.38l2.46-2.78 4.65 3.43c.65.48 1.57.12 1.74-.67l2.2-12.73zM8.57 13.02l9.78-6.16-7.79 7.51-.3 3.22-1.69-4.57z"/>
-          </svg>
-          Telegram
-        </a>
-
-        <!-- Replace 947XXXXXXXX with your WhatsApp number including country code 94, without + -->
-        <a class="social-card wa" href="https://wa.me/947XXXXXXXX?text=Hi%20Chanuka%2C%20I%20visited%20your%20website!" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.52 3.48A11.
+    .highlight-value {
+      font-
