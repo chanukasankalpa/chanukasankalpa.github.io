@@ -113,7 +113,7 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 0 14px rgba(56, 189, 248, 0.35);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
     }
 
     .top-cover-overlay .cover-sub {
@@ -123,7 +123,7 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
-    /* Insta Story Style Moving Light Blue Neon Border + Gentle Float Animation */
+    /* Instagram Active Story Ring (No Neon Glow) */
     .profile-center-wrap {
       display: flex;
       justify-content: center;
@@ -132,64 +132,60 @@
       margin-bottom: 24px;
       position: relative;
       z-index: 4;
-      animation: avatarFloat 4.2s ease-in-out infinite;
     }
 
-    @keyframes avatarFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-6px);
-      }
-    }
-
-    .neon-ring {
+    .insta-story-ring {
       position: relative;
       width: 158px;
       height: 158px;
       border-radius: 50%;
-      padding: 5px;
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--bg);
       overflow: hidden;
-      animation: neonPulse 3.6s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.22s ease;
     }
 
-    @keyframes neonPulse {
-      0%, 100% {
-        box-shadow:
-          0 0 16px rgba(56, 189, 248, 0.85),
-          0 0 34px rgba(14, 165, 233, 0.55),
-          0 0 54px rgba(125, 211, 252, 0.3);
-      }
-      50% {
-        box-shadow:
-          0 0 22px rgba(56, 189, 248, 1),
-          0 0 44px rgba(14, 165, 233, 0.78),
-          0 0 68px rgba(125, 211, 252, 0.45);
-      }
+    .insta-story-ring:hover {
+      transform: scale(1.03);
     }
 
-    .neon-ring::before {
+    /* Rotating Instagram Gradient Ring + Story Upload Style Motion */
+    .insta-story-ring::before {
       content: "";
       position: absolute;
-      inset: -35%;
+      inset: -25%;
       background: conic-gradient(
-        from 0deg,
-        #7dd3fc 0deg,
-        #0284c7 95deg,
-        rgba(56, 189, 248, 0.16) 165deg,
-        #bae6fd 235deg,
-        #0369a1 305deg,
-        #7dd3fc 360deg
+        from 45deg,
+        #feda75 0deg,
+        #fa7e1e 65deg,
+        #d62976 140deg,
+        #962fbf 215deg,
+        #4f5bd5 280deg,
+        #feda75 360deg
       );
-      animation: storySpin 3.2s linear infinite;
+      animation: instaStorySpin 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .neon-avatar {
+    /* Subtle segmented sweep overlay like Instagram story loading/active ring */
+    .insta-story-ring::after {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 22deg,
+        rgba(11, 13, 18, 0.85) 22deg 27deg
+      );
+      opacity: 0;
+      animation: instaStoryPulse 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .insta-avatar {
       position: relative;
       z-index: 2;
       width: 100%;
@@ -197,13 +193,35 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: center 25%;
-      border: 3px solid var(--bg);
+      border: 4px solid var(--bg);
       background-color: var(--card);
     }
 
-    @keyframes storySpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes instaStorySpin {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(200deg) scale(1.04);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes instaStoryPulse {
+      0%, 100% {
+        opacity: 0;
+        transform: rotate(0deg);
+      }
+      45% {
+        opacity: 0.55;
+        transform: rotate(90deg);
+      }
+      75% {
+        opacity: 0;
+        transform: rotate(180deg);
+      }
     }
 
     .container {
@@ -815,7 +833,8 @@
 
     @media (max-width: 600px) {
       .top-cover { height: 260px; }
-      .neon-ring { width: 132px; height: 132px; padding: 4px; }
+      .insta-story-ring { width: 132px; height: 132px; padding: 3.5px; }
+      .insta-avatar { border-width: 3px; }
       header {
         flex-direction: column;
         gap: 10px;
@@ -838,8 +857,8 @@
 
   <div class="container">
     <div class="profile-center-wrap">
-      <div class="neon-ring">
-        <img src="avatar.jpg" alt="Chanuka Sankalpa" class="neon-avatar" />
+      <div class="insta-story-ring">
+        <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" />
       </div>
     </div>
 
