@@ -1427,8 +1427,156 @@
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progressEl.style.width = `${pct}\%`; topBtn.classList.toggle("show", scrollTop > 300); });  topBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });  const revealEls = document.querySelectorAll(".reveal-item"); if ("IntersectionObserver" in window) { const observer = new IntersectionObserver( (entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" } ); revealEls.forEach((el) => observer.observe(el)); } else { revealEls.forEach((el) => el.classList.add("is-visible")); }  const roles = [ "Short-Form Video Editor", "Windows & PC Tweaker", "G.C.E. A/L Science & ICT Student", "Visual & UI Explorer" ]; const roleEl = document.getElementById("roleSwitcher"); let rIndex = 0; let cIndex = 0; let deleting = false;  function typeLoop() { const current = roles[rIndex]; if (!deleting) { cIndex++; roleEl.textContent = current.slice(0, cIndex); if (cIndex === current.length) { deleting = true; setTimeout(typeLoop, 1700); return; } setTimeout(typeLoop, 65); } else { cIndex--; roleEl.textContent = current.slice(0, cIndex); if (cIndex === 0) { deleting = false; rIndex = (rIndex + 1) \% roles.length; setTimeout(typeLoop, 320); return; } setTimeout(typeLoop, 35); } } typeLoop();  const filterButtons = document.querySelectorAll("#filterTabs .filter-btn"); const workCards = document.querySelectorAll("#workGrid .card"); filterButtons.forEach((btn) => { btn.addEventListener("click", () => { filterButtons.forEach((b) => b.classList.remove("active")); btn.classList.add("active"); const filter = btn.dataset.filter; workCards.forEach((card) => { const match = filter === "all" \vert{}\vert{} card.dataset.category === filter; card.classList.toggle("hidden-card", !match); if (match) { card.classList.add("is-visible"); card.style.animation = "none"; card.offsetHeight; card.style.animation = "cardPopIn 0.4s ease both"; } }); }); });  const modal = document.getElementById("previewModal"); const modalTitle = document.getElementById("modalTitle"); const modalDesc = document.getElementById("modalDesc"); const modalTags = document.getElementById("modalTags");  function openCardModal(card) { const title = card.dataset.title \vert{}\vert{} card.querySelector("h3")?.textContent \vert{}\vert{} "Details"; const desc = card.dataset.desc \vert{}\vert{} card.querySelector("p")?.textContent \vert{}\vert{} ""; const tagsRaw = card.dataset.tags \vert{}\vert{} ""; modalTitle.textContent = title; modalDesc.textContent = desc; modalTags.innerHTML = ""; tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => { const span = document.createElement("span"); span.className = "badge-soft"; span.textContent = t; modalTags.appendChild(span); }); modal.classList.add("open"); }  function closeCardModal() { modal.classList.remove("open"); }  document.querySelectorAll(".moving-dashed-box").forEach((box) => { box.addEventListener("mousemove", (e) => { const rect = box.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; box.style.setProperty("--mx", `${x}px`);
-        box.style.setProperty("--my", `${y}px`);  if (box.classList.contains("card")) { const rx = ((y / rect.height) - 0.5) * -5; const ry = ((x / rect.width) - 0.5) * 5; box.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`; } });  box.addEventListener("mouseleave", () => { box.style.setProperty("--mx", "50\%"); box.style.setProperty("--my", "50\%"); box.style.transform = ""; });  if (box.classList.contains("card")) { box.addEventListener("click", () => openCardModal(box)); } });  document.getElementById("closeModalBtn").addEventListener("click", closeCardModal); document.getElementById("modalCloseGhost").addEventListener("click", closeCardModal); document.getElementById("modalContactBtn").addEventListener("click", closeCardModal); modal.addEventListener("click", (e) => { if (e.target === modal) closeCardModal(); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal(); });  document.querySelectorAll(".chip").forEach((chip) => { chip.addEventListener("click", () => { const name = chip.textContent.trim(); if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(name).catch(() => {}); } showToast(`${name} selected!`);
+      progressEl.style.width = `${pct}%`;
+      topBtn.classList.toggle("show", scrollTop > 300);
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const revealEls = document.querySelectorAll(".reveal-item");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    const roles = [
+      "Short-Form Video Editor",
+      "Windows & PC Tweaker",
+      "G.C.E. A/L Science & ICT Student",
+      "Visual & UI Explorer"
+    ];
+    const roleEl = document.getElementById("roleSwitcher");
+    let rIndex = 0;
+    let cIndex = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = roles[rIndex];
+      if (!deleting) {
+        cIndex++;
+        roleEl.textContent = current.slice(0, cIndex);
+        if (cIndex === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1700);
+          return;
+        }
+        setTimeout(typeLoop, 65);
+      } else {
+        cIndex--;
+        roleEl.textContent = current.slice(0, cIndex);
+        if (cIndex === 0) {
+          deleting = false;
+          rIndex = (rIndex + 1) % roles.length;
+          setTimeout(typeLoop, 320);
+          return;
+        }
+        setTimeout(typeLoop, 35);
+      }
+    }
+    typeLoop();
+
+    const filterButtons = document.querySelectorAll("#filterTabs .filter-btn");
+    const workCards = document.querySelectorAll("#workGrid .card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        workCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden-card", !match);
+          if (match) {
+            card.classList.add("is-visible");
+            card.style.animation = "none";
+            card.offsetHeight;
+            card.style.animation = "cardPopIn 0.4s ease both";
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById("previewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTags = document.getElementById("modalTags");
+
+    function openCardModal(card) {
+      const title = card.dataset.title || card.querySelector("h3")?.textContent || "Details";
+      const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
+      const tagsRaw = card.dataset.tags || "";
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalTags.innerHTML = "";
+      tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "badge-soft";
+        span.textContent = t;
+        modalTags.appendChild(span);
+      });
+      modal.classList.add("open");
+    }
+
+    function closeCardModal() {
+      modal.classList.remove("open");
+    }
+
+    document.querySelectorAll(".moving-dashed-box").forEach((box) => {
+      box.addEventListener("mousemove", (e) => {
+        const rect = box.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        box.style.setProperty("--mx", `${x}px`);
+        box.style.setProperty("--my", `${y}px`);
+
+        if (box.classList.contains("card")) {
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          box.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        }
+      });
+
+      box.addEventListener("mouseleave", () => {
+        box.style.setProperty("--mx", "50%");
+        box.style.setProperty("--my", "50%");
+        box.style.transform = "";
+      });
+
+      if (box.classList.contains("card")) {
+        box.addEventListener("click", () => openCardModal(box));
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeCardModal);
+    document.getElementById("modalCloseGhost").addEventListener("click", closeCardModal);
+    document.getElementById("modalContactBtn").addEventListener("click", closeCardModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeCardModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal();
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const name = chip.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(name).catch(() => {});
+        }
+        showToast(`${name} selected!`);
       });
     });
 
@@ -1519,4 +1667,12 @@
 
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(186, 230, 253,
+        ctx.fillStyle = `rgba(186, 230, 253, ${Math.min(0.85, d.a + boost)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawDots);
+    }
+    drawDots();
+  </script>
+</body>
+</html>
