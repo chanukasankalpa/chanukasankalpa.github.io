@@ -31,6 +31,17 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Star / Dust Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* Top Scroll Progress Bar */
@@ -70,6 +81,7 @@
       padding-bottom: 34px;
       animation: coverFadeDown 0.85s ease both;
       overflow: hidden;
+      z-index: 1;
     }
 
     .top-cover::after {
@@ -234,6 +246,8 @@
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       max-width: 920px;
       margin: 0 auto;
       padding: 20px 20px 100px;
@@ -249,7 +263,7 @@
       margin-bottom: 40px;
       padding: 14px 18px;
       border-radius: 14px;
-      background: rgba(9, 11, 15, 0.84);
+      background: rgba(9, 11, 15, 0.86);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
@@ -445,17 +459,12 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 500;
+      min-height: 28px;
       animation: textSlideUp 0.75s ease both;
     }
 
     .role-text {
       display: inline-block;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .role-text.switching {
-      opacity: 0;
-      transform: translateY(-4px);
     }
 
     .cursor-caret {
@@ -687,6 +696,10 @@
       margin-bottom: 40px;
     }
 
+    .card {
+      cursor: pointer;
+    }
+
     .card.hidden-card {
       display: none;
     }
@@ -706,12 +719,18 @@
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
-      animation: textSlideUp 0.85s ease both;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 8px;
     }
 
     .badge-soft {
       display: inline-block;
-      margin-top: 12px;
       font-size: 0.78rem;
       color: #bae6fd;
       background: rgba(56, 189, 248, 0.1);
@@ -724,6 +743,17 @@
     .card:hover .badge-soft {
       transform: translateY(-1px);
       background: rgba(56, 189, 248, 0.18);
+    }
+
+    .card-open-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover .card-open-hint {
+      color: var(--accent);
+      transform: translateX(2px);
     }
 
     .toolkit-box {
@@ -757,13 +787,15 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       padding: 5px 10px;
       border-radius: 8px;
-      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
     }
 
     .chip:hover {
       transform: translateY(-2px);
       border-color: rgba(56, 189, 248, 0.5);
       color: #ffffff;
+      background: rgba(56, 189, 248, 0.08);
     }
 
     .contact-box {
@@ -869,6 +901,78 @@
       background: rgba(37, 211, 102, 0.18);
     }
 
+    /* Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: cardPopIn 0.2s ease both;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #090b0f;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+    }
+
+    .modal-box h3 {
+      color: var(--accent);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      padding-right: 36px;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
     .top-btn {
       position: fixed;
       bottom: 24px;
@@ -909,7 +1013,7 @@
       border-radius: 10px;
       font-size: 0.88rem;
       display: none;
-      z-index: 1000;
+      z-index: 1300;
     }
 
     .toast.show {
@@ -940,6 +1044,7 @@
   </style>
 </head>
 <body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <div class="top-cover">
@@ -951,13 +1056,13 @@
 
   <div class="container">
     <div class="profile-center-wrap">
-      <div class="insta-story-ring">
+      <div class="insta-story-ring" title="Chanuka Sankalpa">
         <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" />
       </div>
     </div>
 
     <header>
-      <div class="brand">chanux<span>.</span></div>
+      <div class="brand" id="brandLogo">chanux<span>.</span></div>
       <nav>
         <a href="#about">About</a>
         <a href="#work">What I Do</a>
@@ -972,7 +1077,7 @@
         <span class="tag">Sri Lanka • G.C.E. A/L &amp; Creator</span>
         <span class="role-pill">
           <span class="status-dot"></span>
-          <span class="role-text" id="roleSwitcher">Short-Form Video Editor</span>
+          <span class="role-text" id="roleSwitcher"></span>
           <span class="cursor-caret" aria-hidden="true"></span>
         </span>
       </div>
@@ -1015,20 +1120,446 @@
       </div>
 
       <div class="grid" id="workGrid">
-        <div class="card moving-dashed-box" data-category="content">
+        <div
+          class="card moving-dashed-box"
+          data-category="content"
+          data-title="Video & Content Creation"
+          data-desc="Creating short-form edits, Sinhala quotes, visual overlays, and clean page branding using CapCut."
+          data-tags="CapCut,Short-Form Edits,Visual Branding"
+        >
           <h3>Video &amp; Content Creation</h3>
           <p>Creating short-form edits, quotes, and clean visual branding using CapCut.</p>
-          <span class="badge-soft">Short-Form • Edits</span>
+          <div class="card-meta-row">
+            <span class="badge-soft">Short-Form • Edits</span>
+            <span class="card-open-hint">Details →</span>
+          </div>
         </div>
-        <div class="card moving-dashed-box" data-category="tech">
+
+        <div
+          class="card moving-dashed-box"
+          data-category="tech"
+          data-title="PC & OS Tweaking"
+          data-desc="Exploring Windows interface customization, background service optimization, and handy batch/automation scripts."
+          data-tags="Windows Tweaks,Scripts,UI Customization"
+        >
           <h3>PC &amp; OS Tweaking</h3>
           <p>Exploring Windows interface customization, performance tuning, and automation scripts.</p>
-          <span class="badge-soft">Windows • Scripts</span>
+          <div class="card-meta-row">
+            <span class="badge-soft">Windows • Scripts</span>
+            <span class="card-open-hint">Details →</span>
+          </div>
         </div>
-        <div class="card moving-dashed-box" data-category="study">
+
+        <div
+          class="card moving-dashed-box"
+          data-category="study"
+          data-title="A/L Studies & Tech"
+          data-desc="Balancing G.C.E. A/L revision across Physics, Combined Maths, Chemistry, and ICT with hands-on web builds."
+          data-tags="Physics,Combined Maths,Chemistry,ICT"
+        >
           <h3>A/L Studies &amp; Tech</h3>
           <p>Studying Physics, Combined Maths, Chemistry, and ICT while building web projects.</p>
-          <span class="badge-soft">A/L • ICT</span>
+          <div class="card-meta-row">
+            <span class="badge-soft">A/L • ICT</span>
+            <span class="card-open-hint">Details →</span>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="toolkit-box moving-dashed-box" id="toolkit">
+      <h2 class="anim-heading">Toolkit &amp; Interests</h2>
+      <div class="toolkit-grid">
+        <div class="toolkit-group">
+          <h3>Editing &amp; Visuals</h3>
+          <div class="chip-list">
+            <span class="chip">CapCut</span>
+            <span class="chip">Short-Form Edits</span>
+            <span class="chip">Monochrome &amp; Neon GUI</span>
+            <span class="chip">Custom Logos</span>
+          </div>
+        </div>
+        <div class="toolkit-group">
+          <h3>PC &amp; System</h3>
+          <div class="chip-list">
+            <span class="chip">Windows Tweaks</span>
+            <span class="chip">Batch &amp; Scripts</span>
+            <span class="chip">Dual Display</span>
+            <span class="chip">GitHub Pages</span>
+          </div>
+        </div>
+        <div class="toolkit-group">
+          <h3>Academics</h3>
+          <div class="chip-list">
+            <span class="chip">Physics</span>
+            <span class="chip">Combined Maths</span>
+            <span class="chip">Chemistry</span>
+            <span class="chip">ICT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header-row">
+        <h2 class="anim-heading">Focus &amp; Projects</h2>
+      </div>
+      <div class="grid">
+        <div
+          class="card moving-dashed-box"
+          data-title="Content Pages & Branding"
+          data-desc="Producing rhythmic short-form edits, quote visuals, and consistent black/monochrome page aesthetics."
+          data-tags="Creator,CapCut,Page Identity"
+        >
+          <h3>Content Pages &amp; Branding</h3>
+          <p>Producing rhythmic edits, quote visuals, and consistent page aesthetics for short-form audiences.</p>
+          <div class="card-meta-row">
+            <span class="badge-soft">Creator</span>
+            <span class="card-open-hint">Details →</span>
+          </div>
+        </div>
+
+        <div
+          class="card moving-dashed-box"
+          data-title="Desktop & UI Customization"
+          data-desc="Refining desktop visual flow, dark interfaces, smooth animations, and clean responsive web layouts."
+          data-tags="Dark UI,Animations,Responsive Layout"
+        >
+          <h3>Desktop &amp; UI Customization</h3>
+          <p>Refining desktop layout, visual smoothness, and responsive dark interfaces like this site.</p>
+          <div class="card-meta-row">
+            <span class="badge-soft">UI &amp; Setup</span>
+            <span class="card-open-hint">Details →</span>
+          </div>
+        </div>
+
+        <div
+          class="card moving-dashed-box"
+          data-title="Exam Prep & Web Practice"
+          data-desc="Practicing A/L past papers and core ICT concepts alongside clean HTML, CSS, and JavaScript experiments."
+          data-tags="A/L Prep,HTML/CSS/JS,GitHub Pages"
+        >
+          <h3>Exam Prep &amp; Web Practice</h3>
+          <p>Balancing A/L past-paper practice and ICT concepts with hands-on HTML, CSS, and JS builds.</p>
+          <div class="card-meta-row">
+            <span class="badge-soft">Study &amp; Web</span>
+            <span class="card-open-hint">Details →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-box moving-dashed-box" id="contact">
+      <div class="contact-top">
+        <div>
+          <h3>Social Profiles &amp; Contact</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;">
+            Reach out via Facebook, Instagram, Telegram, or send a direct WhatsApp message.
+          </p>
+        </div>
+        <button class="btn" type="button" id="copySiteBtn">Copy Website Link</button>
+      </div>
+
+      <div class="quick-msg-bar">
+        <input
+          class="quick-input"
+          type="text"
+          id="waCustomInput"
+          placeholder="Type a quick message for WhatsApp..."
+          aria-label="Quick WhatsApp message"
+        />
+        <button class="btn" type="button" id="sendCustomWaBtn">Send on WhatsApp</button>
+      </div>
+
+      <div class="social-grid">
+        <a class="social-card fb" href="https://facebook.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+          </svg>
+          Facebook
+        </a>
+
+        <a class="social-card ig" href="https://instagram.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
+          </svg>
+          Instagram
+        </a>
+
+        <a class="social-card tg" href="https://t.me" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.94 4.66c.19-.8-.58-1.48-1.34-1.18L2.5 10.6c-.82.32-.77 1.5.08 1.75l4.43 1.38 1.71 5.45c.24.76 1.21.97 1.73.38l2.46-2.78 4.65 3.43c.65.48 1.57.12 1.74-.67l2.2-12.73zM8.57 13.02l9.78-6.16-7.79 7.51-.3 3.22-1.69-4.57z"/>
+          </svg>
+          Telegram
+        </a>
+
+        <!-- Replace 947XXXXXXXX with your WhatsApp number including country code 94, without + -->
+        <a class="social-card wa" id="waDirectLink" href="https://wa.me/947XXXXXXXX?text=Hi%20Chanuka%2C%20I%20visited%20your%20website!" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Hashii. Built with HTML, CSS &amp; JS on GitHub Pages.
+    </footer>
+  </div>
+
+  <!-- Card Details Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Title</h3>
+      <p id="modalDesc">Description</p>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="hero-actions">
+        <a class="btn" href="#contact" id="modalContactBtn">Message Chanuka</a>
+        <button class="btn-ghost" type="button" id="modalCloseGhost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="top-btn" type="button" id="backToTopBtn" aria-label="Back to top">↑ Top</button>
+  <div class="toast" id="toast">Link copied!</div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Brand logo click scrolls to top with toast
+    document.getElementById("brandLogo").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("chanux. • Chanuka Sankalpa");
+    });
+
+    // Scroll progress & Back to Top button
+    const progressEl = document.getElementById("scrollProgress");
+    const topBtn = document.getElementById("backToTopBtn");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressEl.style.width = `${pct}%`;
+      topBtn.classList.toggle("show", scrollTop > 300);
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Letter-by-letter Typewriter Role Switcher
+    const roles = [
+      "Short-Form Video Editor",
+      "Windows & PC Tweaker",
+      "G.C.E. A/L Science & ICT Student",
+      "Visual & UI Explorer"
+    ];
+    const roleEl = document.getElementById("roleSwitcher");
+    let rIndex = 0;
+    let cIndex = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = roles[rIndex];
+      if (!deleting) {
+        cIndex++;
+        roleEl.textContent = current.slice(0, cIndex);
+        if (cIndex === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1700);
+          return;
+        }
+        setTimeout(typeLoop, 65);
+      } else {
+        cIndex--;
+        roleEl.textContent = current.slice(0, cIndex);
+        if (cIndex === 0) {
+          deleting = false;
+          rIndex = (rIndex + 1) % roles.length;
+          setTimeout(typeLoop, 320);
+          return;
+        }
+        setTimeout(typeLoop, 35);
+      }
+    }
+    typeLoop();
+
+    // Filter tabs
+    const filterButtons = document.querySelectorAll("#filterTabs .filter-btn");
+    const workCards = document.querySelectorAll("#workGrid .card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        workCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden-card", !match);
+          if (match) {
+            card.style.animation = "none";
+            card.offsetHeight;
+            card.style.animation = "cardPopIn 0.4s ease both";
+          }
+        });
+      });
+    });
+
+    // Orbiting border spotlight + card tilt + modal trigger
+    const modal = document.getElementById("previewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTags = document.getElementById("modalTags");
+
+    function openCardModal(card) {
+      const title = card.dataset.title || card.querySelector("h3")?.textContent || "Details";
+      const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
+      const tagsRaw = card.dataset.tags || "";
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalTags.innerHTML = "";
+      tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "badge-soft";
+        span.textContent = t;
+        modalTags.appendChild(span);
+      });
+      modal.classList.add("open");
+    }
+
+    function closeCardModal() {
+      modal.classList.remove("open");
+    }
+
+    document.querySelectorAll(".moving-dashed-box").forEach((box) => {
+      box.addEventListener("mousemove", (e) => {
+        const rect = box.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        box.style.setProperty("--mx", `${x}px`);
+        box.style.setProperty("--my", `${y}px`);
+
+        if (box.classList.contains("card")) {
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          box.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        }
+      });
+
+      box.addEventListener("mouseleave", () => {
+        box.style.setProperty("--mx", "50%");
+        box.style.setProperty("--my", "50%");
+        box.style.transform = "";
+      });
+
+      if (box.classList.contains("card")) {
+        box.addEventListener("click", () => openCardModal(box));
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeCardModal);
+    document.getElementById("modalCloseGhost").addEventListener("click", closeCardModal);
+    document.getElementById("modalContactBtn").addEventListener("click", closeCardModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeCardModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal();
+    });
+
+    // Toolkit chips click copies skill name
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const name = chip.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(name).catch(() => {});
+        }
+        showToast(`${name} selected!`);
+      });
+    });
+
+    // Toast + Copy link + WhatsApp sender
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.classList.remove("show"); }, 2200);
+    }
+
+    document.getElementById("copySiteBtn").addEventListener("click", () => {
+      const url = window.location.href || "https://chanukasankalpa.github.io";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          () => showToast("Website link copied!"),
+          () => showToast(url)
+        );
+      } else {
+        showToast(url);
+      }
+    });
+
+    document.getElementById("sendCustomWaBtn").addEventListener("click", () => {
+      const input = document.getElementById("waCustomInput");
+      const text = input.value.trim() || "Hi Chanuka, I visited your website!";
+      const baseHref = document.getElementById("waDirectLink").href.split("?")[0];
+      const finalUrl = `${baseHref}?text=${encodeURIComponent(text)}`;
+      window.open(finalUrl, "_blank", "noopener");
+      showToast("Opening WhatsApp...");
+    });
+
+    // Subtle floating star/dust particles on pure black background
+    const canvas = document.getElementById("ambientCanvas");
+    const ctx = canvas.getContext("2d");
+    let dots = [];
+    const pointer = { x: -999, y: -999 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 28000));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.45 + 0.15
+      }));
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("mousemove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+    resizeCanvas();
+
+    function drawDots() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0) d.x = canvas.width;
+        if (d.x > canvas.width) d.x = 0;
+        if (d.y < 0) d.y = canvas.height;
+        if (d.y > canvas.height) d.y = 0;
+
+        const dx = d.x - pointer.x;
+        const dy = d.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        const boost = dist < 110 ? (1 - dist / 110) * 0.45 : 0;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 230, 253, ${Math.min(0.85, d.a + boost)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawDots);
+    }
+    drawDots();
+  </script>
+</body>
+</html>
