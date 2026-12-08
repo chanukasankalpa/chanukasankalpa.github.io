@@ -57,6 +57,22 @@
       transition: width 0.08s linear;
     }
 
+    /* Scroll Reveal Animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     /* Monochrome Anime Cover Photo Blend & Lighter Shade */
     .top-cover {
       position: relative;
@@ -362,8 +378,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
       isolation: isolate;
-      animation: cardPopIn 0.55s ease both;
-      transition: transform 0.2s ease, box-shadow 0.22s ease;
+      transition: box-shadow 0.22s ease;
     }
 
     @keyframes cardPopIn {
@@ -445,7 +460,6 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      animation: textSlideUp 0.65s ease both;
     }
 
     .role-pill {
@@ -460,7 +474,6 @@
       font-size: 0.8rem;
       font-weight: 500;
       min-height: 28px;
-      animation: textSlideUp 0.75s ease both;
     }
 
     .role-text {
@@ -513,7 +526,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: titleShimmer 5.5s linear infinite, textSlideUp 0.8s ease both;
+      animation: titleShimmer 5.5s linear infinite;
     }
 
     @keyframes titleShimmer {
@@ -525,7 +538,6 @@
       color: var(--muted);
       max-width: 680px;
       margin-bottom: 22px;
-      animation: textSlideUp 0.95s ease both;
     }
 
     .highlights-strip {
@@ -656,7 +668,6 @@
     h2.anim-heading {
       font-size: 1.35rem;
       margin: 0;
-      animation: textSlideUp 0.7s ease both;
     }
 
     .filter-tabs {
@@ -1026,7 +1037,6 @@
       color: var(--muted);
       font-size: 0.85rem;
       margin-top: 48px;
-      animation: textSlideUp 1s ease both;
     }
 
     @media (max-width: 600px) {
@@ -1072,7 +1082,7 @@
       </nav>
     </header>
 
-    <section class="hero moving-dashed-box" id="about">
+    <section class="hero moving-dashed-box reveal-item" id="about">
       <div class="hero-top-row">
         <span class="tag">Sri Lanka • G.C.E. A/L &amp; Creator</span>
         <span class="role-pill">
@@ -1088,15 +1098,15 @@
       </p>
 
       <div class="highlights-strip">
-        <div class="highlight-item">
+        <div class="highlight-item reveal-item" style="--reveal-delay: 60ms;">
           <div class="highlight-label">A/L Subjects</div>
           <div class="highlight-value">Physics, Maths, Chem, ICT</div>
         </div>
-        <div class="highlight-item">
+        <div class="highlight-item reveal-item" style="--reveal-delay: 130ms;">
           <div class="highlight-label">Video &amp; Edits</div>
           <div class="highlight-value">CapCut &amp; Branding</div>
         </div>
-        <div class="highlight-item">
+        <div class="highlight-item reveal-item" style="--reveal-delay: 200ms;">
           <div class="highlight-label">System &amp; Tech</div>
           <div class="highlight-value">Windows Tweaks &amp; Web</div>
         </div>
@@ -1109,7 +1119,7 @@
     </section>
 
     <section id="work">
-      <div class="section-header-row">
+      <div class="section-header-row reveal-item">
         <h2 class="anim-heading">What I Do</h2>
         <div class="filter-tabs" id="filterTabs">
           <button class="filter-btn active" type="button" data-filter="all">All</button>
@@ -1121,7 +1131,8 @@
 
       <div class="grid" id="workGrid">
         <div
-          class="card moving-dashed-box"
+          class="card moving-dashed-box reveal-item"
+          style="--reveal-delay: 60ms;"
           data-category="content"
           data-title="Video & Content Creation"
           data-desc="Creating short-form edits, Sinhala quotes, visual overlays, and clean page branding using CapCut."
@@ -1136,7 +1147,8 @@
         </div>
 
         <div
-          class="card moving-dashed-box"
+          class="card moving-dashed-box reveal-item"
+          style="--reveal-delay: 140ms;"
           data-category="tech"
           data-title="PC & OS Tweaking"
           data-desc="Exploring Windows interface customization, background service optimization, and handy batch/automation scripts."
@@ -1151,7 +1163,8 @@
         </div>
 
         <div
-          class="card moving-dashed-box"
+          class="card moving-dashed-box reveal-item"
+          style="--reveal-delay: 220ms;"
           data-category="study"
           data-title="A/L Studies & Tech"
           data-desc="Balancing G.C.E. A/L revision across Physics, Combined Maths, Chemistry, and ICT with hands-on web builds."
@@ -1167,10 +1180,10 @@
       </div>
     </section>
 
-    <section class="toolkit-box moving-dashed-box" id="toolkit">
+    <section class="toolkit-box moving-dashed-box reveal-item" id="toolkit">
       <h2 class="anim-heading">Toolkit &amp; Interests</h2>
       <div class="toolkit-grid">
-        <div class="toolkit-group">
+        <div class="toolkit-group reveal-item" style="--reveal-delay: 70ms;">
           <h3>Editing &amp; Visuals</h3>
           <div class="chip-list">
             <span class="chip">CapCut</span>
@@ -1179,7 +1192,7 @@
             <span class="chip">Custom Logos</span>
           </div>
         </div>
-        <div class="toolkit-group">
+        <div class="toolkit-group reveal-item" style="--reveal-delay: 150ms;">
           <h3>PC &amp; System</h3>
           <div class="chip-list">
             <span class="chip">Windows Tweaks</span>
@@ -1188,7 +1201,7 @@
             <span class="chip">GitHub Pages</span>
           </div>
         </div>
-        <div class="toolkit-group">
+        <div class="toolkit-group reveal-item" style="--reveal-delay: 230ms;">
           <h3>Academics</h3>
           <div class="chip-list">
             <span class="chip">Physics</span>
@@ -1201,12 +1214,13 @@
     </section>
 
     <section id="projects">
-      <div class="section-header-row">
+      <div class="section-header-row reveal-item">
         <h2 class="anim-heading">Focus &amp; Projects</h2>
       </div>
       <div class="grid">
         <div
-          class="card moving-dashed-box"
+          class="card moving-dashed-box reveal-item"
+          style="--reveal-delay: 60ms;"
           data-title="Content Pages & Branding"
           data-desc="Producing rhythmic short-form edits, quote visuals, and consistent black/monochrome page aesthetics."
           data-tags="Creator,CapCut,Page Identity"
@@ -1220,7 +1234,8 @@
         </div>
 
         <div
-          class="card moving-dashed-box"
+          class="card moving-dashed-box reveal-item"
+          style="--reveal-delay: 140ms;"
           data-title="Desktop & UI Customization"
           data-desc="Refining desktop visual flow, dark interfaces, smooth animations, and clean responsive web layouts."
           data-tags="Dark UI,Animations,Responsive Layout"
@@ -1234,7 +1249,8 @@
         </div>
 
         <div
-          class="card moving-dashed-box"
+          class="card moving-dashed-box reveal-item"
+          style="--reveal-delay: 220ms;"
           data-title="Exam Prep & Web Practice"
           data-desc="Practicing A/L past papers and core ICT concepts alongside clean HTML, CSS, and JavaScript experiments."
           data-tags="A/L Prep,HTML/CSS/JS,GitHub Pages"
@@ -1249,7 +1265,7 @@
       </div>
     </section>
 
-    <section class="contact-box moving-dashed-box" id="contact">
+    <section class="contact-box moving-dashed-box reveal-item" id="contact">
       <div class="contact-top">
         <div>
           <h3>Social Profiles &amp; Contact</h3>
@@ -1303,7 +1319,7 @@
       </div>
     </section>
 
-    <footer>
+    <footer class="reveal-item">
       &copy; <span id="year"></span> Hashii. Built with HTML, CSS &amp; JS on GitHub Pages.
     </footer>
   </div>
@@ -1348,6 +1364,25 @@
     topBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    // Scroll Reveal on Scroll (IntersectionObserver)
+    const revealEls = document.querySelectorAll(".reveal-item");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
 
     // Letter-by-letter Typewriter Role Switcher
     const roles = [
@@ -1398,6 +1433,7 @@
           const match = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("hidden-card", !match);
           if (match) {
+            card.classList.add("is-visible");
             card.style.animation = "none";
             card.offsetHeight;
             card.style.animation = "cardPopIn 0.4s ease both";
