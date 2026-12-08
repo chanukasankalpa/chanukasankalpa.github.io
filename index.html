@@ -111,13 +111,27 @@
       letter-spacing: 0.4px;
       color: #ffffff;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+      animation: textSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .top-cover-overlay .cover-sub {
       color: #e5e7eb;
       font-size: 0.95rem;
       margin-top: 4px;
+      letter-spacing: 0.6px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      animation: textSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes textSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Instagram Active Story Ring (No Neon Glow) */
@@ -271,7 +285,7 @@
       font-size: 0.92rem;
       font-weight: 500;
       padding-bottom: 2px;
-      transition: color 0.2s;
+      transition: color 0.2s, transform 0.2s;
     }
 
     nav a::after {
@@ -287,6 +301,7 @@
 
     nav a:hover {
       color: var(--accent);
+      transform: translateY(-1px);
     }
 
     nav a:hover::after {
@@ -387,6 +402,7 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
+      animation: textSlideUp 0.65s ease both;
     }
 
     .role-pill {
@@ -400,6 +416,7 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 500;
+      animation: textSlideUp 0.75s ease both;
     }
 
     .role-text {
@@ -410,6 +427,20 @@
     .role-text.switching {
       opacity: 0;
       transform: translateY(-4px);
+    }
+
+    .cursor-caret {
+      display: inline-block;
+      width: 2px;
+      height: 13px;
+      background: #e9d5ff;
+      margin-left: 1px;
+      animation: caretBlink 0.85s steps(1, end) infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
     .status-dot {
@@ -429,16 +460,35 @@
       }
     }
 
-    h1 {
+    /* Animated Shimmer Heading */
+    h1.shimmer-title {
       font-size: clamp(1.8rem, 4vw, 2.55rem);
       margin-bottom: 12px;
       line-height: 1.2;
+      background: linear-gradient(
+        110deg,
+        #ffffff 20%,
+        #7dd3fc 45%,
+        #e9d5ff 55%,
+        #ffffff 80%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 5.5s linear infinite, textSlideUp 0.8s ease both;
     }
 
-    .hero p {
+    @keyframes titleShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .hero p.lead-text {
       color: var(--muted);
       max-width: 680px;
       margin-bottom: 22px;
+      animation: textSlideUp 0.95s ease both;
     }
 
     .highlights-strip {
@@ -467,6 +517,11 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 3px;
+      transition: letter-spacing 0.2s ease;
+    }
+
+    .highlight-item:hover .highlight-label {
+      letter-spacing: 0.9px;
     }
 
     .highlight-value {
@@ -561,9 +616,10 @@
       margin-bottom: 18px;
     }
 
-    h2 {
+    h2.anim-heading {
       font-size: 1.35rem;
       margin: 0;
+      animation: textSlideUp 0.7s ease both;
     }
 
     .filter-tabs {
@@ -587,6 +643,7 @@
     .filter-btn:hover {
       color: var(--text);
       border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-1px);
     }
 
     .filter-btn.active {
@@ -610,11 +667,18 @@
       font-size: 1.05rem;
       margin-bottom: 8px;
       color: var(--accent);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .card:hover h3 {
+      transform: translateX(3px);
+      color: #7dd3fc;
     }
 
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
+      animation: textSlideUp 0.85s ease both;
     }
 
     .badge-soft {
@@ -626,6 +690,12 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 3px 9px;
       border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover .badge-soft {
+      transform: translateY(-1px);
+      background: rgba(56, 189, 248, 0.18);
     }
 
     .toolkit-box {
@@ -824,6 +894,7 @@
       color: var(--muted);
       font-size: 0.85rem;
       margin-top: 48px;
+      animation: textSlideUp 1s ease both;
     }
 
     @media (max-width: 600px) {
@@ -874,11 +945,12 @@
         <span class="role-pill">
           <span class="status-dot"></span>
           <span class="role-text" id="roleSwitcher">Short-Form Video Editor</span>
+          <span class="cursor-caret" aria-hidden="true"></span>
         </span>
       </div>
 
-      <h1>Welcome, I'm Chanuka Sankalpa.</h1>
-      <p>
+      <h1 class="shimmer-title">Welcome, I'm Chanuka Sankalpa.</h1>
+      <p class="lead-text">
         I'm a G.C.E. Advanced Level student focused on science and technology while creating short-form edits, custom visual branding, and Windows/PC tweaks.
       </p>
 
@@ -905,7 +977,7 @@
 
     <section id="work">
       <div class="section-header-row">
-        <h2>What I Do</h2>
+        <h2 class="anim-heading">What I Do</h2>
         <div class="filter-tabs" id="filterTabs">
           <button class="filter-btn active" type="button" data-filter="all">All</button>
           <button class="filter-btn" type="button" data-filter="content">Content</button>
@@ -934,7 +1006,7 @@
     </section>
 
     <section class="toolkit-box moving-dashed-box" id="toolkit">
-      <h2>Toolkit &amp; Interests</h2>
+      <h2 class="anim-heading">Toolkit &amp; Interests</h2>
       <div class="toolkit-grid">
         <div class="toolkit-group">
           <h3>Editing &amp; Visuals</h3>
@@ -968,7 +1040,7 @@
 
     <section id="projects">
       <div class="section-header-row">
-        <h2>Focus &amp; Projects</h2>
+        <h2 class="anim-heading">Focus &amp; Projects</h2>
       </div>
       <div class="grid">
         <div class="card moving-dashed-box">
