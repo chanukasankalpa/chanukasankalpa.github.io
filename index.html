@@ -410,7 +410,7 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
-    /* Profile Avatar with Sakura Ring */
+    /* Main Profile Photo: Half-Reveal Open + Wavy Move */
     .profile-center-wrap {
       display: flex;
       justify-content: center;
@@ -479,6 +479,48 @@
       object-position: center 25%;
       border: 4px solid var(--bg);
       background-color: var(--card);
+      clip-path: inset(0 0 50% 0 round 999px);
+      transform: scale(0.86) translateY(0px) rotate(0deg);
+      will-change: clip-path, transform;
+    }
+
+    .insta-avatar.half-open-active {
+      animation:
+        profileHalfOpen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        profileWaveDrift 3.8s ease-in-out 0.85s infinite;
+    }
+
+    @keyframes profileHalfOpen {
+      0% {
+        opacity: 0.35;
+        clip-path: inset(25% 25% 50% 25% round 999px);
+        transform: scale(0.76) translateY(0px) rotate(0deg);
+      }
+      55% {
+        opacity: 1;
+        clip-path: inset(0% 0% 48% 0% round 999px);
+        transform: scale(0.96) translateY(0px) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        clip-path: inset(0% 0% 0% 0% round 999px);
+        transform: scale(1) translateY(0px) rotate(0deg);
+      }
+    }
+
+    @keyframes profileWaveDrift {
+      0%, 100% {
+        transform: scale(1) translate3d(0px, 0px, 0) rotate(0deg);
+      }
+      25% {
+        transform: scale(1.015) translate3d(5px, -4px, 0) rotate(1.6deg);
+      }
+      50% {
+        transform: scale(1) translate3d(0px, 3px, 0) rotate(0deg);
+      }
+      75% {
+        transform: scale(1.015) translate3d(-5px, -3px, 0) rotate(-1.6deg);
+      }
     }
 
     @keyframes instaStorySpin {
@@ -1341,7 +1383,7 @@
         <div><span class="kali-prompt">┌──(chanux㉿sakura)-[</span><span class="kali-path">~/chanux-sakura</span><span class="kali-prompt">]</span></div>
         <div><span class="kali-prompt">└─$</span> <span class="kali-sakura" id="bootCmd"></span><span class="cursor-caret" aria-hidden="true"></span></div>
         <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { spawnPetals, squareShatter } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/fx.js"</span>;</div>
-        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-blossom.css</span> • petals=<span class="kali-path">"active"</span></div>
+        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-blossom.css</span> • avatar_wave=<span class="kali-path">"armed"</span></div>
         <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> theme = { mode: <span class="kali-sakura">"sakura-night"</span>, accent: <span class="kali-sakura">"#f472b6"</span>, ready: <span class="kali-ok">true</span> };</div>
         <div class="kali-line" id="tLine4">[ <span class="kali-ok">OK</span> ] verified fb/ig/tg/wa sockets • crt_off() armed</div>
         <div class="kali-line" id="tLine5"><span class="kali-prompt">&gt;&gt;</span> running <span class="kali-sakura">crt_off()</span> -&gt; <span class="kali-path">square_shatter(2.0s)</span> -&gt; <span class="kali-sakura">glitch_open()</span></div>
@@ -1372,7 +1414,7 @@
     <div class="container">
       <div class="profile-center-wrap">
         <div class="insta-story-ring" title="Chanuka Sankalpa">
-          <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" />
+          <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" id="mainAvatar" />
         </div>
       </div>
 
@@ -1661,10 +1703,11 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Sequence: ~3s Terminal -> Retro TV Off -> 2s Square Shatter -> Cyber Glitch Open
+    // Sequence: ~3s Terminal -> Retro TV Off -> 2s Square Shatter -> Cyber Glitch Open -> Main Profile Half-Open + Wavy Move
     const tvOverlay = document.getElementById("tvBootOverlay");
     const shatterLayer = document.getElementById("squareShatterLayer");
     const cyberStage = document.getElementById("cyberStage");
+    const mainAvatar = document.getElementById("mainAvatar");
     const bootCmdEl = document.getElementById("bootCmd");
     const skipBootBtn = document.getElementById("skipBootBtn");
     const tLines = [
@@ -1684,6 +1727,13 @@
       return id;
     }
 
+    function triggerMainAvatarHalfOpenWave() {
+      if (!mainAvatar) return;
+      mainAvatar.classList.remove("half-open-active");
+      mainAvatar.offsetHeight;
+      mainAvatar.classList.add("half-open-active");
+    }
+
     function launchCyberGlitchSite() {
       if (sequenceDone) return;
       sequenceDone = true;
@@ -1694,6 +1744,7 @@
       cyberStage.classList.remove("glitch-open");
       cyberStage.offsetHeight;
       cyberStage.classList.add("glitch-open");
+      setTimeout(triggerMainAvatarHalfOpenWave, 90);
     }
 
     function startSquareShatterSequence() {
@@ -1749,7 +1800,7 @@
       }, 480);
     }
 
-    const cmdString = "bun run dev --sakura-shatter";
+    const cmdString = "bun run dev --sakura-wave";
     let cmdPos = 0;
     function typeBootCmd() {
       if (sequenceDone) return;
