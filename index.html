@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chanuka Sankalpa | Sakura Glass</title>
+  <title>Chanuka Sankalpa | Sakura Cyber Glass</title>
   <style>
     :root {
       --bg: #050608;
@@ -691,7 +691,7 @@
       width: 100%;
     }
 
-    /* Modern Frosted Glass Box + Touch Opening Ripple */
+    /* Clean Frosted Glass Box (No Rotating Rim Light) + Touch Ripple */
     .glass-box {
       --mx: 50%;
       --my: 50%;
@@ -705,14 +705,13 @@
       border: 1px solid var(--glass-border);
       box-shadow:
         inset 0 1px 0 var(--glass-highlight),
-        inset 0 0 24px rgba(244, 114, 182, 0.04),
         0 14px 36px rgba(0, 0, 0, 0.48);
       isolation: isolate;
       transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.28s ease,
-        border-color 0.28s ease,
-        background 0.28s ease;
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease,
+        border-color 0.26s ease,
+        background 0.26s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -729,106 +728,73 @@
 
     .glass-box:hover {
       background: var(--glass-bg-hover);
-      border-color: rgba(244, 114, 182, 0.45);
+      border-color: rgba(251, 207, 232, 0.36);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 18px 42px rgba(0, 0, 0, 0.62),
-        0 0 26px rgba(244, 114, 182, 0.2);
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 18px 42px rgba(0, 0, 0, 0.62);
     }
 
-    .glass-box::before {
-      content: "";
-      position: absolute;
-      width: 240%;
-      height: 240%;
-      top: -70%;
-      left: -70%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 265deg,
-        rgba(251, 207, 232, 0.22) 295deg,
-        rgba(244, 114, 182, 0.45) 322deg,
-        transparent 360deg
-      );
-      animation: sakuraLineOrbit 5.2s linear infinite;
-      z-index: -2;
-      pointer-events: none;
-      opacity: 0.75;
-    }
-
+    /* Subtle Cursor Spotlight & Glass Sheen */
     .glass-box::after {
       content: "";
       position: absolute;
-      inset: 1px;
-      border-radius: calc(16px - 1px);
+      inset: 0;
+      border-radius: inherit;
       background:
-        radial-gradient(280px circle at var(--mx) var(--my), rgba(244, 114, 182, 0.18), transparent 72%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(244, 114, 182, 0.03) 48%, transparent 100%);
+        radial-gradient(260px circle at var(--mx) var(--my), rgba(244, 114, 182, 0.14), transparent 72%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, transparent 55%);
       z-index: -1;
       pointer-events: none;
     }
 
+    /* Touch / Click Expanding Ripple inside Glass Boxes */
     .glass-touch-ripple {
       position: absolute;
       border-radius: 50%;
       transform: translate(-50%, -50%) scale(0);
       background: radial-gradient(
         circle,
-        rgba(251, 207, 232, 0.45) 0%,
-        rgba(244, 114, 182, 0.22) 45%,
+        rgba(251, 207, 232, 0.42) 0%,
+        rgba(244, 114, 182, 0.18) 48%,
         transparent 75%
       );
       pointer-events: none;
       z-index: 3;
-      animation: glassRippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: glassRippleExpand 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes glassRippleExpand {
       0% {
-        opacity: 0.95;
+        opacity: 0.9;
         transform: translate(-50%, -50%) scale(0);
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(2.8);
+        transform: translate(-50%, -50%) scale(2.6);
       }
     }
 
     .glass-box.box-touch-opening {
-      animation: glassBoxTouchOpen 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: glassBoxTouchOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes glassBoxTouchOpen {
       0% {
-        transform: scale(0.975);
-        border-color: rgba(251, 207, 232, 0.85);
-        box-shadow:
-          inset 0 0 28px rgba(244, 114, 182, 0.35),
-          0 0 32px rgba(244, 114, 182, 0.42);
+        transform: scale(0.98);
+        border-color: rgba(251, 207, 232, 0.72);
       }
       55% {
-        transform: scale(1.022) translateY(-3px);
-        border-color: rgba(251, 207, 232, 0.75);
+        transform: scale(1.018) translateY(-2px);
       }
       100% {
         transform: scale(1) translateY(0);
       }
     }
 
-    @keyframes sakuraLineOrbit {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
     .hero {
       border-radius: 20px;
       padding: 36px;
       margin-bottom: 38px;
-    }
-
-    .hero::after {
-      border-radius: calc(20px - 1px);
     }
 
     .hero-top-row {
@@ -1333,11 +1299,11 @@
       background: rgba(37, 211, 102, 0.2);
     }
 
-    /* Modern Frosted Glass Opening Modal */
+    /* Cyber Opening + Cyber Closing Pop Box Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 8, 0.72);
+      background: rgba(4, 5, 8, 0.76);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -1349,7 +1315,13 @@
 
     .modal-backdrop.open {
       display: flex;
-      animation: backdropFadeIn 0.24s ease both;
+      animation: backdropFadeIn 0.22s ease both;
+    }
+
+    .modal-backdrop.closing {
+      display: flex;
+      animation: backdropFadeOut 0.32s ease forwards;
+      pointer-events: none;
     }
 
     @keyframes backdropFadeIn {
@@ -1357,34 +1329,107 @@
       to { opacity: 1; }
     }
 
+    @keyframes backdropFadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
     .modal-box {
       width: 100%;
       max-width: 480px;
-      background: rgba(24, 15, 31, 0.72);
+      background: rgba(18, 12, 24, 0.82);
       backdrop-filter: blur(22px) saturate(155%);
       -webkit-backdrop-filter: blur(22px) saturate(155%);
-      border: 1px solid rgba(251, 207, 232, 0.35);
-      border-radius: 20px;
+      border: 1px solid rgba(251, 207, 232, 0.38);
+      border-radius: 18px;
       padding: 26px;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 28px 68px rgba(0, 0, 0, 0.88),
-        0 0 36px rgba(244, 114, 182, 0.26);
+        0 28px 68px rgba(0, 0, 0, 0.9),
+        0 0 32px rgba(244, 114, 182, 0.24);
       position: relative;
       overflow: hidden;
-      animation: glassModalOpen 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes glassModalOpen {
+    /* Cyber Scanline Overlay inside Pop Box */
+    .modal-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(251, 207, 232, 0.045) 3px,
+        rgba(251, 207, 232, 0.045) 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .modal-box > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-backdrop.open .modal-box {
+      animation: cyberBoxOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-backdrop.closing .modal-box {
+      animation: cyberBoxClose 0.32s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    @keyframes cyberBoxOpen {
       0% {
         opacity: 0;
-        transform: scale(0.78) translateY(22px);
-        filter: blur(8px);
+        transform: scale(0.84) translateX(-14px) skewX(9deg);
+        clip-path: inset(28% 0 28% 0);
+        filter:
+          drop-shadow(5px 0 0 rgba(244, 114, 182, 0.85))
+          drop-shadow(-5px 0 0 rgba(56, 189, 248, 0.7));
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1.02) translateX(10px) skewX(-6deg);
+        clip-path: inset(6% 0 12% 0);
+        filter:
+          drop-shadow(-4px 0 0 rgba(244, 114, 182, 0.75))
+          drop-shadow(4px 0 0 rgba(232, 121, 249, 0.65));
+      }
+      70% {
+        transform: scale(0.995) translateX(-4px) skewX(2deg);
+        clip-path: inset(0 0 0 0);
+        filter: drop-shadow(2px 0 0 rgba(244, 114, 182, 0.3));
       }
       100% {
         opacity: 1;
-        transform: scale(1) translateY(0);
-        filter: blur(0);
+        transform: scale(1) translateX(0) skewX(0deg);
+        clip-path: inset(0 0 0 0);
+        filter: none;
+      }
+    }
+
+    @keyframes cyberBoxClose {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateX(0) skewX(0deg);
+        clip-path: inset(0 0 0 0);
+        filter: none;
+      }
+      45% {
+        opacity: 0.9;
+        transform: scale(0.97) translateX(12px) skewX(-8deg);
+        clip-path: inset(18% 0 22% 0);
+        filter:
+          drop-shadow(-5px 0 0 rgba(244, 114, 182, 0.85))
+          drop-shadow(5px 0 0 rgba(56, 189, 248, 0.7));
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.84) translateX(-14px) skewX(10deg);
+        clip-path: inset(48% 0 48% 0);
+        filter: drop-shadow(6px 0 0 rgba(244, 114, 182, 0.9));
       }
     }
 
@@ -1396,6 +1441,7 @@
       right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-2));
+      z-index: 3;
     }
 
     .modal-close {
@@ -1414,6 +1460,7 @@
       align-items: center;
       justify-content: center;
       transition: background 0.2s, color 0.2s, transform 0.2s;
+      z-index: 4;
     }
 
     .modal-close:hover {
@@ -1531,15 +1578,15 @@
           <span class="kali-dot min"></span>
           <span class="kali-dot max"></span>
         </div>
-        <span>chanux@sakura: ~/chanux-glass</span>
+        <span>chanux@sakura: ~/chanux-cyber-glass</span>
         <span>zsh • tty1</span>
       </div>
       <div class="kali-term-body">
-        <div><span class="kali-prompt">┌──(chanux㉿sakura)-[</span><span class="kali-path">~/chanux-glass</span><span class="kali-prompt">]</span></div>
+        <div><span class="kali-prompt">┌──(chanux㉿sakura)-[</span><span class="kali-path">~/chanux-cyber-glass</span><span class="kali-prompt">]</span></div>
         <div><span class="kali-prompt">└─$</span> <span class="kali-sakura" id="bootCmd"></span><span class="cursor-caret" aria-hidden="true"></span></div>
-        <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { frostedGlass, touchRipple } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/glass.js"</span>;</div>
-        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-glass.css</span> • blur=<span class="kali-path">"16px"</span></div>
-        <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> ui = { glass: <span class="kali-ok">true</span>, touchOpen: <span class="kali-ok">true</span>, accent: <span class="kali-sakura">"#f472b6"</span> };</div>
+        <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { cyberModalFx, glassSurface } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/cyber.js"</span>;</div>
+        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-glass.css</span> • orbit_glow=<span class="kali-path">"off"</span></div>
+        <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> fx = { open: <span class="kali-sakura">"cyber-glitch"</span>, close: <span class="kali-sakura">"cyber-collapse"</span> };</div>
         <div class="kali-line" id="tLine4">[ <span class="kali-ok">OK</span> ] verified fb/ig/tg/wa sockets • crt_off() armed</div>
         <div class="kali-line" id="tLine5"><span class="kali-prompt">&gt;&gt;</span> running <span class="kali-sakura">crt_off()</span> -&gt; <span class="kali-path">square_shatter(2.0s)</span> -&gt; <span class="kali-sakura">glitch_open()</span></div>
         <div class="kali-footer-bar">
@@ -1562,7 +1609,7 @@
     <div class="top-cover">
       <div class="top-cover-overlay">
         <div class="cover-title">Chanuka Sankalpa</div>
-        <div class="cover-sub">Sakura Glass Edition • Creator • Editor • Tech Explorer</div>
+        <div class="cover-sub">Sakura Cyber Glass • Creator • Editor • Tech Explorer</div>
       </div>
     </div>
 
@@ -1838,7 +1885,7 @@
     </div>
   </div>
 
-  <!-- Frosted Glass Opening Modal -->
+  <!-- Cyber Opening + Cyber Closing Pop Box Modal -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close modal">&times;</button>
@@ -1955,7 +2002,7 @@
       }, 480);
     }
 
-    const cmdString = "bun run dev --sakura-glass";
+    const cmdString = "bun run dev --cyber-glass";
     let cmdPos = 0;
     function typeBootCmd() {
       if (sequenceDone) return;
@@ -1981,7 +2028,7 @@
 
     document.getElementById("brandLogo").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("chanux. • Sakura Glass");
+      showToast("chanux. • Sakura Cyber Glass");
     });
 
     const progressEl = document.getElementById("scrollProgress");
@@ -2020,7 +2067,7 @@
       "Short-Form Video Editor",
       "Windows & PC Tweaker",
       "G.C.E. A/L Science & ICT Student",
-      "Sakura Glass UI Explorer"
+      "Sakura Cyber Glass Explorer"
     ];
     const roleEl = document.getElementById("roleSwitcher");
     let rIndex = 0;
@@ -2076,8 +2123,11 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
     const modalTags = document.getElementById("modalTags");
+    let modalCloseTimer = null;
 
     function openCardModal(card) {
+      clearTimeout(modalCloseTimer);
+      modal.classList.remove("closing", "open");
       const title = card.dataset.title || card.querySelector("h3")?.textContent || "Details";
       const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
       const tagsRaw = card.dataset.tags || "";
@@ -2090,11 +2140,18 @@
         span.textContent = t;
         modalTags.appendChild(span);
       });
+      modal.offsetHeight;
       modal.classList.add("open");
     }
 
     function closeCardModal() {
+      if (!modal.classList.contains("open") || modal.classList.contains("closing")) return;
       modal.classList.remove("open");
+      modal.classList.add("closing");
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
+        modal.classList.remove("closing");
+      }, 320);
     }
 
     function triggerGlassTouchOpen(box, clientX, clientY) {
@@ -2144,7 +2201,7 @@
 
       if (box.classList.contains("card")) {
         box.addEventListener("click", () => {
-          setTimeout(() => openCardModal(box), 140);
+          setTimeout(() => openCardModal(box), 120);
         });
       }
     });
