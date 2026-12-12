@@ -389,7 +389,6 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
-    /* Sakura Blended Cover Photo */
     .top-cover {
       position: relative;
       width: 100%;
@@ -455,7 +454,6 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
-    /* Main Profile Photo: Half-Reveal Open + Wavy Move */
     .profile-center-wrap {
       display: flex;
       justify-content: center;
@@ -588,7 +586,6 @@
       padding: 16px clamp(14px, 3vw, 24px) 96px;
     }
 
-    /* Frosted Glass Sticky Header */
     header {
       position: sticky;
       top: 12px;
@@ -693,7 +690,6 @@
       width: 100%;
     }
 
-    /* Clean Frosted Glass Box + Touch Ripple */
     .glass-box {
       --mx: 50%;
       --my: 50%;
@@ -1303,7 +1299,6 @@
       background: rgba(37, 211, 102, 0.2);
     }
 
-    /* Cyber Opening + Cyber Closing Pop Box Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1912,7 +1907,6 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Adaptive Hardware Profile for Any Phone & Any PC
     const isCoarsePointer = window.matchMedia("(hover: none), (pointer: coarse)").matches || window.innerWidth <= 640;
     const cpuCores = navigator.hardwareConcurrency || 4;
     const ramGB = navigator.deviceMemory || 4;
@@ -1922,7 +1916,6 @@
       document.documentElement.style.setProperty("--glass-blur", isCoarsePointer ? "7px" : "9px");
     }
 
-    // Sequence: ~3s Terminal -> Retro TV Off -> 2s Square Shatter -> Cyber Glitch Open -> Main Profile Half-Open + Wavy Move
     const tvOverlay = document.getElementById("tvBootOverlay");
     const shatterLayer = document.getElementById("squareShatterLayer");
     const cyberStage = document.getElementById("cyberStage");
@@ -2164,4 +2157,265 @@
       tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
         const span = document.createElement("span");
         span.className = "badge-soft";
-        span.textContent =
+        span.textContent = t;
+        modalTags.appendChild(span);
+      });
+      modal.offsetHeight;
+      modal.classList.add("open");
+    }
+
+    function closeCardModal() {
+      if (!modal.classList.contains("open") || modal.classList.contains("closing")) return;
+      modal.classList.remove("open");
+      modal.classList.add("closing");
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
+        modal.classList.remove("closing");
+      }, 280);
+    }
+
+    function triggerGlassTouchOpen(box, clientX, clientY) {
+      const rect = box.getBoundingClientRect();
+      const x = clientX ? clientX - rect.left : rect.width / 2;
+      const y = clientY ? clientY - rect.top : rect.height / 2;
+      const size = Math.max(rect.width, rect.height);
+
+      const ripple = document.createElement("span");
+      ripple.className = "glass-touch-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      box.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+
+      box.classList.remove("box-touch-opening");
+      box.offsetHeight;
+      box.classList.add("box-touch-opening");
+    }
+
+    document.querySelectorAll(".glass-box").forEach((box) => {
+      if (!isCoarsePointer) {
+        box.addEventListener("mousemove", (e) => {
+          const rect = box.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          box.style.setProperty("--mx", `${x}px`);
+          box.style.setProperty("--my", `${y}px`);
+
+          if (!isLowSpec && box.classList.contains("card")) {
+            const rx = ((y / rect.height) - 0.5) * -4.5;
+            const ry = ((x / rect.width) - 0.5) * 4.5;
+            box.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -2px, 0)`;
+          }
+        });
+
+        box.addEventListener("mouseleave", () => {
+          box.style.setProperty("--mx", "50%");
+          box.style.setProperty("--my", "50%");
+          box.style.transform = "";
+        });
+      }
+
+      box.addEventListener("pointerdown", (e) => {
+        triggerGlassTouchOpen(box, e.clientX, e.clientY);
+      });
+
+      if (box.classList.contains("card")) {
+        box.addEventListener("click", () => {
+          setTimeout(() => openCardModal(box), 95);
+        });
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeCardModal);
+    document.getElementById("modalCloseGhost").addEventListener("click", closeCardModal);
+    document.getElementById("modalContactBtn").addEventListener("click", closeCardModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeCardModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal();
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const name = chip.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(name).catch(() => {});
+        }
+        showToast(`${name} selected!`);
+      });
+    });
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.classList.remove("show"); }, 2400);
+    }
+
+    document.getElementById("copySiteBtn").addEventListener("click", () => {
+      const url = window.location.href || "https://chanukasankalpa.github.io";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          () => showToast("Website link copied!"),
+          () => showToast(url)
+        );
+      } else {
+        showToast(url);
+      }
+    });
+
+    document.getElementById("sendCustomWaBtn").addEventListener("click", () => {
+      const baseHref = document.getElementById("waDirectLink").href.split("?")[0];
+      const input = document.getElementById("waCustomInput");
+      const text = input.value.trim() || "Hi Chanuka, I visited your website!";
+      const finalUrl = `${baseHref}?text=${encodeURIComponent(text)}`;
+      window.open(finalUrl, "_blank", "noopener");
+      showToast("Opening WhatsApp...");
+    });
+
+    const dotEl = document.getElementById("cursorDot");
+    const ringEl = document.getElementById("cursorRing");
+    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+
+    if (!isCoarsePointer && dotEl && ringEl) {
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dotEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      }, { passive: true });
+
+      document.querySelectorAll("a, button, .card, .chip, .insta-story-ring").forEach((el) => {
+        el.addEventListener("mouseenter", () => ringEl.classList.add("hover-active"));
+        el.addEventListener("mouseleave", () => ringEl.classList.remove("hover-active"));
+      });
+
+      function animateCursorRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ringEl.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(animateCursorRing);
+      }
+      requestAnimationFrame(animateCursorRing);
+    }
+
+    const canvas = document.getElementById("sakuraCanvas");
+    const ctx = canvas.getContext("2d");
+    let petals = [];
+    const pointer = { x: -999, y: -999 };
+    let lastTrailTime = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const baseCount = isLowSpec ? 18 : 38;
+      const count = Math.min(baseCount, Math.floor((canvas.width * canvas.height) / (isLowSpec ? 52000 : 34000)));
+      petals = Array.from({ length: Math.max(10, count) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 4.5 + 4,
+        vy: Math.random() * 0.65 + 0.35,
+        vx: (Math.random() - 0.3) * 0.45,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.025,
+        swayPhase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.42 + 0.24,
+        trail: false
+      }));
+    }
+
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    if (!isCoarsePointer) {
+      window.addEventListener("mousemove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+
+        if (!isLowSpec) {
+          const now = performance.now();
+          if (now - lastTrailTime > 65 && petals.length < 64) {
+            lastTrailTime = now;
+            petals.push({
+              x: e.clientX + (Math.random() - 0.5) * 10,
+              y: e.clientY + (Math.random() - 0.5) * 10,
+              size: Math.random() * 3.8 + 3.2,
+              vy: Math.random() * 0.65 + 0.35,
+              vx: (Math.random() - 0.5) * 0.85,
+              angle: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.04,
+              swayPhase: Math.random() * Math.PI * 2,
+              alpha: 0.68,
+              trail: true
+            });
+          }
+        }
+      }, { passive: true });
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.alpha;
+      const grad = ctx.createRadialGradient(0, -p.size * 0.2, 0.5, 0, 0, p.size * 1.15);
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(0.55, "#fbcfe8");
+      grad.addColorStop(1, "#f472b6");
+      ctx.fillStyle = grad;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(p.size * 0.95, -p.size * 0.75, p.size * 1.05, p.size * 0.45, 0, p.size);
+      ctx.bezierCurveTo(-p.size * 1.05, p.size * 0.45, -p.size * 0.95, -p.size * 0.75, 0, -p.size);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function stepSakura() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.swayPhase += 0.018;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
+        p.y += p.vy;
+        p.angle += p.spin;
+
+        if (!isCoarsePointer) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 75 && dist > 0.1) {
+            const push = (75 - dist) / 75;
+            p.x += (dx / dist) * push * 1.6;
+            p.y += (dy / dist) * push * 1.2;
+          }
+        }
+
+        if (p.trail) {
+          p.alpha -= 0.012;
+          if (p.alpha <= 0.02 || p.y > canvas.height + 20) {
+            petals.splice(i, 1);
+            continue;
+          }
+        } else if (p.y > canvas.height + 20) {
+          p.y = -18;
+          p.x = Math.random() * canvas.width;
+        }
+
+        if (p.x > canvas.width + 24) p.x = -24;
+        if (p.x < -24) p.x = canvas.width + 24;
+
+        drawPetal(p);
+      }
+      requestAnimationFrame(stepSakura);
+    }
+
+    resizeCanvas();
+    requestAnimationFrame(stepSakura);
+  </script>
+</body>
+</html>
