@@ -12,8 +12,6 @@
       --muted: #9ca3af;
       --accent: #38bdf8;
       --accent-2: #a855f7;
-      --kali-blue: #2677eb;
-      --kali-green: #22c55e;
       --border: rgba(255, 255, 255, 0.1);
     }
 
@@ -58,152 +56,116 @@
       overflow-x: hidden;
     }
 
-    /* Kali Linux Boot & Window Open Overlay */
-    .kali-boot-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #060b14 0%, #000000 78%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 3000;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    /* Kali Linux Compositor Window Opening & Closing Animations */
+    @keyframes kaliWindowOpen {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) scale(0.88) translateY(26px);
+        filter: blur(6px);
+      }
+      65% {
+        opacity: 1;
+        transform: perspective(1000px) scale(1.008) translateY(-2px);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) scale(1) translateY(0);
+        filter: blur(0);
+      }
     }
 
-    .kali-boot-screen.boot-done {
-      opacity: 0;
-      visibility: hidden;
+    @keyframes kaliWindowClose {
+      0% {
+        opacity: 1;
+        transform: perspective(1000px) scale(1) translateY(0);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(1000px) scale(0.84) translateY(36px);
+        filter: blur(8px);
+      }
+    }
+
+    @keyframes kaliModalOpen {
+      0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(18px);
+        filter: blur(4px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.015) translateY(-1px);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes kaliModalClose {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.82) translateY(20px);
+        filter: blur(5px);
+      }
+    }
+
+    .kali-window-stage {
+      transform-origin: center 18%;
+      animation: kaliWindowOpen 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity, filter;
+    }
+
+    .kali-window-stage.window-closing {
+      animation: kaliWindowClose 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
       pointer-events: none;
     }
 
-    .kali-terminal-window {
-      width: 100%;
-      max-width: 540px;
-      background: rgba(8, 12, 20, 0.96);
+    .kali-window-stage.window-minimized {
+      display: none;
+    }
+
+    /* Minimized Window Restore Pill (Kali Panel Style) */
+    .kali-dock-restore {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(14, 24, 42, 0.55), #000000 80%);
+      z-index: 2500;
+      padding: 20px;
+    }
+
+    .kali-dock-restore.show {
+      display: flex;
+      animation: kaliModalOpen 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .kali-restore-card {
+      background: rgba(9, 13, 22, 0.94);
       border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 12px;
-      box-shadow:
-        0 26px 70px rgba(0, 0, 0, 0.95),
-        0 0 32px rgba(38, 119, 235, 0.26);
-      overflow: hidden;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      animation: kaliTermPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+      border-radius: 16px;
+      padding: 22px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 28px rgba(56, 189, 248, 0.2);
+      max-width: 340px;
+      width: 100%;
     }
 
-    @keyframes kaliTermPop {
-      from {
-        opacity: 0;
-        transform: scale(0.84) translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    .kali-titlebar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 14px;
-      background: linear-gradient(90deg, #0d1626, #111b2e);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      user-select: none;
-    }
-
-    .kali-win-controls {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .kali-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .kali-dot.close { background: #ef4444; }
-    .kali-dot.min { background: #f59e0b; }
-    .kali-dot.max { background: #22c55e; }
-
-    .kali-term-body {
-      padding: 16px 18px 18px;
-      font-size: 0.84rem;
-      line-height: 1.65;
-      color: #e2e8f0;
-      min-height: 168px;
-    }
-
-    .kali-prompt {
-      color: #38bdf8;
-      font-weight: 700;
-    }
-
-    .kali-path {
-      color: #a855f7;
-      font-weight: 700;
-    }
-
-    .kali-ok {
-      color: #22c55e;
-      font-weight: 700;
-    }
-
-    .kali-log-line {
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .kali-log-line.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .kali-skip-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 12px;
-    }
-
-    .kali-skip-btn {
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: 0.74rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .kali-skip-btn:hover {
-      background: rgba(56, 189, 248, 0.25);
-      color: #ffffff;
-    }
-
-    /* Main Desktop Window Open Animation */
-    .kali-desktop-stage {
-      opacity: 0;
-      transform: scale(0.93) translateY(22px);
-      filter: blur(4px);
-      transform-origin: center top;
-      transition:
-        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.55s ease;
-    }
-
-    .kali-desktop-stage.window-opened {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      filter: blur(0);
+    .kali-restore-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 8px 0 16px;
     }
 
     #ambientCanvas {
@@ -229,10 +191,10 @@
 
     .reveal-item {
       opacity: 0;
-      transform: translateY(26px) scale(0.985);
+      transform: translateY(24px) scale(0.985);
       transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--reveal-delay, 0ms);
       will-change: opacity, transform;
     }
@@ -416,13 +378,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 16px;
-      background: rgba(17, 25, 40, 0.9);
+      padding: 6px 14px;
+      background: rgba(15, 23, 38, 0.92);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.74rem;
       color: #94a3b8;
     }
+
+    .kali-win-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kali-win-btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      color: transparent;
+      transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease;
+    }
+
+    .kali-win-btn:hover {
+      transform: scale(1.16);
+      color: rgba(0, 0, 0, 0.85);
+      filter: brightness(1.1);
+    }
+
+    .kali-win-btn.close { background: #ef4444; }
+    .kali-win-btn.min { background: #f59e0b; }
+    .kali-win-btn.max { background: #22c55e; }
 
     .header-main-row {
       display: flex;
@@ -530,7 +523,7 @@
     @keyframes cardPopIn {
       from {
         opacity: 0;
-        transform: translateY(14px) scale(0.985);
+        transform: translateY(14px) scale(0.96);
       }
       to {
         opacity: 1;
@@ -1082,6 +1075,7 @@
       background: rgba(37, 211, 102, 0.18);
     }
 
+    /* Modal with Kali Window Open & Close Effect */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1092,11 +1086,25 @@
       justify-content: center;
       padding: 20px;
       z-index: 1200;
+      opacity: 0;
+      transition: opacity 0.26s ease;
     }
 
     .modal-backdrop.open {
       display: flex;
-      animation: kaliTermPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+      opacity: 1;
+    }
+
+    .modal-backdrop.open .modal-box {
+      animation: kaliModalOpen 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .modal-backdrop.closing {
+      opacity: 0;
+    }
+
+    .modal-backdrop.closing .modal-box {
+      animation: kaliModalClose 0.24s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     .modal-box {
@@ -1136,12 +1144,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s, transform 0.18s;
     }
 
     .modal-close:hover {
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--accent);
+      background: rgba(239, 68, 68, 0.24);
+      color: #fca5a5;
+      transform: scale(1.08);
     }
 
     .modal-box h3 {
@@ -1209,7 +1218,7 @@
 
     .toast.show {
       display: block;
-      animation: cardPopIn 0.25s ease both;
+      animation: kaliModalOpen 0.25s ease both;
     }
 
     footer {
@@ -1234,39 +1243,19 @@
   </style>
 </head>
 <body>
-  <!-- Kali Linux Window Open Boot Terminal -->
-  <div class="kali-boot-screen" id="kaliBootScreen" aria-hidden="true">
-    <div class="kali-terminal-window">
-      <div class="kali-titlebar">
-        <div class="kali-win-controls">
-          <span class="kali-dot close"></span>
-          <span class="kali-dot min"></span>
-          <span class="kali-dot max"></span>
-        </div>
-        <span>chanux@kali: ~/portfolio</span>
-        <span>bash</span>
-      </div>
-      <div class="kali-term-body">
-        <div>
-          <span class="kali-prompt">┌──(chanux㉿kali)-[</span><span class="kali-path">~/portfolio</span><span class="kali-prompt">]</span>
-        </div>
-        <div>
-          <span class="kali-prompt">└─$</span> <span id="kaliCmdText"></span><span class="cursor-caret" aria-hidden="true"></span>
-        </div>
-        <div class="kali-log-line" id="kaliLog1">[ <span class="kali-ok">OK</span> ] Loading Xfce / Kali Desktop Compositor...</div>
-        <div class="kali-log-line" id="kaliLog2">[ <span class="kali-ok">OK</span> ] Mounting chanukasankalpa.github.io workspace...</div>
-        <div class="kali-log-line" id="kaliLog3">[ <span class="kali-ok">OK</span> ] Opening portfolio window...</div>
-        <div class="kali-skip-row">
-          <button class="kali-skip-btn" type="button" id="skipKaliBoot">Skip [Enter]</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <div class="kali-desktop-stage" id="kaliDesktopStage">
+  <!-- Minimized/Closed Window Restore Overlay -->
+  <div class="kali-dock-restore" id="kaliDockRestore">
+    <div class="kali-restore-card">
+      <div class="brand">chanux<span>.</span></div>
+      <p>Window closed / minimized. Click below to open again with the Kali window effect.</p>
+      <button class="btn" type="button" id="reopenWindowBtn">Open Window</button>
+    </div>
+  </div>
+
+  <div class="kali-window-stage" id="kaliWindowStage">
     <div class="top-cover">
       <div class="top-cover-overlay">
         <div class="cover-title">Chanuka Sankalpa</div>
@@ -1284,12 +1273,12 @@
       <header>
         <div class="kali-header-strip">
           <div class="kali-win-controls">
-            <span class="kali-dot close"></span>
-            <span class="kali-dot min"></span>
-            <span class="kali-dot max"></span>
+            <button class="kali-win-btn close" type="button" id="winCloseBtn" title="Close window">&times;</button>
+            <button class="kali-win-btn min" type="button" id="winMinBtn" title="Minimize window">&minus;</button>
+            <button class="kali-win-btn max" type="button" id="winReplayBtn" title="Replay window open effect">+</button>
           </div>
           <span>chanux@kali: ~/chanukasankalpa.github.io</span>
-          <span>GUI • Active</span>
+          <span>Xfce • Compositor</span>
         </div>
         <div class="header-main-row">
           <div class="brand" id="brandLogo">chanux<span>.</span></div>
@@ -1577,44 +1566,34 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Kali Linux Boot Terminal -> Desktop Window Open Sequence
-    const bootScreen = document.getElementById("kaliBootScreen");
-    const desktopStage = document.getElementById("kaliDesktopStage");
-    const cmdText = document.getElementById("kaliCmdText");
-    const log1 = document.getElementById("kaliLog1");
-    const log2 = document.getElementById("kaliLog2");
-    const log3 = document.getElementById("kaliLog3");
-    const skipBtn = document.getElementById("skipKaliBoot");
-    let bootFinished = false;
+    // Kali Linux Window Open / Close Controls
+    const windowStage = document.getElementById("kaliWindowStage");
+    const dockRestore = document.getElementById("kaliDockRestore");
 
-    function finishKaliBoot() {
-      if (bootFinished) return;
-      bootFinished = true;
-      bootScreen.classList.add("boot-done");
-      desktopStage.classList.add("window-opened");
+    function triggerKaliClose() {
+      windowStage.classList.add("window-closing");
+      setTimeout(() => {
+        windowStage.classList.add("window-minimized");
+        windowStage.classList.remove("window-closing");
+        dockRestore.classList.add("show");
+      }, 340);
     }
 
-    const bootCommand = "./launch-chanux.sh --gui";
-    let cmdIdx = 0;
-    function typeKaliCommand() {
-      if (bootFinished) return;
-      if (cmdIdx < bootCommand.length) {
-        cmdText.textContent += bootCommand[cmdIdx];
-        cmdIdx++;
-        setTimeout(typeKaliCommand, 32);
-      } else {
-        setTimeout(() => log1.classList.add("show"), 120);
-        setTimeout(() => log2.classList.add("show"), 320);
-        setTimeout(() => log3.classList.add("show"), 520);
-        setTimeout(finishKaliBoot, 850);
-      }
+    function triggerKaliOpen() {
+      dockRestore.classList.remove("show");
+      windowStage.classList.remove("window-minimized", "window-closing");
+      windowStage.style.animation = "none";
+      windowStage.offsetHeight;
+      windowStage.style.animation = "kaliWindowOpen 0.55s cubic-bezier(0.16, 1, 0.3, 1) both";
     }
-    typeKaliCommand();
 
-    skipBtn.addEventListener("click", finishKaliBoot);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !bootFinished) finishKaliBoot();
+    document.getElementById("winCloseBtn").addEventListener("click", triggerKaliClose);
+    document.getElementById("winMinBtn").addEventListener("click", triggerKaliClose);
+    document.getElementById("winReplayBtn").addEventListener("click", () => {
+      triggerKaliOpen();
+      showToast("Replayed window open effect!");
     });
+    document.getElementById("reopenWindowBtn").addEventListener("click", triggerKaliOpen);
 
     document.getElementById("brandLogo").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1727,11 +1706,16 @@
         span.textContent = t;
         modalTags.appendChild(span);
       });
+      modal.classList.remove("closing");
       modal.classList.add("open");
     }
 
     function closeCardModal() {
-      modal.classList.remove("open");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.add("closing");
+      setTimeout(() => {
+        modal.classList.remove("open", "closing");
+      }, 230);
     }
 
     document.querySelectorAll(".moving-dashed-box").forEach((box) => {
