@@ -12,6 +12,8 @@
       --muted: #9ca3af;
       --accent: #38bdf8;
       --accent-2: #a855f7;
+      --kali-blue: #2677eb;
+      --kali-green: #22c55e;
       --border: rgba(255, 255, 255, 0.1);
     }
 
@@ -54,6 +56,154 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
+    }
+
+    /* Kali Linux Boot & Window Open Overlay */
+    .kali-boot-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #060b14 0%, #000000 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 3000;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+
+    .kali-boot-screen.boot-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .kali-terminal-window {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(8, 12, 20, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 12px;
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.95),
+        0 0 32px rgba(38, 119, 235, 0.26);
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      animation: kaliTermPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes kaliTermPop {
+      from {
+        opacity: 0;
+        transform: scale(0.84) translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .kali-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: linear-gradient(90deg, #0d1626, #111b2e);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      user-select: none;
+    }
+
+    .kali-win-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kali-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .kali-dot.close { background: #ef4444; }
+    .kali-dot.min { background: #f59e0b; }
+    .kali-dot.max { background: #22c55e; }
+
+    .kali-term-body {
+      padding: 16px 18px 18px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      min-height: 168px;
+    }
+
+    .kali-prompt {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .kali-path {
+      color: #a855f7;
+      font-weight: 700;
+    }
+
+    .kali-ok {
+      color: #22c55e;
+      font-weight: 700;
+    }
+
+    .kali-log-line {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .kali-log-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .kali-skip-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .kali-skip-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .kali-skip-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+    }
+
+    /* Main Desktop Window Open Animation */
+    .kali-desktop-stage {
+      opacity: 0;
+      transform: scale(0.93) translateY(22px);
+      filter: blur(4px);
+      transform-origin: center top;
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.55s ease;
+    }
+
+    .kali-desktop-stage.window-opened {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
     }
 
     #ambientCanvas {
@@ -114,7 +264,6 @@
       align-items: flex-end;
       justify-content: center;
       padding-bottom: 34px;
-      animation: coverFadeDown 0.85s ease both;
       overflow: hidden;
       z-index: 1;
     }
@@ -134,17 +283,6 @@
       z-index: 1;
     }
 
-    @keyframes coverFadeDown {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     .top-cover-overlay {
       position: relative;
       text-align: center;
@@ -158,7 +296,6 @@
       letter-spacing: 0.4px;
       color: #ffffff;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
-      animation: textSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .top-cover-overlay .cover-sub {
@@ -167,18 +304,6 @@
       margin-top: 4px;
       letter-spacing: 0.6px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
-      animation: textSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes textSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     /* Instagram Active Story Ring (No Neon Glow) */
@@ -254,30 +379,15 @@
     }
 
     @keyframes instaStorySpin {
-      0% {
-        transform: rotate(0deg) scale(1);
-      }
-      50% {
-        transform: rotate(200deg) scale(1.04);
-      }
-      100% {
-        transform: rotate(360deg) scale(1);
-      }
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(200deg) scale(1.04); }
+      100% { transform: rotate(360deg) scale(1); }
     }
 
     @keyframes instaStoryPulse {
-      0%, 100% {
-        opacity: 0;
-        transform: rotate(0deg);
-      }
-      45% {
-        opacity: 0.55;
-        transform: rotate(90deg);
-      }
-      75% {
-        opacity: 0;
-        transform: rotate(180deg);
-      }
+      0%, 100% { opacity: 0; transform: rotate(0deg); }
+      45% { opacity: 0.55; transform: rotate(90deg); }
+      75% { opacity: 0; transform: rotate(180deg); }
     }
 
     .container {
@@ -288,20 +398,37 @@
       padding: 20px 20px 100px;
     }
 
+    /* Kali Linux Window Header Bar */
     header {
       position: sticky;
       top: 12px;
       z-index: 50;
+      margin-bottom: 40px;
+      border-radius: 16px;
+      background: rgba(9, 11, 15, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.82);
+      overflow: hidden;
+    }
+
+    .kali-header-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+      background: rgba(17, 25, 40, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .header-main-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 40px;
-      padding: 14px 20px;
-      border-radius: 16px;
-      background: rgba(9, 11, 15, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      padding: 12px 20px;
     }
 
     /* Animated chanux. Brand Logo */
@@ -524,12 +651,8 @@
     }
 
     @keyframes dotPing {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-      }
-      50% {
-        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-      }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
 
     h1.shimmer-title {
@@ -973,7 +1096,7 @@
 
     .modal-backdrop.open {
       display: flex;
-      animation: cardPopIn 0.2s ease both;
+      animation: kaliTermPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .modal-box {
@@ -1100,10 +1223,10 @@
       .top-cover { height: 260px; }
       .insta-story-ring { width: 132px; height: 132px; padding: 3.5px; }
       .insta-avatar { border-width: 3px; }
-      header {
+      header { position: static; }
+      .header-main-row {
         flex-direction: column;
         gap: 10px;
-        position: static;
       }
       nav { gap: 12px; justify-content: center; }
       .hero { padding: 24px 20px; }
@@ -1111,285 +1234,327 @@
   </style>
 </head>
 <body>
-  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <div class="top-cover">
-    <div class="top-cover-overlay">
-      <div class="cover-title">Chanuka Sankalpa</div>
-      <div class="cover-sub">Creator • Editor • Tech Explorer</div>
+  <!-- Kali Linux Window Open Boot Terminal -->
+  <div class="kali-boot-screen" id="kaliBootScreen" aria-hidden="true">
+    <div class="kali-terminal-window">
+      <div class="kali-titlebar">
+        <div class="kali-win-controls">
+          <span class="kali-dot close"></span>
+          <span class="kali-dot min"></span>
+          <span class="kali-dot max"></span>
+        </div>
+        <span>chanux@kali: ~/portfolio</span>
+        <span>bash</span>
+      </div>
+      <div class="kali-term-body">
+        <div>
+          <span class="kali-prompt">┌──(chanux㉿kali)-[</span><span class="kali-path">~/portfolio</span><span class="kali-prompt">]</span>
+        </div>
+        <div>
+          <span class="kali-prompt">└─$</span> <span id="kaliCmdText"></span><span class="cursor-caret" aria-hidden="true"></span>
+        </div>
+        <div class="kali-log-line" id="kaliLog1">[ <span class="kali-ok">OK</span> ] Loading Xfce / Kali Desktop Compositor...</div>
+        <div class="kali-log-line" id="kaliLog2">[ <span class="kali-ok">OK</span> ] Mounting chanukasankalpa.github.io workspace...</div>
+        <div class="kali-log-line" id="kaliLog3">[ <span class="kali-ok">OK</span> ] Opening portfolio window...</div>
+        <div class="kali-skip-row">
+          <button class="kali-skip-btn" type="button" id="skipKaliBoot">Skip [Enter]</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="container">
-    <div class="profile-center-wrap">
-      <div class="insta-story-ring" title="Chanuka Sankalpa">
-        <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" />
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="kali-desktop-stage" id="kaliDesktopStage">
+    <div class="top-cover">
+      <div class="top-cover-overlay">
+        <div class="cover-title">Chanuka Sankalpa</div>
+        <div class="cover-sub">Creator • Editor • Tech Explorer</div>
       </div>
     </div>
 
-    <header>
-      <div class="brand" id="brandLogo">chanux<span>.</span></div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#work">What I Do</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#projects">Focus</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <section class="hero moving-dashed-box reveal-item" id="about">
-      <div class="hero-top-row">
-        <span class="tag">Sri Lanka • G.C.E. A/L &amp; Creator</span>
-        <span class="role-pill">
-          <span class="status-dot"></span>
-          <span class="role-text" id="roleSwitcher"></span>
-          <span class="cursor-caret" aria-hidden="true"></span>
-        </span>
-      </div>
-
-      <h1 class="shimmer-title">Welcome, I'm Chanuka Sankalpa.</h1>
-      <p class="lead-text">
-        I'm a G.C.E. Advanced Level student focused on science and technology while creating short-form edits, custom visual branding, and Windows/PC tweaks.
-      </p>
-
-      <div class="highlights-strip">
-        <div class="highlight-item reveal-item" style="--reveal-delay: 60ms;">
-          <div class="highlight-label">A/L Subjects</div>
-          <div class="highlight-value">Physics, Maths, Chem, ICT</div>
-        </div>
-        <div class="highlight-item reveal-item" style="--reveal-delay: 130ms;">
-          <div class="highlight-label">Video &amp; Edits</div>
-          <div class="highlight-value">CapCut &amp; Branding</div>
-        </div>
-        <div class="highlight-item reveal-item" style="--reveal-delay: 200ms;">
-          <div class="highlight-label">System &amp; Tech</div>
-          <div class="highlight-value">Windows Tweaks &amp; Web</div>
+    <div class="container">
+      <div class="profile-center-wrap">
+        <div class="insta-story-ring" title="Chanuka Sankalpa">
+          <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" />
         </div>
       </div>
 
-      <div class="hero-actions">
-        <a class="btn" href="#contact">Get in Touch</a>
-        <a class="btn-ghost" href="#projects">Explore Focus</a>
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="section-header-row reveal-item">
-        <h2 class="anim-heading">What I Do</h2>
-        <div class="filter-tabs" id="filterTabs">
-          <button class="filter-btn active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="content">Content</button>
-          <button class="filter-btn" type="button" data-filter="tech">PC &amp; Tech</button>
-          <button class="filter-btn" type="button" data-filter="study">A/L</button>
-        </div>
-      </div>
-
-      <div class="grid" id="workGrid">
-        <div
-          class="card moving-dashed-box reveal-item"
-          style="--reveal-delay: 60ms;"
-          data-category="content"
-          data-title="Video & Content Creation"
-          data-desc="Creating short-form edits, Sinhala quotes, visual overlays, and clean page branding using CapCut."
-          data-tags="CapCut,Short-Form Edits,Visual Branding"
-        >
-          <h3>Video &amp; Content Creation</h3>
-          <p>Creating short-form edits, quotes, and clean visual branding using CapCut.</p>
-          <div class="card-meta-row">
-            <span class="badge-soft">Short-Form • Edits</span>
-            <span class="card-open-hint">Details →</span>
+      <header>
+        <div class="kali-header-strip">
+          <div class="kali-win-controls">
+            <span class="kali-dot close"></span>
+            <span class="kali-dot min"></span>
+            <span class="kali-dot max"></span>
           </div>
+          <span>chanux@kali: ~/chanukasankalpa.github.io</span>
+          <span>GUI • Active</span>
         </div>
+        <div class="header-main-row">
+          <div class="brand" id="brandLogo">chanux<span>.</span></div>
+          <nav>
+            <a href="#about">About</a>
+            <a href="#work">What I Do</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#projects">Focus</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
 
-        <div
-          class="card moving-dashed-box reveal-item"
-          style="--reveal-delay: 140ms;"
-          data-category="tech"
-          data-title="PC & OS Tweaking"
-          data-desc="Exploring Windows interface customization, background service optimization, and handy batch/automation scripts."
-          data-tags="Windows Tweaks,Scripts,UI Customization"
-        >
-          <h3>PC &amp; OS Tweaking</h3>
-          <p>Exploring Windows interface customization, performance tuning, and automation scripts.</p>
-          <div class="card-meta-row">
-            <span class="badge-soft">Windows • Scripts</span>
-            <span class="card-open-hint">Details →</span>
-          </div>
-        </div>
-
-        <div
-          class="card moving-dashed-box reveal-item"
-          style="--reveal-delay: 220ms;"
-          data-category="study"
-          data-title="A/L Studies & Tech"
-          data-desc="Balancing G.C.E. A/L revision across Physics, Combined Maths, Chemistry, and ICT with hands-on web builds."
-          data-tags="Physics,Combined Maths,Chemistry,ICT"
-        >
-          <h3>A/L Studies &amp; Tech</h3>
-          <p>Studying Physics, Combined Maths, Chemistry, and ICT while building web projects.</p>
-          <div class="card-meta-row">
-            <span class="badge-soft">A/L • ICT</span>
-            <span class="card-open-hint">Details →</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="toolkit-box moving-dashed-box reveal-item" id="toolkit">
-      <h2 class="anim-heading">Toolkit &amp; Interests</h2>
-      <div class="toolkit-grid">
-        <div class="toolkit-group reveal-item" style="--reveal-delay: 70ms;">
-          <h3>Editing &amp; Visuals</h3>
-          <div class="chip-list">
-            <span class="chip">CapCut</span>
-            <span class="chip">Short-Form Edits</span>
-            <span class="chip">Monochrome &amp; Neon GUI</span>
-            <span class="chip">Custom Logos</span>
-          </div>
-        </div>
-        <div class="toolkit-group reveal-item" style="--reveal-delay: 150ms;">
-          <h3>PC &amp; System</h3>
-          <div class="chip-list">
-            <span class="chip">Windows Tweaks</span>
-            <span class="chip">Batch &amp; Scripts</span>
-            <span class="chip">Dual Display</span>
-            <span class="chip">GitHub Pages</span>
-          </div>
-        </div>
-        <div class="toolkit-group reveal-item" style="--reveal-delay: 230ms;">
-          <h3>Academics</h3>
-          <div class="chip-list">
-            <span class="chip">Physics</span>
-            <span class="chip">Combined Maths</span>
-            <span class="chip">Chemistry</span>
-            <span class="chip">ICT</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-header-row reveal-item">
-        <h2 class="anim-heading">Focus &amp; Projects</h2>
-      </div>
-      <div class="grid">
-        <div
-          class="card moving-dashed-box reveal-item"
-          style="--reveal-delay: 60ms;"
-          data-title="Content Pages & Branding"
-          data-desc="Producing rhythmic short-form edits, quote visuals, and consistent black/monochrome page aesthetics."
-          data-tags="Creator,CapCut,Page Identity"
-        >
-          <h3>Content Pages &amp; Branding</h3>
-          <p>Producing rhythmic short-form edits, quote visuals, and consistent page aesthetics for short-form audiences.</p>
-          <div class="card-meta-row">
-            <span class="badge-soft">Creator</span>
-            <span class="card-open-hint">Details →</span>
-          </div>
-        </div>
-
-        <div
-          class="card moving-dashed-box reveal-item"
-          style="--reveal-delay: 140ms;"
-          data-title="Desktop & UI Customization"
-          data-desc="Refining desktop visual flow, dark interfaces, smooth animations, and clean responsive web layouts."
-          data-tags="Dark UI,Animations,Responsive Layout"
-        >
-          <h3>Desktop &amp; UI Customization</h3>
-          <p>Refining desktop layout, visual smoothness, and responsive dark interfaces like this site.</p>
-          <div class="card-meta-row">
-            <span class="badge-soft">UI &amp; Setup</span>
-            <span class="card-open-hint">Details →</span>
-          </div>
-        </div>
-
-        <div
-          class="card moving-dashed-box reveal-item"
-          style="--reveal-delay: 220ms;"
-          data-title="Exam Prep & Web Practice"
-          data-desc="Practicing A/L past papers and core ICT concepts alongside clean HTML, CSS, and JavaScript experiments."
-          data-tags="A/L Prep,HTML/CSS/JS,GitHub Pages"
-        >
-          <h3>Exam Prep &amp; Web Practice</h3>
-          <p>Balancing A/L past-paper practice and ICT concepts with hands-on HTML, CSS, and JS builds.</p>
-          <div class="card-meta-row">
-            <span class="badge-soft">Study &amp; Web</span>
-            <span class="card-open-hint">Details →</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-box moving-dashed-box reveal-item" id="contact">
-      <div class="contact-top">
-        <div>
-          <h3>Social Profiles &amp; Contact</h3>
-          <p style="color: var(--muted); font-size: 0.92rem;">
-            Reach out via Facebook, Instagram, Telegram, or send a direct WhatsApp message.
-          </p>
-        </div>
-        <button class="btn" type="button" id="copySiteBtn">Copy Website Link</button>
-      </div>
-
-      <div class="quick-msg-bar">
-        <input
-          class="quick-input"
-          type="text"
-          id="waCustomInput"
-          placeholder="Type a quick message for WhatsApp..."
-          aria-label="Quick WhatsApp message"
-        />
-        <button class="btn" type="button" id="sendCustomWaBtn">Send on WhatsApp</button>
-      </div>
-
-      <div class="social-grid">
-        <a class="social-card fb" href="https://www.facebook.com/share/1C9SzZkgCn/" target="_blank" rel="noopener">
-          <span class="social-left">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
-            </svg>
-            Facebook
+      <section class="hero moving-dashed-box reveal-item" id="about">
+        <div class="hero-top-row">
+          <span class="tag">Sri Lanka • G.C.E. A/L &amp; Creator</span>
+          <span class="role-pill">
+            <span class="status-dot"></span>
+            <span class="role-text" id="roleSwitcher"></span>
+            <span class="cursor-caret" aria-hidden="true"></span>
           </span>
-          <img src="avatar.jpg" alt="Chanuka Sankalpa Facebook" class="social-profile-thumb" />
-        </a>
+        </div>
 
-        <a class="social-card ig" href="https://www.instagram.com/chanuka_s7?dmpr=MXh3OGF2d3JzZWtyMQ==" target="_blank" rel="noopener">
-          <span class="social-left">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
-            </svg>
-            Instagram
-          </span>
-          <img src="avatar.jpg" alt="Chanuka Sankalpa Instagram" class="social-profile-thumb" />
-        </a>
+        <h1 class="shimmer-title">Welcome, I'm Chanuka Sankalpa.</h1>
+        <p class="lead-text">
+          I'm a G.C.E. Advanced Level student focused on science and technology while creating short-form edits, custom visual branding, and Windows/PC tweaks.
+        </p>
 
-        <a class="social-card tg" href="https://t.me/chanukasankalpa" target="_blank" rel="noopener">
-          <span class="social-left">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21.94 4.66c.19-.8-.58-1.48-1.34-1.18L2.5 10.6c-.82.32-.77 1.5.08 1.75l4.43 1.38 1.71 5.45c.24.76 1.21.97 1.73.38l2.46-2.78 4.65 3.43c.65.48 1.57.12 1.74-.67l2.2-12.73zM8.57 13.02l9.78-6.16-7.79 7.51-.3 3.22-1.69-4.57z"/>
-            </svg>
-            Telegram
-          </span>
-          <img src="avatar.jpg" alt="Chanuka Sankalpa Telegram" class="social-profile-thumb" />
-        </a>
+        <div class="highlights-strip">
+          <div class="highlight-item reveal-item" style="--reveal-delay: 60ms;">
+            <div class="highlight-label">A/L Subjects</div>
+            <div class="highlight-value">Physics, Maths, Chem, ICT</div>
+          </div>
+          <div class="highlight-item reveal-item" style="--reveal-delay: 130ms;">
+            <div class="highlight-label">Video &amp; Edits</div>
+            <div class="highlight-value">CapCut &amp; Branding</div>
+          </div>
+          <div class="highlight-item reveal-item" style="--reveal-delay: 200ms;">
+            <div class="highlight-label">System &amp; Tech</div>
+            <div class="highlight-value">Windows Tweaks &amp; Web</div>
+          </div>
+        </div>
 
-        <a class="social-card wa" id="waDirectLink" href="https://wa.me/94779197528?text=Hi%20Chanuka%2C%20I%20visited%20your%20website!" target="_blank" rel="noopener">
-          <span class="social-left">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-            </svg>
-            WhatsApp
-          </span>
-          <img src="avatar.jpg" alt="Chanuka Sankalpa WhatsApp" class="social-profile-thumb" />
-        </a>
-      </div>
-    </section>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Get in Touch</a>
+          <a class="btn-ghost" href="#projects">Explore Focus</a>
+        </div>
+      </section>
 
-    <footer class="reveal-item">
-      &copy; <span id="year"></span> Chanuka Sankalpa. All rights reserved.
-    </footer>
+      <section id="work">
+        <div class="section-header-row reveal-item">
+          <h2 class="anim-heading">What I Do</h2>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="content">Content</button>
+            <button class="filter-btn" type="button" data-filter="tech">PC &amp; Tech</button>
+            <button class="filter-btn" type="button" data-filter="study">A/L</button>
+          </div>
+        </div>
+
+        <div class="grid" id="workGrid">
+          <div
+            class="card moving-dashed-box reveal-item"
+            style="--reveal-delay: 60ms;"
+            data-category="content"
+            data-title="Video & Content Creation"
+            data-desc="Creating short-form edits, Sinhala quotes, visual overlays, and clean page branding using CapCut."
+            data-tags="CapCut,Short-Form Edits,Visual Branding"
+          >
+            <h3>Video &amp; Content Creation</h3>
+            <p>Creating short-form edits, quotes, and clean visual branding using CapCut.</p>
+            <div class="card-meta-row">
+              <span class="badge-soft">Short-Form • Edits</span>
+              <span class="card-open-hint">Details →</span>
+            </div>
+          </div>
+
+          <div
+            class="card moving-dashed-box reveal-item"
+            style="--reveal-delay: 140ms;"
+            data-category="tech"
+            data-title="PC & OS Tweaking"
+            data-desc="Exploring Windows interface customization, background service optimization, and handy batch/automation scripts."
+            data-tags="Windows Tweaks,Scripts,UI Customization"
+          >
+            <h3>PC &amp; OS Tweaking</h3>
+            <p>Exploring Windows interface customization, performance tuning, and automation scripts.</p>
+            <div class="card-meta-row">
+              <span class="badge-soft">Windows • Scripts</span>
+              <span class="card-open-hint">Details →</span>
+            </div>
+          </div>
+
+          <div
+            class="card moving-dashed-box reveal-item"
+            style="--reveal-delay: 220ms;"
+            data-category="study"
+            data-title="A/L Studies & Tech"
+            data-desc="Balancing G.C.E. A/L revision across Physics, Combined Maths, Chemistry, and ICT with hands-on web builds."
+            data-tags="Physics,Combined Maths,Chemistry,ICT"
+          >
+            <h3>A/L Studies &amp; Tech</h3>
+            <p>Studying Physics, Combined Maths, Chemistry, and ICT while building web projects.</p>
+            <div class="card-meta-row">
+              <span class="badge-soft">A/L • ICT</span>
+              <span class="card-open-hint">Details →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolkit-box moving-dashed-box reveal-item" id="toolkit">
+        <h2 class="anim-heading">Toolkit &amp; Interests</h2>
+        <div class="toolkit-grid">
+          <div class="toolkit-group reveal-item" style="--reveal-delay: 70ms;">
+            <h3>Editing &amp; Visuals</h3>
+            <div class="chip-list">
+              <span class="chip">CapCut</span>
+              <span class="chip">Short-Form Edits</span>
+              <span class="chip">Monochrome &amp; Neon GUI</span>
+              <span class="chip">Custom Logos</span>
+            </div>
+          </div>
+          <div class="toolkit-group reveal-item" style="--reveal-delay: 150ms;">
+            <h3>PC &amp; System</h3>
+            <div class="chip-list">
+              <span class="chip">Windows Tweaks</span>
+              <span class="chip">Batch &amp; Scripts</span>
+              <span class="chip">Dual Display</span>
+              <span class="chip">GitHub Pages</span>
+            </div>
+          </div>
+          <div class="toolkit-group reveal-item" style="--reveal-delay: 230ms;">
+            <h3>Academics</h3>
+            <div class="chip-list">
+              <span class="chip">Physics</span>
+              <span class="chip">Combined Maths</span>
+              <span class="chip">Chemistry</span>
+              <span class="chip">ICT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-header-row reveal-item">
+          <h2 class="anim-heading">Focus &amp; Projects</h2>
+        </div>
+        <div class="grid">
+          <div
+            class="card moving-dashed-box reveal-item"
+            style="--reveal-delay: 60ms;"
+            data-title="Content Pages & Branding"
+            data-desc="Producing rhythmic short-form edits, quote visuals, and consistent black/monochrome page aesthetics."
+            data-tags="Creator,CapCut,Page Identity"
+          >
+            <h3>Content Pages &amp; Branding</h3>
+            <p>Producing rhythmic edits, quote visuals, and consistent page aesthetics for short-form audiences.</p>
+            <div class="card-meta-row">
+              <span class="badge-soft">Creator</span>
+              <span class="card-open-hint">Details →</span>
+            </div>
+          </div>
+
+          <div
+            class="card moving-dashed-box reveal-item"
+            style="--reveal-delay: 140ms;"
+            data-title="Desktop & UI Customization"
+            data-desc="Refining desktop visual flow, dark interfaces, smooth animations, and clean responsive web layouts."
+            data-tags="Dark UI,Animations,Responsive Layout"
+          >
+            <h3>Desktop &amp; UI Customization</h3>
+            <p>Refining desktop layout, visual smoothness, and responsive dark interfaces like this site.</p>
+            <div class="card-meta-row">
+              <span class="badge-soft">UI &amp; Setup</span>
+              <span class="card-open-hint">Details →</span>
+            </div>
+          </div>
+
+          <div
+            class="card moving-dashed-box reveal-item"
+            style="--reveal-delay: 220ms;"
+            data-title="Exam Prep & Web Practice"
+            data-desc="Practicing A/L past papers and core ICT concepts alongside clean HTML, CSS, and JavaScript experiments."
+            data-tags="A/L Prep,HTML/CSS/JS,GitHub Pages"
+          >
+            <h3>Exam Prep &amp; Web Practice</h3>
+            <p>Balancing A/L past-paper practice and ICT concepts with hands-on HTML, CSS, and JS builds.</p>
+            <div class="card-meta-row">
+              <span class="badge-soft">Study &amp; Web</span>
+              <span class="card-open-hint">Details →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-box moving-dashed-box reveal-item" id="contact">
+        <div class="contact-top">
+          <div>
+            <h3>Social Profiles &amp; Contact</h3>
+            <p style="color: var(--muted); font-size: 0.92rem;">
+              Reach out via Facebook, Instagram, Telegram, or send a direct WhatsApp message.
+            </p>
+          </div>
+          <button class="btn" type="button" id="copySiteBtn">Copy Website Link</button>
+        </div>
+
+        <div class="quick-msg-bar">
+          <input
+            class="quick-input"
+            type="text"
+            id="waCustomInput"
+            placeholder="Type a quick message for WhatsApp..."
+            aria-label="Quick WhatsApp message"
+          />
+          <button class="btn" type="button" id="sendCustomWaBtn">Send on WhatsApp</button>
+        </div>
+
+        <div class="social-grid">
+          <a class="social-card fb" href="https://www.facebook.com/share/1C9SzZkgCn/" target="_blank" rel="noopener">
+            <span class="social-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+              </svg>
+              Facebook
+            </span>
+            <img src="avatar.jpg" alt="Chanuka Sankalpa Facebook" class="social-profile-thumb" />
+          </a>
+
+          <a class="social-card ig" href="https://www.instagram.com/chanuka_s7?dmpr=MXh3OGF2d3JzZWtyMQ==" target="_blank" rel="noopener">
+            <span class="social-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
+              </svg>
+              Instagram
+            </span>
+            <img src="avatar.jpg" alt="Chanuka Sankalpa Instagram" class="social-profile-thumb" />
+          </a>
+
+          <a class="social-card tg" href="https://t.me/chanukasankalpa" target="_blank" rel="noopener">
+            <span class="social-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.94 4.66c.19-.8-.58-1.48-1.34-1.18L2.5 10.6c-.82.32-.77 1.5.08 1.75l4.43 1.38 1.71 5.45c.24.76 1.21.97 1.73.38l2.46-2.78 4.65 3.43c.65.48 1.57.12 1.74-.67l2.2-12.73zM8.57 13.02l9.78-6.16-7.79 7.51-.3 3.22-1.69-4.57z"/>
+              </svg>
+              Telegram
+            </span>
+            <img src="avatar.jpg" alt="Chanuka Sankalpa Telegram" class="social-profile-thumb" />
+          </a>
+
+          <a class="social-card wa" id="waDirectLink" href="https://wa.me/94779197528?text=Hi%20Chanuka%2C%20I%20visited%20your%20website!" target="_blank" rel="noopener">
+            <span class="social-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              WhatsApp
+            </span>
+            <img src="avatar.jpg" alt="Chanuka Sankalpa WhatsApp" class="social-profile-thumb" />
+          </a>
+        </div>
+      </section>
+
+      <footer class="reveal-item">
+        &copy; <span id="year"></span> Chanuka Sankalpa. All rights reserved.
+      </footer>
+    </div>
   </div>
 
   <!-- Card Details Modal -->
@@ -1411,6 +1576,45 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Kali Linux Boot Terminal -> Desktop Window Open Sequence
+    const bootScreen = document.getElementById("kaliBootScreen");
+    const desktopStage = document.getElementById("kaliDesktopStage");
+    const cmdText = document.getElementById("kaliCmdText");
+    const log1 = document.getElementById("kaliLog1");
+    const log2 = document.getElementById("kaliLog2");
+    const log3 = document.getElementById("kaliLog3");
+    const skipBtn = document.getElementById("skipKaliBoot");
+    let bootFinished = false;
+
+    function finishKaliBoot() {
+      if (bootFinished) return;
+      bootFinished = true;
+      bootScreen.classList.add("boot-done");
+      desktopStage.classList.add("window-opened");
+    }
+
+    const bootCommand = "./launch-chanux.sh --gui";
+    let cmdIdx = 0;
+    function typeKaliCommand() {
+      if (bootFinished) return;
+      if (cmdIdx < bootCommand.length) {
+        cmdText.textContent += bootCommand[cmdIdx];
+        cmdIdx++;
+        setTimeout(typeKaliCommand, 32);
+      } else {
+        setTimeout(() => log1.classList.add("show"), 120);
+        setTimeout(() => log2.classList.add("show"), 320);
+        setTimeout(() => log3.classList.add("show"), 520);
+        setTimeout(finishKaliBoot, 850);
+      }
+    }
+    typeKaliCommand();
+
+    skipBtn.addEventListener("click", finishKaliBoot);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !bootFinished) finishKaliBoot();
+    });
 
     document.getElementById("brandLogo").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
