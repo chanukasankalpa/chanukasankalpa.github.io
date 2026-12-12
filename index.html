@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chanuka Sankalpa | Sakura Cyber Glass</title>
+  <title>Chanuka Sankalpa — chanux.</title>
   <style>
     :root {
       --bg: #050608;
-      --card: #0c090e;
       --text: #fdf2f8;
-      --muted: #b8a9b8;
+      --muted: #cbb3c4;
       --accent: #f472b6;
       --accent-soft: #fbcfe8;
       --accent-2: #e879f9;
-      --glass-bg: rgba(18, 12, 23, 0.62);
-      --glass-bg-hover: rgba(26, 16, 34, 0.74);
-      --glass-border: rgba(251, 207, 232, 0.2);
+      --glass-bg: rgba(18, 12, 23, 0.56);
+      --glass-bg-hover: rgba(28, 18, 36, 0.72);
+      --glass-border: rgba(251, 207, 232, 0.22);
       --glass-highlight: rgba(255, 255, 255, 0.14);
-      --glass-blur: 12px;
+      --glass-blur: 14px;
     }
 
     * {
@@ -26,38 +25,16 @@
       padding: 0;
     }
 
-    ::selection {
-      background: rgba(244, 114, 182, 0.32);
-      color: #ffffff;
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #050608;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: rgba(244, 114, 182, 0.25);
-      border-radius: 999px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(244, 114, 182, 0.65);
-    }
-
     html {
       scroll-behavior: smooth;
     }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
@@ -67,35 +44,33 @@
       top: 0;
       left: 0;
       pointer-events: none;
+      z-index: 2000;
       border-radius: 50%;
-      transform: translate3d(-50%, -50%, 0);
-      z-index: 2500;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
       will-change: transform;
-      transition: width 0.16s ease, height 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
     .sakura-cursor-dot {
       width: 7px;
       height: 7px;
       background: #fbcfe8;
-      box-shadow: 0 0 10px rgba(244, 114, 182, 0.85);
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.9);
     }
 
     .sakura-cursor-ring {
       width: 28px;
       height: 28px;
       border: 1.5px solid rgba(244, 114, 182, 0.65);
-      background: rgba(244, 114, 182, 0.05);
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
     }
 
     .sakura-cursor-ring.hover-active {
       width: 40px;
       height: 40px;
       border-color: #fbcfe8;
-      background: rgba(244, 114, 182, 0.14);
     }
 
-    @media (hover: none), (pointer: coarse), (max-width: 768px) {
+    @media (hover: none), (pointer: coarse) {
       .sakura-cursor-dot,
       .sakura-cursor-ring {
         display: none;
@@ -105,206 +80,76 @@
     .tv-boot-overlay {
       position: fixed;
       inset: 0;
-      background: #050608;
+      background: #060408;
+      z-index: 1500;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 3200;
-      will-change: transform, opacity;
+      padding: 18px;
+      transition: opacity 0.35s ease;
     }
 
     .tv-boot-overlay.tv-shutting-down {
-      animation: retroTvOff 0.45s cubic-bezier(0.7, 0, 0.84, 0) forwards;
-      pointer-events: none;
-    }
-
-    @keyframes retroTvOff {
-      0% {
-        opacity: 1;
-        transform: scaleX(1) scaleY(1);
-        filter: brightness(1);
-      }
-      45% {
-        opacity: 1;
-        transform: scaleX(1.03) scaleY(0.012);
-        filter: brightness(3.1) contrast(1.7);
-      }
-      80% {
-        opacity: 0.95;
-        transform: scaleX(0.08) scaleY(0.01);
-        filter: brightness(3.8);
-      }
-      100% {
-        opacity: 0;
-        transform: scaleX(0) scaleY(0);
-        filter: brightness(0);
-        visibility: hidden;
-      }
+      animation: crtShutdown 0.45s cubic-bezier(0.7, 0, 0.84, 0) forwards;
     }
 
     .tv-boot-overlay.tv-hidden {
       display: none;
     }
 
-    .square-shatter-layer {
-      position: fixed;
-      inset: 0;
-      background: #050608;
-      display: none;
-      grid-template-columns: repeat(10, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-      gap: 2px;
-      z-index: 3100;
-      pointer-events: none;
-      perspective: 900px;
-      overflow: hidden;
-    }
-
-    .square-shatter-layer.active {
-      display: grid;
-    }
-
-    .shatter-tile {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #140912 0%, #241020 55%, #090508 100%);
-      border: 1px solid rgba(244, 114, 182, 0.36);
-      will-change: transform, opacity;
-      animation: tileShatterFly var(--dur, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
-    }
-
-    @keyframes tileShatterFly {
-      0% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
-      }
-      18% {
-        opacity: 1;
-        transform: translate3d(calc(var(--tx) * 0.12), calc(var(--ty) * 0.12), 40px) rotateZ(calc(var(--rz) * 0.15)) scale(0.94);
-        border-color: rgba(251, 207, 232, 0.8);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(var(--tx), var(--ty), var(--tz)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(0.15);
-      }
-    }
-
-    .sakura-petal-fall-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2200;
-      overflow: hidden;
-    }
-
-    .sakura-bloom-fall-petal {
-      position: fixed;
-      left: var(--sx);
-      top: var(--sy);
-      width: var(--sz, 12px);
-      height: calc(var(--sz, 12px) * 1.25);
-      border-radius: 80% 0 80% 15%;
-      background: linear-gradient(135deg, #ffffff, #fbcfe8 55%, #f472b6);
-      box-shadow: 0 0 10px rgba(244, 114, 182, 0.65);
-      transform: translate(-50%, -50%);
-      will-change: transform, opacity;
-      animation: sakuraOutAndDown var(--dur, 2.1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes sakuraOutAndDown {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
-      }
-      12% {
-        opacity: 1;
-      }
-      32% {
-        opacity: 1;
-        transform:
-          translate(calc(-50% + var(--bx)), calc(-50% + var(--by)))
-          scale(1.05)
-          rotate(var(--brot));
-      }
-      100% {
-        opacity: 0.9;
-        transform:
-          translate(calc(-50% + var(--bx) + var(--sway)), var(--fall-y))
-          scale(0.95)
-          rotate(var(--frot));
-      }
+    @keyframes crtShutdown {
+      0% { transform: scaleY(1) scaleX(1); filter: brightness(1); opacity: 1; }
+      65% { transform: scaleY(0.012) scaleX(1.04); filter: brightness(2.2); opacity: 1; }
+      100% { transform: scaleY(0.002) scaleX(0.05); filter: brightness(3); opacity: 0; }
     }
 
     .kali-terminal-window {
       width: 100%;
-      max-width: 580px;
-      background: rgba(16, 10, 20, 0.9);
-      backdrop-filter: blur(var(--glass-blur));
-      -webkit-backdrop-filter: blur(var(--glass-blur));
-      border: 1px solid rgba(244, 114, 182, 0.45);
+      max-width: 620px;
+      background: rgba(14, 9, 19, 0.95);
+      border: 1px solid rgba(244, 114, 182, 0.35);
       border-radius: 14px;
-      box-shadow:
-        0 20px 56px rgba(0, 0, 0, 0.92),
-        0 0 24px rgba(244, 114, 182, 0.2);
       overflow: hidden;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      animation: termPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes termPopIn {
-      from {
-        opacity: 0;
-        transform: scale(0.94) translate3d(0, 10px, 0);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translate3d(0, 0, 0);
-      }
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
     .kali-titlebar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 14px;
-      background: linear-gradient(90deg, rgba(34, 16, 32, 0.94), rgba(46, 20, 44, 0.94));
-      border-bottom: 1px solid rgba(244, 114, 182, 0.24);
-      font-size: clamp(0.7rem, 2.2vw, 0.78rem);
-      color: #f5d0fe;
-      user-select: none;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .kali-win-controls {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
+      gap: 6px;
     }
 
     .kali-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
     }
 
     .kali-dot.close { background: #fb7185; }
-    .kali-dot.min { background: #f472b6; }
+    .kali-dot.min { background: #fbbf24; }
     .kali-dot.max { background: #34d399; }
 
     .kali-term-body {
-      padding: 15px 16px;
-      font-size: clamp(0.72rem, 2.3vw, 0.8rem);
-      line-height: 1.58;
-      color: #fce7f3;
-      min-height: 210px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e9d5ff;
     }
 
-    .kali-prompt { color: #f472b6; font-weight: 700; }
-    .kali-path { color: #e879f9; font-weight: 700; }
-    .kali-ok { color: #f9a8d4; font-weight: 700; }
+    .kali-prompt { color: #f472b6; }
+    .kali-path { color: #93c5fd; }
+    .kali-ok { color: #4ade80; }
     .kali-code-dim { color: #a1889f; }
     .kali-sakura { color: #fbcfe8; }
 
@@ -315,6 +160,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 4px;
     }
 
     .kali-line.show {
@@ -344,13 +190,36 @@
       font-size: 0.72rem;
       font-family: inherit;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .kali-skip-btn:hover {
-      background: rgba(244, 114, 182, 0.28);
-      color: #ffffff;
+    .square-shatter-layer {
+      position: fixed;
+      inset: 0;
+      display: none;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      z-index: 1450;
+      pointer-events: none;
+      perspective: 900px;
+    }
+
+    .square-shatter-layer.active {
+      display: grid;
+    }
+
+    .shatter-tile {
+      background: rgba(244, 114, 182, 0.18);
+      border: 1px solid rgba(251, 207, 232, 0.25);
+      animation: tileFly var(--dur, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+    }
+
+    @keyframes tileFly {
+      0% { opacity: 0.9; transform: translate3d(0, 0, 0) rotate(0deg); }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tx, 100px), var(--ty, 100px), var(--tz, 120px))
+          rotateX(var(--rx, 90deg)) rotateY(var(--ry, 90deg)) rotateZ(var(--rz, 45deg));
+      }
     }
 
     .cyber-stage {
@@ -456,23 +325,6 @@
       z-index: 1;
     }
 
-    .top-cover::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 75% 25%, rgba(244, 114, 182, 0.18), transparent 55%),
-        linear-gradient(
-          to bottom,
-          transparent 50%,
-          rgba(5, 6, 8, 0.35) 76%,
-          rgba(5, 6, 8, 0.78) 92%,
-          var(--bg) 100%
-        );
-      pointer-events: none;
-      z-index: 1;
-    }
-
     .top-cover-overlay {
       position: relative;
       text-align: center;
@@ -529,25 +381,6 @@
       transform: scale(0.96);
     }
 
-    .insta-avatar.avatar-flip-zoom {
-      animation: avatarZoomFlip 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-      transform-style: preserve-3d;
-    }
-
-    @keyframes avatarZoomFlip {
-      0% {
-        clip-path: inset(0% 0% 0% 0% round 999px);
-        transform: scale(1) rotateY(0deg) rotate(0deg);
-      }
-      45% {
-        transform: scale(1.2) rotateY(180deg) rotate(4deg);
-      }
-      100% {
-        clip-path: inset(0% 0% 0% 0% round 999px);
-        transform: scale(1) rotateY(360deg) rotate(0deg);
-      }
-    }
-
     .insta-story-ring::before {
       content: "";
       position: absolute;
@@ -563,20 +396,6 @@
       animation: instaStorySpin 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    .insta-story-ring::after {
-      content: "";
-      position: absolute;
-      inset: -25%;
-      background: repeating-conic-gradient(
-        from 0deg,
-        transparent 0deg 22deg,
-        rgba(5, 6, 8, 0.88) 22deg 27deg
-      );
-      opacity: 0;
-      animation: instaStoryPulse 3.6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
     .insta-avatar {
       position: relative;
       z-index: 2;
@@ -587,60 +406,29 @@
       object-position: center 25%;
       border: 4px solid var(--bg);
       background-color: #0c090e;
-      clip-path: inset(0 0 50% 0 round 999px);
-      transform: scale(0.86) translate3d(0px, 0px, 0) rotate(0deg);
-      will-change: clip-path, transform;
+      animation: profileGentleBreath 3.8s ease-in-out infinite;
+      will-change: transform;
     }
 
-    .insta-avatar.half-open-active {
-      animation:
-        profileHalfOpen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        profileWaveDrift 3.8s ease-in-out 0.85s infinite;
+    .insta-avatar.avatar-soft-pulse {
+      animation: avatarSoftPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
 
-    @keyframes profileHalfOpen {
-      0% {
-        opacity: 0.35;
-        clip-path: inset(25% 25% 50% 25% round 999px);
-        transform: scale(0.76) translate3d(0px, 0px, 0) rotate(0deg);
-      }
-      55% {
-        opacity: 1;
-        clip-path: inset(0% 0% 48% 0% round 999px);
-        transform: scale(0.96) translate3d(0px, 0px, 0) rotate(0deg);
-      }
-      100% {
-        opacity: 1;
-        clip-path: inset(0% 0% 0% 0% round 999px);
-        transform: scale(1) translate3d(0px, 0px, 0) rotate(0deg);
-      }
+    @keyframes avatarSoftPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
 
-    @keyframes profileWaveDrift {
-      0%, 100% {
-        transform: scale(1) translate3d(0px, 0px, 0) rotate(0deg);
-      }
-      25% {
-        transform: scale(1.015) translate3d(5px, -4px, 0) rotate(1.6deg);
-      }
-      50% {
-        transform: scale(1) translate3d(0px, 3px, 0) rotate(0deg);
-      }
-      75% {
-        transform: scale(1.015) translate3d(-5px, -3px, 0) rotate(-1.6deg);
-      }
+    @keyframes profileGentleBreath {
+      0%, 100% { transform: scale(1) translate3d(0px, 0px, 0); }
+      50% { transform: scale(1.015) translate3d(0px, -2px, 0); }
     }
 
     @keyframes instaStorySpin {
       0% { transform: rotate(0deg) scale(1); }
       50% { transform: rotate(200deg) scale(1.04); }
       100% { transform: rotate(360deg) scale(1); }
-    }
-
-    @keyframes instaStoryPulse {
-      0%, 100% { opacity: 0; transform: rotate(0deg); }
-      45% { opacity: 0.55; transform: rotate(90deg); }
-      75% { opacity: 0; transform: rotate(180deg); }
     }
 
     .container {
@@ -691,12 +479,6 @@
       display: inline-flex;
       align-items: baseline;
       animation: chanuxSweep 4s linear infinite;
-      transition: transform 0.22s ease, filter 0.22s ease;
-    }
-
-    .brand:hover {
-      transform: scale(1.06) rotate(-1deg);
-      filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.6));
     }
 
     .brand span {
@@ -704,17 +486,11 @@
       -webkit-text-fill-color: var(--accent);
       display: inline-block;
       margin-left: 1px;
-      animation: dotBounce 2.2s ease-in-out infinite;
     }
 
     @keyframes chanuxSweep {
       0% { background-position: 200% center; }
       100% { background-position: -200% center; }
-    }
-
-    @keyframes dotBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
     }
 
     nav {
@@ -734,25 +510,9 @@
       transition: color 0.2s, transform 0.2s;
     }
 
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
-      border-radius: 999px;
-      transition: width 0.24s ease;
-    }
-
     nav a:hover {
       color: var(--accent-soft);
       transform: translate3d(0, -1px, 0);
-    }
-
-    nav a:hover::after {
-      width: 100%;
     }
 
     .glass-box {
@@ -780,22 +540,13 @@
     }
 
     @keyframes cardPopIn {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 14px, 0) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .glass-box:hover {
       background: var(--glass-bg-hover);
       border-color: rgba(251, 207, 232, 0.36);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 18px 38px rgba(0, 0, 0, 0.58);
     }
 
     .glass-box::after {
@@ -822,46 +573,18 @@
       );
       pointer-events: none;
       z-index: 3;
-      will-change: transform, opacity;
       animation: glassRippleExpand 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes glassRippleExpand {
-      0% {
-        opacity: 0.9;
-        transform: translate3d(-50%, -50%, 0) scale(0);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(-50%, -50%, 0) scale(2.6);
-      }
-    }
-
-    .glass-box.box-touch-opening {
-      animation: glassBoxTouchOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes glassBoxTouchOpen {
-      0% {
-        transform: scale(0.982);
-        border-color: rgba(251, 207, 232, 0.72);
-      }
-      55% {
-        transform: scale(1.016) translate3d(0, -2px, 0);
-      }
-      100% {
-        transform: scale(1) translate3d(0, 0, 0);
-      }
+      0% { opacity: 0.9; transform: translate3d(-50%, -50%, 0) scale(0); }
+      100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(2.6); }
     }
 
     .hero {
       border-radius: 20px;
       padding: clamp(22px, 4.5vw, 36px);
       margin-bottom: clamp(28px, 4.5vw, 38px);
-    }
-
-    .hero::after {
-      border-radius: calc(20px - 1px);
     }
 
     .hero-top-row {
@@ -897,10 +620,6 @@
       min-height: 28px;
     }
 
-    .role-text {
-      display: inline-block;
-    }
-
     .cursor-caret {
       display: inline-block;
       width: 2px;
@@ -920,12 +639,6 @@
       height: 7px;
       border-radius: 50%;
       background: #f472b6;
-      animation: dotPing 1.8s ease-in-out infinite;
-    }
-
-    @keyframes dotPing {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.7); }
-      50% { box-shadow: 0 0 0 6px rgba(244, 114, 182, 0); }
     }
 
     h1.shimmer-title {
@@ -970,13 +683,6 @@
       border: 1px solid rgba(251, 207, 232, 0.16);
       border-radius: 12px;
       padding: 12px 14px;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .highlight-item:hover {
-      transform: translate3d(0, -3px, 0);
-      border-color: rgba(244, 114, 182, 0.45);
-      background: rgba(244, 114, 182, 0.1);
     }
 
     .highlight-label {
@@ -985,11 +691,6 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 3px;
-      transition: letter-spacing 0.2s ease;
-    }
-
-    .highlight-item:hover .highlight-label {
-      letter-spacing: 0.9px;
     }
 
     .highlight-value {
@@ -1022,35 +723,6 @@
       border: none;
       cursor: pointer;
       font-size: 0.92rem;
-      transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.18s ease;
-    }
-
-    .btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.52),
-        transparent
-      );
-      animation: btnSheen 3.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes btnSheen {
-      0%, 70% { left: -120%; }
-      100% { left: 140%; }
-    }
-
-    .btn:hover {
-      transform: translate3d(0, -2px, 0);
-      opacity: 0.98;
-      box-shadow: 0 0 20px rgba(244, 114, 182, 0.45);
     }
 
     .btn-ghost {
@@ -1068,13 +740,6 @@
       border: 1px solid rgba(251, 207, 232, 0.24);
       cursor: pointer;
       font-size: 0.9rem;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-ghost:hover {
-      transform: translate3d(0, -2px, 0);
-      border-color: rgba(244, 114, 182, 0.55);
-      background: rgba(244, 114, 182, 0.14);
     }
 
     .section-header-row {
@@ -1108,20 +773,12 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: rgba(244, 114, 182, 0.45);
-      transform: translate3d(0, -1px, 0);
     }
 
     .filter-btn.active {
       background: rgba(244, 114, 182, 0.22);
       color: var(--accent-soft);
       border-color: rgba(244, 114, 182, 0.65);
-      box-shadow: 0 0 14px rgba(244, 114, 182, 0.24);
     }
 
     .grid {
@@ -1144,12 +801,6 @@
       font-size: 1.05rem;
       margin-bottom: 8px;
       color: var(--accent);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .card:hover h3 {
-      transform: translate3d(3px, 0, 0);
-      color: var(--accent-soft);
     }
 
     .card p {
@@ -1173,23 +824,11 @@
       border: 1px solid rgba(244, 114, 182, 0.3);
       padding: 3px 9px;
       border-radius: 999px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .card:hover .badge-soft {
-      transform: translate3d(0, -1px, 0);
-      background: rgba(244, 114, 182, 0.22);
     }
 
     .card-open-hint {
       font-size: 0.76rem;
       color: var(--muted);
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .card:hover .card-open-hint {
-      color: var(--accent-soft);
-      transform: translate3d(3px, 0, 0);
     }
 
     .toolkit-box {
@@ -1226,14 +865,6 @@
       align-items: center;
       border-radius: 8px;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
-    }
-
-    .chip:hover {
-      transform: translate3d(0, -2px, 0);
-      border-color: rgba(244, 114, 182, 0.55);
-      color: #ffffff;
-      background: rgba(244, 114, 182, 0.16);
     }
 
     .contact-box {
@@ -1266,12 +897,6 @@
       border-radius: 11px;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .quick-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
     }
 
     .social-grid {
@@ -1294,7 +919,6 @@
       color: var(--text);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(251, 207, 232, 0.18);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
     .social-left {
@@ -1308,7 +932,6 @@
       height: 19px;
       fill: currentColor;
       flex-shrink: 0;
-      transition: transform 0.2s ease;
     }
 
     .social-profile-thumb {
@@ -1320,36 +943,6 @@
       border: 1.5px solid rgba(251, 207, 232, 0.35);
       flex-shrink: 0;
       background: var(--bg);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .social-card:hover {
-      transform: translate3d(0, -3px, 0);
-      background: rgba(244, 114, 182, 0.11);
-    }
-
-    .social-card:hover svg {
-      transform: scale(1.14);
-    }
-
-    .social-card:hover .social-profile-thumb {
-      transform: scale(1.08);
-      border-color: #ffffff;
-    }
-
-    .social-card.fb:hover {
-      border-color: #60a5fa;
-      box-shadow: 0 0 18px rgba(96, 165, 250, 0.35);
-    }
-
-    .social-card.ig:hover {
-      border-color: #f472b6;
-      box-shadow: 0 0 18px rgba(244, 114, 182, 0.42);
-    }
-
-    .social-card.tg:hover {
-      border-color: #fbcfe8;
-      box-shadow: 0 0 18px rgba(251, 207, 232, 0.38);
     }
 
     .social-card.wa {
@@ -1358,18 +951,11 @@
       color: #86efac;
     }
 
-    .social-card.wa:hover {
-      border-color: #25d366;
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.38);
-      background: rgba(37, 211, 102, 0.2);
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(4, 5, 8, 0.78);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1379,23 +965,6 @@
 
     .modal-backdrop.open {
       display: flex;
-      animation: backdropFadeIn 0.2s ease both;
-    }
-
-    .modal-backdrop.closing {
-      display: flex;
-      animation: backdropFadeOut 0.28s ease forwards;
-      pointer-events: none;
-    }
-
-    @keyframes backdropFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes backdropFadeOut {
-      from { opacity: 1; }
-      to { opacity: 0; }
     }
 
     .modal-box {
@@ -1403,97 +972,11 @@
       max-width: 480px;
       max-height: 86dvh;
       overflow-y: auto;
-      background: rgba(18, 12, 24, 0.9);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: rgba(18, 12, 24, 0.92);
       border: 1px solid rgba(251, 207, 232, 0.38);
       border-radius: 18px;
       padding: clamp(20px, 3.5vw, 26px);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 24px 60px rgba(0, 0, 0, 0.9),
-        0 0 28px rgba(244, 114, 182, 0.22);
       position: relative;
-      will-change: transform, opacity, clip-path;
-    }
-
-    .modal-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(251, 207, 232, 0.04) 3px,
-        rgba(251, 207, 232, 0.04) 4px
-      );
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .modal-box > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    .modal-backdrop.open .modal-box {
-      animation: cyberBoxOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .modal-backdrop.closing .modal-box {
-      animation: cyberBoxClose 0.28s cubic-bezier(0.7, 0, 0.84, 0) forwards;
-    }
-
-    @keyframes cyberBoxOpen {
-      0% {
-        opacity: 0;
-        transform: scale(0.86) translate3d(-12px, 0, 0) skewX(8deg);
-        clip-path: inset(26% 0 26% 0);
-      }
-      35% {
-        opacity: 1;
-        transform: scale(1.015) translate3d(8px, 0, 0) skewX(-5deg);
-        clip-path: inset(6% 0 12% 0);
-      }
-      70% {
-        transform: scale(0.996) translate3d(-3px, 0, 0) skewX(2deg);
-        clip-path: inset(0 0 0 0);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translate3d(0, 0, 0) skewX(0deg);
-        clip-path: inset(0 0 0 0);
-      }
-    }
-
-    @keyframes cyberBoxClose {
-      0% {
-        opacity: 1;
-        transform: scale(1) translate3d(0, 0, 0) skewX(0deg);
-        clip-path: inset(0 0 0 0);
-      }
-      45% {
-        opacity: 0.9;
-        transform: scale(0.97) translate3d(10px, 0, 0) skewX(-7deg);
-        clip-path: inset(18% 0 22% 0);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.85) translate3d(-12px, 0, 0) skewX(9deg);
-        clip-path: inset(48% 0 48% 0);
-      }
-    }
-
-    .modal-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-2));
-      z-index: 3;
     }
 
     .modal-close {
@@ -1508,17 +991,6 @@
       border-radius: 50%;
       font-size: 1.15rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
-      z-index: 4;
-    }
-
-    .modal-close:hover {
-      background: rgba(244, 114, 182, 0.24);
-      color: var(--accent-soft);
-      transform: rotate(90deg);
     }
 
     .modal-box h3 {
@@ -1546,8 +1018,6 @@
       bottom: 20px;
       left: 20px;
       background: rgba(18, 12, 23, 0.76);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       color: var(--text);
       border: 1px solid rgba(251, 207, 232, 0.25);
       padding: 9px 14px;
@@ -1558,30 +1028,19 @@
       cursor: pointer;
       display: none;
       z-index: 950;
-      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .top-btn.show {
       display: inline-block;
-      animation: cardPopIn 0.25s ease both;
-    }
-
-    .top-btn:hover {
-      transform: translate3d(0, -2px, 0);
-      border-color: var(--accent);
-      color: var(--accent-soft);
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: rgba(20, 13, 26, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(20, 13, 26, 0.9);
       color: var(--text);
       border: 1px solid rgba(244, 114, 182, 0.55);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 16px rgba(244, 114, 182, 0.22);
       padding: 11px 16px;
       border-radius: 12px;
       font-size: 0.88rem;
@@ -1591,7 +1050,6 @@
 
     .toast.show {
       display: block;
-      animation: cardPopIn 0.25s ease both;
     }
 
     footer {
@@ -1613,21 +1071,9 @@
       nav {
         justify-content: center;
       }
-      .kali-line {
-        font-size: 0.7rem;
-      }
       .square-shatter-layer {
         grid-template-columns: repeat(5, 1fr);
         grid-template-rows: repeat(6, 1fr);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -1650,9 +1096,9 @@
       <div class="kali-term-body">
         <div><span class="kali-prompt">┌──(chanux㉿sakura)-[</span><span class="kali-path">~/chanux-cyber-glass</span><span class="kali-prompt">]</span></div>
         <div><span class="kali-prompt">└─$</span> <span class="kali-sakura" id="bootCmd"></span><span class="cursor-caret" aria-hidden="true"></span></div>
-        <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { cyberModalFx, glassSurface } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/cyber.js"</span>;</div>
-        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-glass.css</span> • universal_mode=<span class="kali-path">"all-devices"</span></div>
-        <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> fx = { open: <span class="kali-sakura">"cyber-glitch"</span>, close: <span class="kali-sakura">"cyber-collapse"</span> };</div>
+        <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { sakuraBloom, glassSurface } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/cyber.js"</span>;</div>
+        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-glass.css</span> • drift_mode=<span class="kali-path">"surround-fade"</span></div>
+        <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> fx = { avatar: <span class="kali-sakura">"no-360-spin"</span>, petals: <span class="kali-sakura">"no-floor-drop"</span> };</div>
         <div class="kali-line" id="tLine4">[ <span class="kali-ok">OK</span> ] verified fb/ig/tg/wa sockets • crt_off() armed</div>
         <div class="kali-line" id="tLine5"><span class="kali-prompt">&gt;&gt;</span> running <span class="kali-sakura">crt_off()</span> -&gt; <span class="kali-path">square_shatter(2.0s)</span> -&gt; <span class="kali-sakura">glitch_open()</span></div>
         <div class="kali-footer-bar">
@@ -1664,7 +1110,6 @@
   </div>
 
   <div class="square-shatter-layer" id="squareShatterLayer" aria-hidden="true"></div>
-  <div class="sakura-petal-fall-layer" id="sakuraPetalFallLayer" aria-hidden="true"></div>
 
   <canvas id="sakuraCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -1679,7 +1124,7 @@
 
     <div class="container">
       <div class="profile-center-wrap">
-        <div class="insta-story-ring" title="Chanuka Sankalpa">
+        <div class="insta-story-ring" id="profileRing" title="Tap for Sakura Bloom">
           <img src="avatar.jpg" alt="Chanuka Sankalpa" class="insta-avatar" id="mainAvatar" />
         </div>
       </div>
@@ -1979,9 +1424,9 @@
 
     const tvOverlay = document.getElementById("tvBootOverlay");
     const shatterLayer = document.getElementById("squareShatterLayer");
-    const petalFallLayer = document.getElementById("sakuraPetalFallLayer");
     const cyberStage = document.getElementById("cyberStage");
     const mainAvatar = document.getElementById("mainAvatar");
+    const profileRing = document.getElementById("profileRing");
     const bootCmdEl = document.getElementById("bootCmd");
     const skipBootBtn = document.getElementById("skipBootBtn");
     const tLines = [
@@ -2001,71 +1446,48 @@
       return id;
     }
 
-    function triggerMainAvatarHalfOpenWave() {
-      if (!mainAvatar) return;
-      mainAvatar.classList.remove("half-open-active");
-      mainAvatar.offsetHeight;
-      mainAvatar.classList.add("half-open-active");
-    }
+    const canvas = document.getElementById("sakuraCanvas");
+    const ctx = canvas.getContext("2d");
+    let petals = [];
+    const pointer = { x: -999, y: -999 };
+    let lastTrailTime = 0;
 
-    const profileRing = document.querySelector(".insta-story-ring");
-    let avatarFlipTimer = null;
-
-    function triggerProfileSakuraBloomAndFall() {
-      if (!profileRing || !mainAvatar || !petalFallLayer) return;
-
-      clearTimeout(avatarFlipTimer);
-      mainAvatar.classList.remove("half-open-active", "avatar-flip-zoom");
-      mainAvatar.offsetHeight;
-      mainAvatar.classList.add("avatar-flip-zoom");
-
-      avatarFlipTimer = setTimeout(() => {
-        mainAvatar.classList.remove("avatar-flip-zoom");
-        mainAvatar.classList.add("half-open-active");
-      }, 780);
-
+    // Avatar tap: NO 360 rotation — gentle pulse + sakura petals blooming outward around and fading out
+    function spawnCanvasSakuraBloomOutward() {
+      if (!profileRing) return;
       const rect = profileRing.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const groundY = window.innerHeight - rect.top - 8;
-      const count = isCoarsePointer ? 14 : 22;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const count = isCoarsePointer ? 16 : 26;
 
       for (let i = 0; i < count; i++) {
-        const petal = document.createElement("span");
-        petal.className = "sakura-bloom-fall-petal";
-
+        if (petals.length >= 100) petals.shift();
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const bloomRadius = 64 + Math.random() * 48;
-        const bx = Math.cos(angle) * bloomRadius;
-        const by = Math.sin(angle) * bloomRadius;
-        const sway = (Math.random() - 0.5) * 85;
-        const fallY = Math.max(120, groundY + (Math.random() - 0.5) * 16);
-        const sz = (10 + Math.random() * 5.5).toFixed(1) + "px";
-        const brotNum = (Math.random() - 0.5) * 140;
-        const frotNum = brotNum + (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 220);
-        const dur = (1.8 + Math.random() * 0.7).toFixed(2) + "s";
-
-        petal.style.setProperty("--sx", `${centerX}px`);
-        petal.style.setProperty("--sy", `${centerY}px`);
-        petal.style.setProperty("--bx", `${bx.toFixed(1)}px`);
-        petal.style.setProperty("--by", `${by.toFixed(1)}px`);
-        petal.style.setProperty("--sway", `${sway.toFixed(1)}px`);
-        petal.style.setProperty("--fall-y", `${fallY.toFixed(1)}px`);
-        petal.style.setProperty("--sz", sz);
-        petal.style.setProperty("--brot", `${brotNum.toFixed(0)}deg`);
-        petal.style.setProperty("--frot", `${frotNum.toFixed(0)}deg`);
-        petal.style.setProperty("--dur", dur);
-
-        petalFallLayer.appendChild(petal);
-
-        setTimeout(() => {
-          petal.remove();
-        }, parseFloat(dur) * 1000 + 120);
+        const speed = 1.5 + Math.random() * 2.1;
+        petals.push({
+          x: cx + Math.cos(angle) * 26,
+          y: cy + Math.sin(angle) * 26,
+          size: Math.random() * 4.2 + 3.6,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          angle: angle + Math.PI / 2,
+          spin: (Math.random() - 0.5) * 0.045,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.92,
+          bloomOut: true,
+          drag: 0.945,
+          fadeRate: 0.015
+        });
       }
     }
 
-    if (profileRing) {
-      profileRing.addEventListener("click", triggerProfileSakuraBloomAndFall);
+    if (profileRing && mainAvatar) {
+      profileRing.addEventListener("click", () => {
+        mainAvatar.classList.remove("avatar-soft-pulse");
+        mainAvatar.offsetHeight;
+        mainAvatar.classList.add("avatar-soft-pulse");
+        spawnCanvasSakuraBloomOutward();
+      });
     }
 
     function launchCyberGlitchSite() {
@@ -2078,7 +1500,6 @@
       cyberStage.classList.remove("glitch-open");
       cyberStage.offsetHeight;
       cyberStage.classList.add("glitch-open");
-      setTimeout(triggerMainAvatarHalfOpenWave, 90);
     }
 
     function startSquareShatterSequence() {
@@ -2096,32 +1517,20 @@
         const normX = (col - (cols - 1) / 2) / ((cols - 1) / 2);
         const normY = (row - (rows - 1) / 2) / ((rows - 1) / 2);
 
-        const tx = (normX * 420 + (Math.random() - 0.5) * 180).toFixed(0) + "px";
-        const ty = (normY * 420 + (Math.random() - 0.5) * 180).toFixed(0) + "px";
-        const tz = (Math.random() * 320 + 80).toFixed(0) + "px";
-        const rx = ((Math.random() - 0.5) * 260).toFixed(0) + "deg";
-        const ry = ((Math.random() - 0.5) * 260).toFixed(0) + "deg";
-        const rz = ((Math.random() - 0.5) * 180).toFixed(0) + "deg";
-        const delay = (Math.hypot(normX, normY) * 0.24 + Math.random() * 0.14).toFixed(2) + "s";
-        const dur = (1.45 + Math.random() * 0.2).toFixed(2) + "s";
-
-        tile.style.setProperty("--tx", tx);
-        tile.style.setProperty("--ty", ty);
-        tile.style.setProperty("--tz", tz);
-        tile.style.setProperty("--rx", rx);
-        tile.style.setProperty("--ry", ry);
-        tile.style.setProperty("--rz", rz);
-        tile.style.setProperty("--delay", delay);
-        tile.style.setProperty("--dur", dur);
+        tile.style.setProperty("--tx", `${(normX * 420 + (Math.random() - 0.5) * 180).toFixed(0)}px`);
+        tile.style.setProperty("--ty", `${(normY * 420 + (Math.random() - 0.5) * 180).toFixed(0)}px`);
+        tile.style.setProperty("--tz", `${(Math.random() * 320 + 80).toFixed(0)}px`);
+        tile.style.setProperty("--rx", `${((Math.random() - 0.5) * 260).toFixed(0)}deg`);
+        tile.style.setProperty("--ry", `${((Math.random() - 0.5) * 260).toFixed(0)}deg`);
+        tile.style.setProperty("--rz", `${((Math.random() - 0.5) * 180).toFixed(0)}deg`);
+        tile.style.setProperty("--delay", `${(Math.hypot(normX, normY) * 0.24 + Math.random() * 0.14).toFixed(2)}s`);
+        tile.style.setProperty("--dur", `${(1.45 + Math.random() * 0.2).toFixed(2)}s`);
 
         shatterLayer.appendChild(tile);
       }
 
       shatterLayer.classList.add("active");
-
-      schedule(() => {
-        launchCyberGlitchSite();
-      }, 2000);
+      schedule(launchCyberGlitchSite, 2000);
     }
 
     function startRetroTvShutdown() {
@@ -2212,9 +1621,7 @@
       "Sakura Cyber Glass Explorer"
     ];
     const roleEl = document.getElementById("roleSwitcher");
-    let rIndex = 0;
-    let cIndex = 0;
-    let deleting = false;
+    let rIndex = 0, cIndex = 0, deleting = false;
 
     function typeLoop() {
       const current = roles[rIndex];
@@ -2265,35 +1672,22 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
     const modalTags = document.getElementById("modalTags");
-    let modalCloseTimer = null;
 
     function openCardModal(card) {
-      clearTimeout(modalCloseTimer);
-      modal.classList.remove("closing", "open");
-      const title = card.dataset.title || card.querySelector("h3")?.textContent || "Details";
-      const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
-      const tagsRaw = card.dataset.tags || "";
-      modalTitle.textContent = title;
-      modalDesc.textContent = desc;
+      modalTitle.textContent = card.dataset.title || card.querySelector("h3")?.textContent || "Details";
+      modalDesc.textContent = card.dataset.desc || card.querySelector("p")?.textContent || "";
       modalTags.innerHTML = "";
-      tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
+      (card.dataset.tags || "").split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
         const span = document.createElement("span");
         span.className = "badge-soft";
         span.textContent = t;
         modalTags.appendChild(span);
       });
-      modal.offsetHeight;
       modal.classList.add("open");
     }
 
     function closeCardModal() {
-      if (!modal.classList.contains("open") || modal.classList.contains("closing")) return;
       modal.classList.remove("open");
-      modal.classList.add("closing");
-      clearTimeout(modalCloseTimer);
-      modalCloseTimer = setTimeout(() => {
-        modal.classList.remove("closing");
-      }, 280);
     }
 
     function triggerGlassTouchOpen(box, clientX, clientY) {
@@ -2301,7 +1695,6 @@
       const x = clientX ? clientX - rect.left : rect.width / 2;
       const y = clientY ? clientY - rect.top : rect.height / 2;
       const size = Math.max(rect.width, rect.height);
-
       const ripple = document.createElement("span");
       ripple.className = "glass-touch-ripple";
       ripple.style.width = `${size}px`;
@@ -2310,39 +1703,23 @@
       ripple.style.top = `${y}px`;
       box.appendChild(ripple);
       ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-
-      box.classList.remove("box-touch-opening");
-      box.offsetHeight;
-      box.classList.add("box-touch-opening");
     }
 
     document.querySelectorAll(".glass-box").forEach((box) => {
       if (!isCoarsePointer) {
         box.addEventListener("mousemove", (e) => {
           const rect = box.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          box.style.setProperty("--mx", `${x}px`);
-          box.style.setProperty("--my", `${y}px`);
-
-          if (!isLowSpec && box.classList.contains("card")) {
-            const rx = ((y / rect.height) - 0.5) * -4.5;
-            const ry = ((x / rect.width) - 0.5) * 4.5;
-            box.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -2px, 0)`;
-          }
+          box.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          box.style.setProperty("--my", `${e.clientY - rect.top}px`);
         });
-
         box.addEventListener("mouseleave", () => {
           box.style.setProperty("--mx", "50%");
           box.style.setProperty("--my", "50%");
-          box.style.transform = "";
         });
       }
-
       box.addEventListener("pointerdown", (e) => {
         triggerGlassTouchOpen(box, e.clientX, e.clientY);
       });
-
       if (box.classList.contains("card")) {
         box.addEventListener("click", () => {
           setTimeout(() => openCardModal(box), 95);
@@ -2353,19 +1730,13 @@
     document.getElementById("closeModalBtn").addEventListener("click", closeCardModal);
     document.getElementById("modalCloseGhost").addEventListener("click", closeCardModal);
     document.getElementById("modalContactBtn").addEventListener("click", closeCardModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeCardModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal();
-    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeCardModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCardModal(); });
 
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const name = chip.textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(name).catch(() => {});
-        }
+        navigator.clipboard?.writeText(name).catch(() => {});
         showToast(`${name} selected!`);
       });
     });
@@ -2381,22 +1752,13 @@
 
     document.getElementById("copySiteBtn").addEventListener("click", () => {
       const url = window.location.href || "https://chanukasankalpa.github.io";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(
-          () => showToast("Website link copied!"),
-          () => showToast(url)
-        );
-      } else {
-        showToast(url);
-      }
+      navigator.clipboard?.writeText(url).then(() => showToast("Website link copied!"), () => showToast(url));
     });
 
     document.getElementById("sendCustomWaBtn").addEventListener("click", () => {
       const baseHref = document.getElementById("waDirectLink").href.split("?")[0];
-      const input = document.getElementById("waCustomInput");
-      const text = input.value.trim() || "Hi Chanuka, I visited your website!";
-      const finalUrl = `${baseHref}?text=${encodeURIComponent(text)}`;
-      window.open(finalUrl, "_blank", "noopener");
+      const text = document.getElementById("waCustomInput").value.trim() || "Hi Chanuka, I visited your website!";
+      window.open(`${baseHref}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       showToast("Opening WhatsApp...");
     });
 
@@ -2425,28 +1787,26 @@
       requestAnimationFrame(animateCursorRing);
     }
 
-    const canvas = document.getElementById("sakuraCanvas");
-    const ctx = canvas.getContext("2d");
-    let petals = [];
-    const pointer = { x: -999, y: -999 };
-    let lastTrailTime = 0;
-
+    // Background sakura petals: float & drift sideways/up-down around the viewport and fade smoothly without falling to the floor
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const baseCount = isLowSpec ? 18 : 38;
-      const count = Math.min(baseCount, Math.floor((canvas.width * canvas.height) / (isLowSpec ? 52000 : 34000)));
+      const baseCount = isLowSpec ? 16 : 32;
+      const count = Math.min(baseCount, Math.floor((canvas.width * canvas.height) / (isLowSpec ? 56000 : 38000)));
       petals = Array.from({ length: Math.max(10, count) }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        size: Math.random() * 4.5 + 4,
-        vy: Math.random() * 0.65 + 0.35,
-        vx: (Math.random() - 0.3) * 0.45,
+        size: Math.random() * 4.2 + 3.6,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.35,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.025,
+        spin: (Math.random() - 0.5) * 0.022,
         swayPhase: Math.random() * Math.PI * 2,
-        alpha: Math.random() * 0.42 + 0.24,
-        trail: false
+        lifePhase: Math.random() * Math.PI * 2,
+        baseAlpha: Math.random() * 0.34 + 0.16,
+        alpha: 0.3,
+        trail: false,
+        bloomOut: false
       }));
     }
 
@@ -2455,22 +1815,24 @@
       window.addEventListener("mousemove", (e) => {
         pointer.x = e.clientX;
         pointer.y = e.clientY;
-
         if (!isLowSpec) {
           const now = performance.now();
-          if (now - lastTrailTime > 65 && petals.length < 64) {
+          if (now - lastTrailTime > 75 && petals.length < 64) {
             lastTrailTime = now;
             petals.push({
               x: e.clientX + (Math.random() - 0.5) * 10,
               y: e.clientY + (Math.random() - 0.5) * 10,
-              size: Math.random() * 3.8 + 3.2,
-              vy: Math.random() * 0.65 + 0.35,
-              vx: (Math.random() - 0.5) * 0.85,
+              size: Math.random() * 3.6 + 3,
+              vx: (Math.random() - 0.5) * 0.9,
+              vy: (Math.random() - 0.5) * 0.6,
               angle: Math.random() * Math.PI * 2,
               spin: (Math.random() - 0.5) * 0.04,
               swayPhase: Math.random() * Math.PI * 2,
-              alpha: 0.68,
-              trail: true
+              lifePhase: 0,
+              baseAlpha: 0.6,
+              alpha: 0.6,
+              trail: true,
+              bloomOut: false
             });
           }
         }
@@ -2481,7 +1843,7 @@
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
-      ctx.globalAlpha = p.alpha;
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
       const grad = ctx.createRadialGradient(0, -p.size * 0.2, 0.5, 0, 0, p.size * 1.15);
       grad.addColorStop(0, "#ffffff");
       grad.addColorStop(0.55, "#fbcfe8");
@@ -2501,35 +1863,55 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = petals.length - 1; i >= 0; i--) {
         const p = petals[i];
-        p.swayPhase += 0.018;
-        p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
-        p.y += p.vy;
-        p.angle += p.spin;
+        p.swayPhase += 0.016;
 
-        if (!isCoarsePointer) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 75 && dist > 0.1) {
-            const push = (75 - dist) / 75;
-            p.x += (dx / dist) * push * 1.6;
-            p.y += (dy / dist) * push * 1.2;
-          }
-        }
+        if (p.bloomOut) {
+          p.vx *= p.drag || 0.945;
+          p.vy *= p.drag || 0.945;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.25;
+          p.y += p.vy + Math.cos(p.swayPhase) * 0.25;
+          p.angle += p.spin;
+          p.alpha -= p.fadeRate || 0.015;
 
-        if (p.trail) {
-          p.alpha -= 0.012;
-          if (p.alpha <= 0.02 || p.y > canvas.height + 20) {
+          if (p.alpha <= 0.02) {
             petals.splice(i, 1);
             continue;
           }
-        } else if (p.y > canvas.height + 20) {
-          p.y = -18;
-          p.x = Math.random() * canvas.width;
-        }
+        } else if (p.trail) {
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.25;
+          p.y += p.vy + Math.cos(p.swayPhase) * 0.2;
+          p.angle += p.spin;
+          p.alpha -= 0.014;
+          if (p.alpha <= 0.02) {
+            petals.splice(i, 1);
+            continue;
+          }
+        } else {
+          // Ambient drift around without falling to the floor; gently fades in/out and respawns elsewhere
+          p.lifePhase += 0.012;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
+          p.y += p.vy + Math.cos(p.swayPhase * 0.8) * 0.25;
+          p.angle += p.spin;
+          p.alpha = p.baseAlpha * (0.45 + 0.55 * Math.sin(p.lifePhase));
 
-        if (p.x > canvas.width + 24) p.x = -24;
-        if (p.x < -24) p.x = canvas.width + 24;
+          if (!isCoarsePointer) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 75 && dist > 0.1) {
+              const push = (75 - dist) / 75;
+              p.x += (dx / dist) * push * 1.5;
+              p.y += (dy / dist) * push * 1.5;
+            }
+          }
+
+          if (p.x < -30) p.x = canvas.width + 20;
+          if (p.x > canvas.width + 30) p.x = -20;
+          if (p.y < -30) p.y = canvas.height + 20;
+          if (p.y > canvas.height + 30) p.y = -20;
+        }
 
         drawPetal(p);
       }
