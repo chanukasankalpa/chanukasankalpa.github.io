@@ -483,6 +483,29 @@
       transform: scale(1.04);
     }
 
+    .insta-story-ring:active {
+      transform: scale(0.96);
+    }
+
+    .insta-avatar.avatar-flip-zoom {
+      animation: avatarZoomFlip 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes avatarZoomFlip {
+      0% {
+        clip-path: inset(0% 0% 0% 0% round 999px);
+        transform: scale(1) rotateY(0deg) rotate(0deg);
+      }
+      45% {
+        transform: scale(1.2) rotateY(180deg) rotate(4deg);
+      }
+      100% {
+        clip-path: inset(0% 0% 0% 0% round 999px);
+        transform: scale(1) rotateY(360deg) rotate(0deg);
+      }
+    }
+
     .insta-story-ring::before {
       content: "";
       position: absolute;
@@ -1571,7 +1594,7 @@
   <div class="sakura-cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="sakura-cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- 3s Kali Code/System Terminal + Retro TV Off -->
+  <!-- 3s Terminal + Retro TV Off Overlay -->
   <div class="tv-boot-overlay" id="tvBootOverlay">
     <div class="kali-terminal-window">
       <div class="kali-titlebar">
@@ -1645,7 +1668,7 @@
 
         <h1 class="shimmer-title">Welcome, I'm Chanuka Sankalpa.</h1>
         <p class="lead-text">
-          A/L student in Sri Lanka crafting short-form edits, custom visual aesthetics, and Windows/PC setups in a frosted sakura glass space.
+          A/L student in Sri Lanka crafting short-form edits, custom visual aesthetics, and clean web interfaces in a frosted sakura glass space.
         </p>
 
         <div class="highlights-strip">
@@ -1658,8 +1681,8 @@
             <div class="highlight-value">CapCut &amp; Branding</div>
           </div>
           <div class="highlight-item reveal-item" style="--reveal-delay: 200ms;">
-            <div class="highlight-label">System &amp; Tech</div>
-            <div class="highlight-value">Windows Tweaks &amp; Web</div>
+            <div class="highlight-label">Design &amp; Web</div>
+            <div class="highlight-value">Glass UI &amp; Front-End</div>
           </div>
         </div>
 
@@ -1675,7 +1698,7 @@
           <div class="filter-tabs" id="filterTabs">
             <button class="filter-btn active" type="button" data-filter="all">All</button>
             <button class="filter-btn" type="button" data-filter="content">Content</button>
-            <button class="filter-btn" type="button" data-filter="tech">PC &amp; Tech</button>
+            <button class="filter-btn" type="button" data-filter="tech">UI &amp; Web</button>
             <button class="filter-btn" type="button" data-filter="study">A/L</button>
           </div>
         </div>
@@ -1686,11 +1709,11 @@
             style="--reveal-delay: 60ms;"
             data-category="content"
             data-title="Video & Content Creation"
-            data-desc="Creating short-form edits, quotes, visual overlays, and clean page branding using CapCut."
+            data-desc="Crafting rhythmic short-form edits, visual pacing, and clean page branding using CapCut."
             data-tags="CapCut,Short-Form Edits,Visual Branding"
           >
             <h3>Video &amp; Content Creation</h3>
-            <p>Creating short-form edits, quotes, and clean visual branding using CapCut.</p>
+            <p>Crafting rhythmic short-form edits, visual pacing, and clean page branding using CapCut.</p>
             <div class="card-meta-row">
               <span class="badge-soft">Short-Form • Edits</span>
               <span class="card-open-hint">Tap to Open →</span>
@@ -1701,14 +1724,14 @@
             class="card glass-box reveal-item"
             style="--reveal-delay: 140ms;"
             data-category="tech"
-            data-title="PC & OS Tweaking"
-            data-desc="Exploring Windows interface customization, performance tuning, and automation scripts."
-            data-tags="Windows Tweaks,Scripts,UI Customization"
+            data-title="UI & Front-End Craft"
+            data-desc="Building frosted glass layouts, smooth motion interactions, and responsive web pages."
+            data-tags="Glass UI,Front-End Craft,Responsive Layout"
           >
-            <h3>PC &amp; OS Tweaking</h3>
-            <p>Exploring Windows interface customization, performance tuning, and automation scripts.</p>
+            <h3>UI &amp; Front-End Craft</h3>
+            <p>Building frosted glass layouts, smooth motion interactions, and responsive web pages.</p>
             <div class="card-meta-row">
-              <span class="badge-soft">Windows • Scripts</span>
+              <span class="badge-soft">Glass UI • Web</span>
               <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
@@ -1717,12 +1740,12 @@
             class="card glass-box reveal-item"
             style="--reveal-delay: 220ms;"
             data-category="study"
-            data-title="A/L Studies & Tech"
-            data-desc="Balancing G.C.E. A/L revision across Physics, Combined Maths, Chemistry, and ICT with web builds."
+            data-title="A/L Studies & ICT"
+            data-desc="Balancing G.C.E. A/L Physics, Combined Maths, Chemistry, and ICT with hands-on web builds."
             data-tags="Physics,Combined Maths,Chemistry,ICT"
           >
-            <h3>A/L Studies &amp; Tech</h3>
-            <p>Studying Physics, Combined Maths, Chemistry, and ICT while building web projects.</p>
+            <h3>A/L Studies &amp; ICT</h3>
+            <p>Balancing G.C.E. A/L Physics, Combined Maths, Chemistry, and ICT with hands-on web builds.</p>
             <div class="card-meta-row">
               <span class="badge-soft">A/L • ICT</span>
               <span class="card-open-hint">Tap to Open →</span>
@@ -1740,16 +1763,16 @@
               <span class="chip">CapCut</span>
               <span class="chip">Short-Form Edits</span>
               <span class="chip">Sakura Glass UI</span>
-              <span class="chip">Custom Logos</span>
+              <span class="chip">Visual Identity</span>
             </div>
           </div>
           <div class="toolkit-group reveal-item" style="--reveal-delay: 150ms;">
-            <h3>PC &amp; System</h3>
+            <h3>Web &amp; Workflow</h3>
             <div class="chip-list">
-              <span class="chip">Windows Tweaks</span>
-              <span class="chip">Batch &amp; Scripts</span>
-              <span class="chip">Dual Display</span>
+              <span class="chip">Front-End UI</span>
+              <span class="chip">Responsive Layout</span>
               <span class="chip">GitHub Pages</span>
+              <span class="chip">Motion &amp; Polish</span>
             </div>
           </div>
           <div class="toolkit-group reveal-item" style="--reveal-delay: 230ms;">
@@ -1787,14 +1810,14 @@
           <div
             class="card glass-box reveal-item"
             style="--reveal-delay: 140ms;"
-            data-title="Desktop & UI Customization"
-            data-desc="Refining desktop visual flow, frosted glass interfaces, smooth animations, and responsive web layouts."
+            data-title="Interface & Motion Design"
+            data-desc="Refining frosted glass surfaces, smooth transitions, and responsive layouts across devices."
             data-tags="Sakura Glass,Animations,Responsive Layout"
           >
-            <h3>Desktop &amp; UI Customization</h3>
-            <p>Refining desktop layout, visual smoothness, and frosted glass interfaces like this site.</p>
+            <h3>Interface &amp; Motion Design</h3>
+            <p>Refining frosted glass surfaces, smooth transitions, and responsive layouts across devices.</p>
             <div class="card-meta-row">
-              <span class="badge-soft">UI &amp; Setup</span>
+              <span class="badge-soft">UI &amp; Motion</span>
               <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
@@ -1918,504 +1941,4 @@
 
     const tvOverlay = document.getElementById("tvBootOverlay");
     const shatterLayer = document.getElementById("squareShatterLayer");
-    const cyberStage = document.getElementById("cyberStage");
-    const mainAvatar = document.getElementById("mainAvatar");
-    const bootCmdEl = document.getElementById("bootCmd");
-    const skipBootBtn = document.getElementById("skipBootBtn");
-    const tLines = [
-      document.getElementById("tLine1"),
-      document.getElementById("tLine2"),
-      document.getElementById("tLine3"),
-      document.getElementById("tLine4"),
-      document.getElementById("tLine5")
-    ];
-
-    let sequenceDone = false;
-    const timers = [];
-
-    function schedule(fn, ms) {
-      const id = setTimeout(fn, ms);
-      timers.push(id);
-      return id;
-    }
-
-    function triggerMainAvatarHalfOpenWave() {
-      if (!mainAvatar) return;
-      mainAvatar.classList.remove("half-open-active");
-      mainAvatar.offsetHeight;
-      mainAvatar.classList.add("half-open-active");
-    }
-
-    function launchCyberGlitchSite() {
-      if (sequenceDone) return;
-      sequenceDone = true;
-      timers.forEach((id) => clearTimeout(id));
-      tvOverlay.classList.add("tv-hidden");
-      shatterLayer.classList.remove("active");
-      shatterLayer.innerHTML = "";
-      cyberStage.classList.remove("glitch-open");
-      cyberStage.offsetHeight;
-      cyberStage.classList.add("glitch-open");
-      setTimeout(triggerMainAvatarHalfOpenWave, 90);
-    }
-
-    function startSquareShatterSequence() {
-      if (sequenceDone) return;
-      const cols = window.innerWidth <= 640 ? 5 : 10;
-      const rows = window.innerWidth <= 640 ? 6 : 8;
-      const total = cols * rows;
-      shatterLayer.innerHTML = "";
-
-      for (let i = 0; i < total; i++) {
-        const tile = document.createElement("div");
-        tile.className = "shatter-tile";
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        const normX = (col - (cols - 1) / 2) / ((cols - 1) / 2);
-        const normY = (row - (rows - 1) / 2) / ((rows - 1) / 2);
-
-        const tx = (normX * 420 + (Math.random() - 0.5) * 180).toFixed(0) + "px";
-        const ty = (normY * 420 + (Math.random() - 0.5) * 180).toFixed(0) + "px";
-        const tz = (Math.random() * 320 + 80).toFixed(0) + "px";
-        const rx = ((Math.random() - 0.5) * 260).toFixed(0) + "deg";
-        const ry = ((Math.random() - 0.5) * 260).toFixed(0) + "deg";
-        const rz = ((Math.random() - 0.5) * 180).toFixed(0) + "deg";
-        const delay = (Math.hypot(normX, normY) * 0.24 + Math.random() * 0.14).toFixed(2) + "s";
-        const dur = (1.45 + Math.random() * 0.2).toFixed(2) + "s";
-
-        tile.style.setProperty("--tx", tx);
-        tile.style.setProperty("--ty", ty);
-        tile.style.setProperty("--tz", tz);
-        tile.style.setProperty("--rx", rx);
-        tile.style.setProperty("--ry", ry);
-        tile.style.setProperty("--rz", rz);
-        tile.style.setProperty("--delay", delay);
-        tile.style.setProperty("--dur", dur);
-
-        shatterLayer.appendChild(tile);
-      }
-
-      shatterLayer.classList.add("active");
-
-      schedule(() => {
-        launchCyberGlitchSite();
-      }, 2000);
-    }
-
-    function startRetroTvShutdown() {
-      if (sequenceDone) return;
-      timers.forEach((id) => clearTimeout(id));
-      tvOverlay.classList.add("tv-shutting-down");
-      schedule(() => {
-        tvOverlay.classList.add("tv-hidden");
-        startSquareShatterSequence();
-      }, 450);
-    }
-
-    const cmdString = "bun run dev --cyber-glass";
-    let cmdPos = 0;
-    function typeBootCmd() {
-      if (sequenceDone) return;
-      if (cmdPos < cmdString.length) {
-        bootCmdEl.textContent += cmdString[cmdPos];
-        cmdPos++;
-        schedule(typeBootCmd, 28);
-      } else {
-        schedule(() => tLines[0].classList.add("show"), 160);
-        schedule(() => tLines[1].classList.add("show"), 460);
-        schedule(() => tLines[2].classList.add("show"), 780);
-        schedule(() => tLines[3].classList.add("show"), 1120);
-        schedule(() => tLines[4].classList.add("show"), 1520);
-        schedule(startRetroTvShutdown, 2450);
-      }
-    }
-    typeBootCmd();
-
-    skipBootBtn.addEventListener("click", launchCyberGlitchSite);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !sequenceDone) launchCyberGlitchSite();
-    });
-
-    document.getElementById("brandLogo").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("chanux. • Sakura Cyber Glass");
-    });
-
-    const progressEl = document.getElementById("scrollProgress");
-    const topBtn = document.getElementById("backToTopBtn");
-    let scrollTicking = false;
-
-    function updateScrollUI() {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progressEl.style.width = `${pct}%`;
-      topBtn.classList.toggle("show", scrollTop > 280);
-      scrollTicking = false;
-    }
-
-    window.addEventListener("scroll", () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        requestAnimationFrame(updateScrollUI);
-      }
-    }, { passive: true });
-
-    topBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    const revealEls = document.querySelectorAll(".reveal-item");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -15px 0px" }
-      );
-      revealEls.forEach((el) => observer.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
-    }
-
-    const roles = [
-      "Short-Form Video Editor",
-      "Windows & PC Tweaker",
-      "G.C.E. A/L Science & ICT Student",
-      "Sakura Cyber Glass Explorer"
-    ];
-    const roleEl = document.getElementById("roleSwitcher");
-    let rIndex = 0;
-    let cIndex = 0;
-    let deleting = false;
-
-    function typeLoop() {
-      const current = roles[rIndex];
-      if (!deleting) {
-        cIndex++;
-        roleEl.textContent = current.slice(0, cIndex);
-        if (cIndex === current.length) {
-          deleting = true;
-          setTimeout(typeLoop, 1700);
-          return;
-        }
-        setTimeout(typeLoop, 65);
-      } else {
-        cIndex--;
-        roleEl.textContent = current.slice(0, cIndex);
-        if (cIndex === 0) {
-          deleting = false;
-          rIndex = (rIndex + 1) % roles.length;
-          setTimeout(typeLoop, 320);
-          return;
-        }
-        setTimeout(typeLoop, 35);
-      }
-    }
-    typeLoop();
-
-    const filterButtons = document.querySelectorAll("#filterTabs .filter-btn");
-    const workCards = document.querySelectorAll("#workGrid .card");
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        workCards.forEach((card) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("hidden-card", !match);
-          if (match) {
-            card.classList.add("is-visible");
-            card.style.animation = "none";
-            card.offsetHeight;
-            card.style.animation = "cardPopIn 0.36s ease both";
-          }
-        });
-      });
-    });
-
-    const modal = document.getElementById("previewModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalTags = document.getElementById("modalTags");
-    let modalCloseTimer = null;
-
-    function openCardModal(card) {
-      clearTimeout(modalCloseTimer);
-      modal.classList.remove("closing", "open");
-      const title = card.dataset.title || card.querySelector("h3")?.textContent || "Details";
-      const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
-      const tagsRaw = card.dataset.tags || "";
-      modalTitle.textContent = title;
-      modalDesc.textContent = desc;
-      modalTags.innerHTML = "";
-      tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
-        const span = document.createElement("span");
-        span.className = "badge-soft";
-        span.textContent = t;
-        modalTags.appendChild(span);
-      });
-      modal.offsetHeight;
-      modal.classList.add("open");
-    }
-
-    function closeCardModal() {
-      if (!modal.classList.contains("open") || modal.classList.contains("closing")) return;
-      modal.classList.remove("open");
-      modal.classList.add("closing");
-      clearTimeout(modalCloseTimer);
-      modalCloseTimer = setTimeout(() => {
-        modal.classList.remove("closing");
-      }, 280);
-    }
-
-    function triggerGlassTouchOpen(box, clientX, clientY) {
-      const rect = box.getBoundingClientRect();
-      const x = clientX ? clientX - rect.left : rect.width / 2;
-      const y = clientY ? clientY - rect.top : rect.height / 2;
-      const size = Math.max(rect.width, rect.height);
-
-      const ripple = document.createElement("span");
-      ripple.className = "glass-touch-ripple";
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      ripple.style.left = `${x}px`;
-      ripple.style.top = `${y}px`;
-      box.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-
-      box.classList.remove("box-touch-opening");
-      box.offsetHeight;
-      box.classList.add("box-touch-opening");
-    }
-
-    document.querySelectorAll(".glass-box").forEach((box) => {
-      if (!isCoarsePointer) {
-        box.addEventListener("mousemove", (e) => {
-          const rect = box.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          box.style.setProperty("--mx", `${x}px`);
-          box.style.setProperty("--my", `${y}px`);
-
-          if (!isLowSpec && box.classList.contains("card")) {
-            const rx = ((y / rect.height) - 0.5) * -4.5;
-            const ry = ((x / rect.width) - 0.5) * 4.5;
-            box.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -2px, 0)`;
-          }
-        });
-
-        box.addEventListener("mouseleave", () => {
-          box.style.setProperty("--mx", "50%");
-          box.style.setProperty("--my", "50%");
-          box.style.transform = "";
-        });
-      }
-
-      box.addEventListener("pointerdown", (e) => {
-        triggerGlassTouchOpen(box, e.clientX, e.clientY);
-      });
-
-      if (box.classList.contains("card")) {
-        box.addEventListener("click", () => {
-          setTimeout(() => openCardModal(box), 95);
-        });
-      }
-    });
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeCardModal);
-    document.getElementById("modalCloseGhost").addEventListener("click", closeCardModal);
-    document.getElementById("modalContactBtn").addEventListener("click", closeCardModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeCardModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeCardModal();
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const name = chip.textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(name).catch(() => {});
-        }
-        showToast(`${name} selected!`);
-      });
-    });
-
-    const toast = document.getElementById("toast");
-    let toastTimer;
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toast.classList.remove("show"); }, 2400);
-    }
-
-    document.getElementById("copySiteBtn").addEventListener("click", () => {
-      const url = window.location.href || "https://chanukasankalpa.github.io";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(
-          () => showToast("Website link copied!"),
-          () => showToast(url)
-        );
-      } else {
-        showToast(url);
-      }
-    });
-
-    document.getElementById("sendCustomWaBtn").addEventListener("click", () => {
-      const baseHref = document.getElementById("waDirectLink").href.split("?")[0];
-      const input = document.getElementById("waCustomInput");
-      const text = input.value.trim() || "Hi Chanuka, I visited your website!";
-      const finalUrl = `${baseHref}?text=${encodeURIComponent(text)}`;
-      window.open(finalUrl, "_blank", "noopener");
-      showToast("Opening WhatsApp...");
-    });
-
-    const dotEl = document.getElementById("cursorDot");
-    const ringEl = document.getElementById("cursorRing");
-    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
-
-    if (!isCoarsePointer && dotEl && ringEl) {
-      window.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        dotEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      }, { passive: true });
-
-      document.querySelectorAll("a, button, .card, .chip, .insta-story-ring").forEach((el) => {
-        el.addEventListener("mouseenter", () => ringEl.classList.add("hover-active"));
-        el.addEventListener("mouseleave", () => ringEl.classList.remove("hover-active"));
-      });
-
-      function animateCursorRing() {
-        ringX += (mouseX - ringX) * 0.18;
-        ringY += (mouseY - ringY) * 0.18;
-        ringEl.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-        requestAnimationFrame(animateCursorRing);
-      }
-      requestAnimationFrame(animateCursorRing);
-    }
-
-    const canvas = document.getElementById("sakuraCanvas");
-    const ctx = canvas.getContext("2d");
-    let petals = [];
-    const pointer = { x: -999, y: -999 };
-    let lastTrailTime = 0;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const baseCount = isLowSpec ? 18 : 38;
-      const count = Math.min(baseCount, Math.floor((canvas.width * canvas.height) / (isLowSpec ? 52000 : 34000)));
-      petals = Array.from({ length: Math.max(10, count) }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 4.5 + 4,
-        vy: Math.random() * 0.65 + 0.35,
-        vx: (Math.random() - 0.3) * 0.45,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.025,
-        swayPhase: Math.random() * Math.PI * 2,
-        alpha: Math.random() * 0.42 + 0.24,
-        trail: false
-      }));
-    }
-
-    window.addEventListener("resize", resizeCanvas, { passive: true });
-    if (!isCoarsePointer) {
-      window.addEventListener("mousemove", (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-
-        if (!isLowSpec) {
-          const now = performance.now();
-          if (now - lastTrailTime > 65 && petals.length < 64) {
-            lastTrailTime = now;
-            petals.push({
-              x: e.clientX + (Math.random() - 0.5) * 10,
-              y: e.clientY + (Math.random() - 0.5) * 10,
-              size: Math.random() * 3.8 + 3.2,
-              vy: Math.random() * 0.65 + 0.35,
-              vx: (Math.random() - 0.5) * 0.85,
-              angle: Math.random() * Math.PI * 2,
-              spin: (Math.random() - 0.5) * 0.04,
-              swayPhase: Math.random() * Math.PI * 2,
-              alpha: 0.68,
-              trail: true
-            });
-          }
-        }
-      }, { passive: true });
-    }
-
-    function drawPetal(p) {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.angle);
-      ctx.globalAlpha = p.alpha;
-      const grad = ctx.createRadialGradient(0, -p.size * 0.2, 0.5, 0, 0, p.size * 1.15);
-      grad.addColorStop(0, "#ffffff");
-      grad.addColorStop(0.55, "#fbcfe8");
-      grad.addColorStop(1, "#f472b6");
-      ctx.fillStyle = grad;
-
-      ctx.beginPath();
-      ctx.moveTo(0, -p.size);
-      ctx.bezierCurveTo(p.size * 0.95, -p.size * 0.75, p.size * 1.05, p.size * 0.45, 0, p.size);
-      ctx.bezierCurveTo(-p.size * 1.05, p.size * 0.45, -p.size * 0.95, -p.size * 0.75, 0, -p.size);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function stepSakura() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = petals.length - 1; i >= 0; i--) {
-        const p = petals[i];
-        p.swayPhase += 0.018;
-        p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
-        p.y += p.vy;
-        p.angle += p.spin;
-
-        if (!isCoarsePointer) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 75 && dist > 0.1) {
-            const push = (75 - dist) / 75;
-            p.x += (dx / dist) * push * 1.6;
-            p.y += (dy / dist) * push * 1.2;
-          }
-        }
-
-        if (p.trail) {
-          p.alpha -= 0.012;
-          if (p.alpha <= 0.02 || p.y > canvas.height + 20) {
-            petals.splice(i, 1);
-            continue;
-          }
-        } else if (p.y > canvas.height + 20) {
-          p.y = -18;
-          p.x = Math.random() * canvas.width;
-        }
-
-        if (p.x > canvas.width + 24) p.x = -24;
-        if (p.x < -24) p.x = canvas.width + 24;
-
-        drawPetal(p);
-      }
-      requestAnimationFrame(stepSakura);
-    }
-
-    resizeCanvas();
-    requestAnimationFrame(stepSakura);
-  </script>
-</body>
-</html>
+    const cyberStage
