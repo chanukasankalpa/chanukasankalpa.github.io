@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chanuka Sankalpa | Sakura Edition</title>
+  <title>Chanuka Sankalpa | Sakura Glass</title>
   <style>
     :root {
       --bg: #050608;
@@ -13,7 +13,10 @@
       --accent: #f472b6;
       --accent-soft: #fbcfe8;
       --accent-2: #e879f9;
-      --border: rgba(244, 114, 182, 0.16);
+      --glass-bg: rgba(18, 12, 23, 0.56);
+      --glass-bg-hover: rgba(26, 16, 34, 0.68);
+      --glass-border: rgba(251, 207, 232, 0.2);
+      --glass-highlight: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -194,9 +197,11 @@
     .kali-terminal-window {
       width: 100%;
       max-width: 580px;
-      background: rgba(12, 8, 14, 0.98);
+      background: rgba(16, 10, 20, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(244, 114, 182, 0.45);
-      border-radius: 12px;
+      border-radius: 14px;
       box-shadow:
         0 24px 70px rgba(0, 0, 0, 0.95),
         0 0 30px rgba(244, 114, 182, 0.22);
@@ -221,7 +226,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 9px 14px;
-      background: linear-gradient(90deg, #1b0e19, #261224);
+      background: linear-gradient(90deg, rgba(34, 16, 32, 0.9), rgba(46, 20, 44, 0.9));
       border-bottom: 1px solid rgba(244, 114, 182, 0.24);
       font-size: 0.78rem;
       color: #f5d0fe;
@@ -519,7 +524,7 @@
       object-fit: cover;
       object-position: center 25%;
       border: 4px solid var(--bg);
-      background-color: var(--card);
+      background-color: #0c090e;
       clip-path: inset(0 0 50% 0 round 999px);
       transform: scale(0.86) translateY(0px) rotate(0deg);
       will-change: clip-path, transform;
@@ -584,6 +589,7 @@
       padding: 20px 20px 100px;
     }
 
+    /* Modern Frosted Glass Sticky Header */
     header {
       position: sticky;
       top: 12px;
@@ -593,11 +599,14 @@
       align-items: center;
       margin-bottom: 40px;
       padding: 14px 20px;
-      border-radius: 16px;
-      background: rgba(12, 9, 14, 0.84);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(244, 114, 182, 0.18);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      border-radius: 18px;
+      background: rgba(18, 12, 23, 0.54);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
     .brand {
@@ -682,17 +691,29 @@
       width: 100%;
     }
 
-    .moving-dashed-box {
+    /* Modern Frosted Glass Box + Touch Opening Ripple */
+    .glass-box {
       --mx: 50%;
       --my: 50%;
       position: relative;
-      background: var(--card);
-      border-radius: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-radius: 16px;
       padding: 22px;
       overflow: hidden;
-      border: 1px solid rgba(244, 114, 182, 0.14);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 24px rgba(244, 114, 182, 0.04),
+        0 14px 36px rgba(0, 0, 0, 0.48);
       isolation: isolate;
-      transition: box-shadow 0.24s ease, border-color 0.24s ease;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        border-color 0.28s ease,
+        background 0.28s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     @keyframes cardPopIn {
@@ -706,12 +727,16 @@
       }
     }
 
-    .moving-dashed-box:hover {
-      border-color: rgba(244, 114, 182, 0.35);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 24px rgba(244, 114, 182, 0.18);
+    .glass-box:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(244, 114, 182, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 18px 42px rgba(0, 0, 0, 0.62),
+        0 0 26px rgba(244, 114, 182, 0.2);
     }
 
-    .moving-dashed-box::before {
+    .glass-box::before {
       content: "";
       position: absolute;
       width: 240%;
@@ -721,27 +746,74 @@
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        transparent 255deg,
-        rgba(251, 207, 232, 0.28) 288deg,
-        #f9a8d4 315deg,
-        rgba(244, 114, 182, 0.4) 340deg,
+        transparent 265deg,
+        rgba(251, 207, 232, 0.22) 295deg,
+        rgba(244, 114, 182, 0.45) 322deg,
         transparent 360deg
       );
-      animation: sakuraLineOrbit 4.2s linear infinite;
+      animation: sakuraLineOrbit 5.2s linear infinite;
       z-index: -2;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .glass-box::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: calc(16px - 1px);
+      background:
+        radial-gradient(280px circle at var(--mx) var(--my), rgba(244, 114, 182, 0.18), transparent 72%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(244, 114, 182, 0.03) 48%, transparent 100%);
+      z-index: -1;
       pointer-events: none;
     }
 
-    .moving-dashed-box::after {
-      content: "";
+    .glass-touch-ripple {
       position: absolute;
-      inset: 1.5px;
-      border-radius: calc(14px - 1.5px);
-      background:
-        radial-gradient(280px circle at var(--mx) var(--my), rgba(244, 114, 182, 0.14), transparent 72%),
-        var(--card);
-      z-index: -1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(
+        circle,
+        rgba(251, 207, 232, 0.45) 0%,
+        rgba(244, 114, 182, 0.22) 45%,
+        transparent 75%
+      );
       pointer-events: none;
+      z-index: 3;
+      animation: glassRippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes glassRippleExpand {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.8);
+      }
+    }
+
+    .glass-box.box-touch-opening {
+      animation: glassBoxTouchOpen 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes glassBoxTouchOpen {
+      0% {
+        transform: scale(0.975);
+        border-color: rgba(251, 207, 232, 0.85);
+        box-shadow:
+          inset 0 0 28px rgba(244, 114, 182, 0.35),
+          0 0 32px rgba(244, 114, 182, 0.42);
+      }
+      55% {
+        transform: scale(1.022) translateY(-3px);
+        border-color: rgba(251, 207, 232, 0.75);
+      }
+      100% {
+        transform: scale(1) translateY(0);
+      }
     }
 
     @keyframes sakuraLineOrbit {
@@ -750,13 +822,13 @@
     }
 
     .hero {
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 36px;
       margin-bottom: 38px;
     }
 
     .hero::after {
-      border-radius: calc(18px - 1.5px);
+      border-radius: calc(20px - 1px);
     }
 
     .hero-top-row {
@@ -769,9 +841,10 @@
 
     .tag {
       display: inline-block;
-      background: rgba(244, 114, 182, 0.14);
+      background: rgba(244, 114, 182, 0.16);
+      backdrop-filter: blur(8px);
       color: var(--accent-soft);
-      border: 1px solid rgba(244, 114, 182, 0.28);
+      border: 1px solid rgba(244, 114, 182, 0.32);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -782,9 +855,10 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(232, 121, 249, 0.12);
+      background: rgba(232, 121, 249, 0.14);
+      backdrop-filter: blur(8px);
       color: #f5d0fe;
-      border: 1px solid rgba(232, 121, 249, 0.32);
+      border: 1px solid rgba(232, 121, 249, 0.34);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -860,8 +934,10 @@
     }
 
     .highlight-item {
-      background: rgba(244, 114, 182, 0.04);
-      border: 1px solid rgba(244, 114, 182, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 207, 232, 0.16);
       border-radius: 12px;
       padding: 12px 14px;
       transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
@@ -870,7 +946,7 @@
     .highlight-item:hover {
       transform: translateY(-3px);
       border-color: rgba(244, 114, 182, 0.45);
-      background: rgba(244, 114, 182, 0.08);
+      background: rgba(244, 114, 182, 0.1);
     }
 
     .highlight-label {
@@ -911,7 +987,7 @@
       font-weight: 700;
       text-decoration: none;
       padding: 10px 20px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: none;
       cursor: pointer;
       font-size: 0.92rem;
@@ -951,13 +1027,14 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: rgba(244, 114, 182, 0.05);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
       color: var(--text);
       font-weight: 600;
       text-decoration: none;
       padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid rgba(244, 114, 182, 0.22);
+      border-radius: 11px;
+      border: 1px solid rgba(251, 207, 232, 0.24);
       cursor: pointer;
       font-size: 0.9rem;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
@@ -966,7 +1043,7 @@
     .btn-ghost:hover {
       transform: translateY(-2px);
       border-color: rgba(244, 114, 182, 0.55);
-      background: rgba(244, 114, 182, 0.12);
+      background: rgba(244, 114, 182, 0.14);
     }
 
     .section-header-row {
@@ -991,9 +1068,10 @@
     }
 
     .filter-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(18, 12, 23, 0.52);
+      backdrop-filter: blur(10px);
       color: var(--muted);
-      border: 1px solid rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(251, 207, 232, 0.16);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -1009,10 +1087,10 @@
     }
 
     .filter-btn.active {
-      background: rgba(244, 114, 182, 0.18);
+      background: rgba(244, 114, 182, 0.22);
       color: var(--accent-soft);
-      border-color: rgba(244, 114, 182, 0.6);
-      box-shadow: 0 0 12px rgba(244, 114, 182, 0.24);
+      border-color: rgba(244, 114, 182, 0.65);
+      box-shadow: 0 0 14px rgba(244, 114, 182, 0.26);
     }
 
     .grid {
@@ -1024,6 +1102,7 @@
 
     .card {
       cursor: pointer;
+      user-select: none;
     }
 
     .card.hidden-card {
@@ -1059,8 +1138,8 @@
       display: inline-block;
       font-size: 0.78rem;
       color: var(--accent-soft);
-      background: rgba(244, 114, 182, 0.12);
-      border: 1px solid rgba(244, 114, 182, 0.28);
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.3);
       padding: 3px 9px;
       border-radius: 999px;
       transition: transform 0.2s ease, background 0.2s ease;
@@ -1068,7 +1147,7 @@
 
     .card:hover .badge-soft {
       transform: translateY(-1px);
-      background: rgba(244, 114, 182, 0.2);
+      background: rgba(244, 114, 182, 0.22);
     }
 
     .card-open-hint {
@@ -1109,8 +1188,9 @@
     .chip {
       font-size: 0.8rem;
       color: #fce7f3;
-      background: rgba(244, 114, 182, 0.05);
-      border: 1px solid rgba(244, 114, 182, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251, 207, 232, 0.18);
       padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
@@ -1121,7 +1201,7 @@
       transform: translateY(-2px);
       border-color: rgba(244, 114, 182, 0.55);
       color: #ffffff;
-      background: rgba(244, 114, 182, 0.14);
+      background: rgba(244, 114, 182, 0.16);
     }
 
     .contact-box {
@@ -1147,11 +1227,12 @@
 
     .quick-input {
       flex: 1 1 240px;
-      background: var(--bg);
-      border: 1px solid rgba(244, 114, 182, 0.22);
+      background: rgba(5, 6, 8, 0.55);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 207, 232, 0.22);
       color: var(--text);
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.9rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -1159,7 +1240,7 @@
 
     .quick-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.18);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
     }
 
     .social-grid {
@@ -1179,8 +1260,9 @@
       font-weight: 600;
       font-size: 0.92rem;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(244, 114, 182, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 207, 232, 0.18);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
@@ -1212,7 +1294,7 @@
 
     .social-card:hover {
       transform: translateY(-3px);
-      background: rgba(244, 114, 182, 0.08);
+      background: rgba(244, 114, 182, 0.11);
     }
 
     .social-card:hover svg {
@@ -1240,7 +1322,7 @@
     }
 
     .social-card.wa {
-      background: rgba(37, 211, 102, 0.11);
+      background: rgba(37, 211, 102, 0.12);
       border-color: rgba(37, 211, 102, 0.35);
       color: #86efac;
     }
@@ -1248,14 +1330,16 @@
     .social-card.wa:hover {
       border-color: #25d366;
       box-shadow: 0 0 18px rgba(37, 211, 102, 0.38);
-      background: rgba(37, 211, 102, 0.18);
+      background: rgba(37, 211, 102, 0.2);
     }
 
+    /* Modern Frosted Glass Opening Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(7px);
+      background: rgba(5, 6, 8, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1265,19 +1349,43 @@
 
     .modal-backdrop.open {
       display: flex;
-      animation: cardPopIn 0.2s ease both;
+      animation: backdropFadeIn 0.24s ease both;
+    }
+
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal-box {
       width: 100%;
       max-width: 480px;
-      background: var(--card);
-      border: 1px solid rgba(244, 114, 182, 0.42);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 28px rgba(244, 114, 182, 0.18);
+      background: rgba(24, 15, 31, 0.72);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(251, 207, 232, 0.35);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 28px 68px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(244, 114, 182, 0.26);
       position: relative;
       overflow: hidden;
+      animation: glassModalOpen 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes glassModalOpen {
+      0% {
+        opacity: 0;
+        transform: scale(0.78) translateY(22px);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
     }
 
     .modal-box::before {
@@ -1287,16 +1395,16 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-2));
     }
 
     .modal-close {
       position: absolute;
       top: 14px;
       right: 16px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -1305,17 +1413,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
     }
 
     .modal-close:hover {
-      background: rgba(244, 114, 182, 0.2);
+      background: rgba(244, 114, 182, 0.24);
       color: var(--accent-soft);
+      transform: rotate(90deg);
     }
 
     .modal-box h3 {
       color: var(--accent-soft);
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       margin-bottom: 10px;
       padding-right: 36px;
     }
@@ -1337,9 +1446,10 @@
       position: fixed;
       bottom: 24px;
       left: 24px;
-      background: var(--card);
+      background: rgba(18, 12, 23, 0.65);
+      backdrop-filter: blur(12px);
       color: var(--text);
-      border: 1px solid rgba(244, 114, 182, 0.24);
+      border: 1px solid rgba(251, 207, 232, 0.25);
       padding: 9px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -1365,12 +1475,13 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--card);
+      background: rgba(20, 13, 26, 0.78);
+      backdrop-filter: blur(14px);
       color: var(--text);
       border: 1px solid rgba(244, 114, 182, 0.55);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(244, 114, 182, 0.25);
       padding: 11px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.88rem;
       display: none;
       z-index: 1300;
@@ -1420,19 +1531,19 @@
           <span class="kali-dot min"></span>
           <span class="kali-dot max"></span>
         </div>
-        <span>chanux@sakura: ~/chanux-sakura</span>
+        <span>chanux@sakura: ~/chanux-glass</span>
         <span>zsh • tty1</span>
       </div>
       <div class="kali-term-body">
-        <div><span class="kali-prompt">┌──(chanux㉿sakura)-[</span><span class="kali-path">~/chanux-sakura</span><span class="kali-prompt">]</span></div>
+        <div><span class="kali-prompt">┌──(chanux㉿sakura)-[</span><span class="kali-path">~/chanux-glass</span><span class="kali-prompt">]</span></div>
         <div><span class="kali-prompt">└─$</span> <span class="kali-sakura" id="bootCmd"></span><span class="cursor-caret" aria-hidden="true"></span></div>
-        <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { spawnPetals, squareShatter } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/fx.js"</span>;</div>
-        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-blossom.css</span> • cursor_trail=<span class="kali-path">"active"</span></div>
-        <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> theme = { mode: <span class="kali-sakura">"sakura-night"</span>, accent: <span class="kali-sakura">"#f472b6"</span>, ready: <span class="kali-ok">true</span> };</div>
+        <div class="kali-line" id="tLine1"><span class="kali-code-dim">import</span> { frostedGlass, touchRipple } <span class="kali-code-dim">from</span> <span class="kali-sakura">"./sakura/glass.js"</span>;</div>
+        <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-glass.css</span> • blur=<span class="kali-path">"16px"</span></div>
+        <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> ui = { glass: <span class="kali-ok">true</span>, touchOpen: <span class="kali-ok">true</span>, accent: <span class="kali-sakura">"#f472b6"</span> };</div>
         <div class="kali-line" id="tLine4">[ <span class="kali-ok">OK</span> ] verified fb/ig/tg/wa sockets • crt_off() armed</div>
         <div class="kali-line" id="tLine5"><span class="kali-prompt">&gt;&gt;</span> running <span class="kali-sakura">crt_off()</span> -&gt; <span class="kali-path">square_shatter(2.0s)</span> -&gt; <span class="kali-sakura">glitch_open()</span></div>
         <div class="kali-footer-bar">
-          <span>SAKURA CRT -> 2.0s SHATTER -> GLITCH</span>
+          <span>SAKURA GLASS -> 2.0s SHATTER -> GLITCH</span>
           <button class="kali-skip-btn" type="button" id="skipBootBtn">Skip [Enter]</button>
         </div>
       </div>
@@ -1451,7 +1562,7 @@
     <div class="top-cover">
       <div class="top-cover-overlay">
         <div class="cover-title">Chanuka Sankalpa</div>
-        <div class="cover-sub">Sakura Edition • Creator • Editor • Tech Explorer</div>
+        <div class="cover-sub">Sakura Glass Edition • Creator • Editor • Tech Explorer</div>
       </div>
     </div>
 
@@ -1473,9 +1584,9 @@
         </nav>
       </header>
 
-      <section class="hero moving-dashed-box reveal-item" id="about">
+      <section class="hero glass-box reveal-item" id="about">
         <div class="hero-top-row">
-          <span class="tag">Sakura Theme • Sri Lanka</span>
+          <span class="tag">Sakura Glass • Sri Lanka</span>
           <span class="role-pill">
             <span class="status-dot"></span>
             <span class="role-text" id="roleSwitcher"></span>
@@ -1485,7 +1596,7 @@
 
         <h1 class="shimmer-title">Welcome, I'm Chanuka Sankalpa.</h1>
         <p class="lead-text">
-          A/L student in Sri Lanka crafting short-form edits, custom visual aesthetics, and Windows/PC setups in a calm sakura-inspired dark space.
+          A/L student in Sri Lanka crafting short-form edits, custom visual aesthetics, and Windows/PC setups in a frosted sakura glass space.
         </p>
 
         <div class="highlights-strip">
@@ -1522,7 +1633,7 @@
 
         <div class="grid" id="workGrid">
           <div
-            class="card moving-dashed-box reveal-item"
+            class="card glass-box reveal-item"
             style="--reveal-delay: 60ms;"
             data-category="content"
             data-title="Video & Content Creation"
@@ -1533,12 +1644,12 @@
             <p>Creating short-form edits, quotes, and clean visual branding using CapCut.</p>
             <div class="card-meta-row">
               <span class="badge-soft">Short-Form • Edits</span>
-              <span class="card-open-hint">Details →</span>
+              <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
 
           <div
-            class="card moving-dashed-box reveal-item"
+            class="card glass-box reveal-item"
             style="--reveal-delay: 140ms;"
             data-category="tech"
             data-title="PC & OS Tweaking"
@@ -1549,12 +1660,12 @@
             <p>Exploring Windows interface customization, performance tuning, and automation scripts.</p>
             <div class="card-meta-row">
               <span class="badge-soft">Windows • Scripts</span>
-              <span class="card-open-hint">Details →</span>
+              <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
 
           <div
-            class="card moving-dashed-box reveal-item"
+            class="card glass-box reveal-item"
             style="--reveal-delay: 220ms;"
             data-category="study"
             data-title="A/L Studies & Tech"
@@ -1565,13 +1676,13 @@
             <p>Studying Physics, Combined Maths, Chemistry, and ICT while building web projects.</p>
             <div class="card-meta-row">
               <span class="badge-soft">A/L • ICT</span>
-              <span class="card-open-hint">Details →</span>
+              <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="toolkit-box moving-dashed-box reveal-item" id="toolkit">
+      <section class="toolkit-box glass-box reveal-item" id="toolkit">
         <h2 class="anim-heading">Toolkit &amp; Interests</h2>
         <div class="toolkit-grid">
           <div class="toolkit-group reveal-item" style="--reveal-delay: 70ms;">
@@ -1579,7 +1690,7 @@
             <div class="chip-list">
               <span class="chip">CapCut</span>
               <span class="chip">Short-Form Edits</span>
-              <span class="chip">Sakura &amp; Pastel UI</span>
+              <span class="chip">Sakura Glass UI</span>
               <span class="chip">Custom Logos</span>
             </div>
           </div>
@@ -1610,7 +1721,7 @@
         </div>
         <div class="grid">
           <div
-            class="card moving-dashed-box reveal-item"
+            class="card glass-box reveal-item"
             style="--reveal-delay: 60ms;"
             data-title="Content Pages & Branding"
             data-desc="Producing rhythmic short-form edits, quote visuals, and consistent page aesthetics."
@@ -1620,27 +1731,27 @@
             <p>Producing rhythmic edits, quote visuals, and consistent page aesthetics for short-form audiences.</p>
             <div class="card-meta-row">
               <span class="badge-soft">Creator</span>
-              <span class="card-open-hint">Details →</span>
+              <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
 
           <div
-            class="card moving-dashed-box reveal-item"
+            class="card glass-box reveal-item"
             style="--reveal-delay: 140ms;"
             data-title="Desktop & UI Customization"
-            data-desc="Refining desktop visual flow, dark interfaces, smooth animations, and responsive web layouts."
-            data-tags="Sakura UI,Animations,Responsive Layout"
+            data-desc="Refining desktop visual flow, frosted glass interfaces, smooth animations, and responsive web layouts."
+            data-tags="Sakura Glass,Animations,Responsive Layout"
           >
             <h3>Desktop &amp; UI Customization</h3>
-            <p>Refining desktop layout, visual smoothness, and responsive dark interfaces like this site.</p>
+            <p>Refining desktop layout, visual smoothness, and frosted glass interfaces like this site.</p>
             <div class="card-meta-row">
               <span class="badge-soft">UI &amp; Setup</span>
-              <span class="card-open-hint">Details →</span>
+              <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
 
           <div
-            class="card moving-dashed-box reveal-item"
+            class="card glass-box reveal-item"
             style="--reveal-delay: 220ms;"
             data-title="Exam Prep & Web Practice"
             data-desc="Practicing A/L past papers and core ICT concepts alongside clean HTML, CSS, and JS builds."
@@ -1650,13 +1761,13 @@
             <p>Balancing A/L past-paper practice and ICT concepts with hands-on HTML, CSS, and JS builds.</p>
             <div class="card-meta-row">
               <span class="badge-soft">Study &amp; Web</span>
-              <span class="card-open-hint">Details →</span>
+              <span class="card-open-hint">Tap to Open →</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="contact-box moving-dashed-box reveal-item" id="contact">
+      <section class="contact-box glass-box reveal-item" id="contact">
         <div class="contact-top">
           <div>
             <h3>Social Profiles &amp; Contact</h3>
@@ -1727,7 +1838,7 @@
     </div>
   </div>
 
-  <!-- Card Details Modal -->
+  <!-- Frosted Glass Opening Modal -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close modal">&times;</button>
@@ -1844,7 +1955,7 @@
       }, 480);
     }
 
-    const cmdString = "bun run dev --sakura-cursor";
+    const cmdString = "bun run dev --sakura-glass";
     let cmdPos = 0;
     function typeBootCmd() {
       if (sequenceDone) return;
@@ -1870,7 +1981,7 @@
 
     document.getElementById("brandLogo").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("chanux. • Sakura Edition");
+      showToast("chanux. • Sakura Glass");
     });
 
     const progressEl = document.getElementById("scrollProgress");
@@ -1909,7 +2020,7 @@
       "Short-Form Video Editor",
       "Windows & PC Tweaker",
       "G.C.E. A/L Science & ICT Student",
-      "Sakura & UI Explorer"
+      "Sakura Glass UI Explorer"
     ];
     const roleEl = document.getElementById("roleSwitcher");
     let rIndex = 0;
@@ -1986,7 +2097,27 @@
       modal.classList.remove("open");
     }
 
-    document.querySelectorAll(".moving-dashed-box").forEach((box) => {
+    function triggerGlassTouchOpen(box, clientX, clientY) {
+      const rect = box.getBoundingClientRect();
+      const x = clientX ? clientX - rect.left : rect.width / 2;
+      const y = clientY ? clientY - rect.top : rect.height / 2;
+      const size = Math.max(rect.width, rect.height);
+
+      const ripple = document.createElement("span");
+      ripple.className = "glass-touch-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      box.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+
+      box.classList.remove("box-touch-opening");
+      box.offsetHeight;
+      box.classList.add("box-touch-opening");
+    }
+
+    document.querySelectorAll(".glass-box").forEach((box) => {
       box.addEventListener("mousemove", (e) => {
         const rect = box.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -2007,8 +2138,14 @@
         box.style.transform = "";
       });
 
+      box.addEventListener("pointerdown", (e) => {
+        triggerGlassTouchOpen(box, e.clientX, e.clientY);
+      });
+
       if (box.classList.contains("card")) {
-        box.addEventListener("click", () => openCardModal(box));
+        box.addEventListener("click", () => {
+          setTimeout(() => openCardModal(box), 140);
+        });
       }
     });
 
@@ -2072,7 +2209,7 @@
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(42, Math.floor((canvas.width * canvas.height) / 34000));
+      const count = Math.min(44, Math.floor((canvas.width * canvas.height) / 33000));
       petals = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -2093,7 +2230,7 @@
       pointer.y = e.clientY;
 
       const now = performance.now();
-      if (now - lastTrailTime > 50 && petals.length < 85) {
+      if (now - lastTrailTime > 50 && petals.length < 88) {
         lastTrailTime = now;
         petals.push({
           x: e.clientX + (Math.random() - 0.5) * 10,
