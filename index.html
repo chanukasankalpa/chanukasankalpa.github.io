@@ -1127,6 +1127,10 @@
   border-radius: 999px;
   padding: 4px 12px;
   cursor: pointer;
+}.light .cover-title,
+.light .cover-sub {
+  color: #fff;
+  text-shadow: 0 2px 6px #000, 0 0 16px #000;
 }</style>
 </head>
 <body>
@@ -2006,5 +2010,18 @@
     setTheme(!document.documentElement.classList.contains("light"))
   );
   setTheme(localStorage.getItem("theme") === "light");
+</script>
+<script>
+  const oldDrawPetal = drawPetal;
+  drawPetal = function (p) {
+    if (document.documentElement.classList.contains("light")) {
+      ctx.save();
+      ctx.filter = "saturate(3) brightness(0.75)";
+      oldDrawPetal({ ...p, alpha: p.alpha * 2.5 });
+      ctx.restore();
+    } else {
+      oldDrawPetal(p);
+    }
+  };
 </script></body>
 </html>
