@@ -1131,6 +1131,29 @@
 .light .cover-sub {
   color: #fff;
   text-shadow: 0 2px 6px #000, 0 0 16px #000;
+}.shatter-tile {
+  background: rgba(244, 114, 182, 0.45);
+  animation-name: tileJoin;
+}
+
+@keyframes tileJoin {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), var(--tz))
+      rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(0.2);
+  }
+  30% { opacity: 1; }
+  100% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.cyber-stage.glitch-open { animation: joinReveal 0.8s ease both; }
+
+@keyframes joinReveal {
+  from { opacity: 0; filter: brightness(2); }
+  to { opacity: 1; filter: none; }
 }</style>
 </head>
 <body>
