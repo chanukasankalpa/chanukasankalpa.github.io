@@ -51,6 +51,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Custom Sakura Cursor */
     .sakura-cursor-dot,
     .sakura-cursor-ring {
       position: fixed;
@@ -67,20 +68,28 @@
       width: 7px;
       height: 7px;
       background: #fbcfe8;
-      box-shadow: 0 0 10px rgba(244, 114, 182, 0.9);
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.95);
+      transition: transform 0.08s ease-out;
+    }
+
+    .sakura-cursor-dot.click-pop {
+      transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) translate(-50%, -50%) scale(0.55);
     }
 
     .sakura-cursor-ring {
       width: 28px;
       height: 28px;
       border: 1.5px solid rgba(244, 114, 182, 0.65);
-      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+      background: rgba(244, 114, 182, 0.04);
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .sakura-cursor-ring.hover-active {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-color: #fbcfe8;
+      background: rgba(244, 114, 182, 0.14);
+      box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
     }
 
     @media (hover: none), (pointer: coarse) {
@@ -90,6 +99,7 @@
       }
     }
 
+    /* Terminal Boot Overlay */
     .tv-boot-overlay {
       position: fixed;
       inset: 0;
@@ -108,6 +118,7 @@
 
     .tv-boot-overlay.tv-hidden {
       display: none;
+      pointer-events: none;
     }
 
     @keyframes crtShutdown {
@@ -205,6 +216,7 @@
       cursor: pointer;
     }
 
+    /* Square Shatter Layer (auto-cleans after join animation so pink tiles never linger) */
     .square-shatter-layer {
       position: fixed;
       inset: 0;
@@ -221,9 +233,9 @@
     }
 
     .shatter-tile {
-      background: rgba(244, 114, 182, 0.45);
-      border: 1px solid rgba(251, 207, 232, 0.25);
-      animation: tileJoin var(--dur, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+      background: rgba(244, 114, 182, 0.32);
+      border: 1px solid rgba(251, 207, 232, 0.22);
+      animation: tileJoin var(--dur, 1.05s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
     }
 
     @keyframes tileJoin {
@@ -232,9 +244,16 @@
         transform: translate3d(var(--tx, 100px), var(--ty, 100px), var(--tz, 120px))
           rotateX(var(--rx, 90deg)) rotateY(var(--ry, 90deg)) rotateZ(var(--rz, 45deg)) scale(0.2);
       }
-      30% { opacity: 1; }
+      35% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.45;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
       100% {
-        opacity: 0.9;
+        opacity: 0;
+        visibility: hidden;
         transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
       }
     }
@@ -248,12 +267,22 @@
     .cyber-stage.glitch-open {
       opacity: 1;
       visibility: visible;
-      animation: joinReveal 0.8s ease both;
+      animation: joinReveal 0.75s ease both;
     }
 
     @keyframes joinReveal {
-      from { opacity: 0; filter: brightness(2); }
+      from { opacity: 0; filter: brightness(1.8); }
       to { opacity: 1; filter: none; }
+    }
+
+    .cyber-stage.thunder-flash {
+      animation: thunderPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes thunderPulse {
+      0% { filter: brightness(1); transform: scale(1); }
+      35% { filter: brightness(1.85) contrast(1.25); transform: scale(1.012); }
+      100% { filter: brightness(1); transform: scale(1); }
     }
 
     #sakuraCanvas {
@@ -520,7 +549,7 @@
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 10px 14px;
       align-items: center;
     }
 
@@ -539,15 +568,49 @@
       transform: translate3d(0, -1px, 0);
     }
 
+    .thunder-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(232, 121, 249, 0.16);
+      color: var(--accent-soft);
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      border-radius: 999px;
+      padding: 4px 11px;
+      min-height: 32px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .thunder-btn:hover {
+      background: rgba(244, 114, 182, 0.28);
+      transform: translate3d(0, -1px, 0) scale(1.04);
+      box-shadow: 0 0 16px rgba(232, 121, 249, 0.45);
+      border-color: rgba(251, 207, 232, 0.55);
+    }
+
+    .thunder-btn:active {
+      transform: scale(0.95);
+    }
+
     .theme-btn {
       background: none;
       border: 1px solid var(--glass-border);
       color: var(--text);
       border-radius: 999px;
       padding: 4px 12px;
+      min-height: 32px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translate3d(0, -1px, 0);
+      border-color: rgba(251, 207, 232, 0.45);
     }
 
     .glass-box {
@@ -718,6 +781,12 @@
       border: 1px solid rgba(251, 207, 232, 0.16);
       border-radius: 12px;
       padding: 12px 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .highlight-item:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: rgba(251, 207, 232, 0.36);
     }
 
     .highlight-label {
@@ -758,6 +827,12 @@
       border: none;
       cursor: pointer;
       font-size: 0.92rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translate3d(0, -1px, 0);
+      box-shadow: 0 8px 22px rgba(244, 114, 182, 0.35);
     }
 
     .btn::after {
@@ -793,6 +868,13 @@
       border: 1px solid rgba(251, 207, 232, 0.24);
       cursor: pointer;
       font-size: 0.9rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      transform: translate3d(0, -1px, 0);
+      border-color: rgba(251, 207, 232, 0.45);
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .section-header-row {
@@ -826,6 +908,12 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translate3d(0, -1px, 0);
+      border-color: rgba(251, 207, 232, 0.42);
     }
 
     .filter-btn.active {
@@ -848,6 +936,16 @@
     .card {
       cursor: pointer;
       user-select: none;
+    }
+
+    .card:hover,
+    .toolkit-box:hover,
+    .contact-box:hover {
+      transform: translate3d(0, -3px, 0);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 18px 36px rgba(0, 0, 0, 0.56),
+        0 0 22px rgba(244, 114, 182, 0.16);
     }
 
     .card.hidden-card {
@@ -922,6 +1020,13 @@
       align-items: center;
       border-radius: 8px;
       cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .chip:hover {
+      transform: translate3d(0, -1px, 0);
+      border-color: rgba(251, 207, 232, 0.45);
+      background: rgba(244, 114, 182, 0.14);
     }
 
     .contact-box {
@@ -976,6 +1081,13 @@
       color: var(--text);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(251, 207, 232, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-card:hover {
+      transform: translate3d(0, -2px, 0);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(251, 207, 232, 0.42);
     }
 
     .social-left {
@@ -1159,21 +1271,28 @@
       top: 14px;
       right: 16px;
       z-index: 6;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(244, 114, 182, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(251, 207, 232, 0.45);
       width: 36px;
       height: 36px;
       border-radius: 50%;
       font-size: 1.15rem;
+      line-height: 1;
       cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(244, 114, 182, 0.38);
+      transform: scale(1.08);
     }
 
     .modal-box h3 {
       color: var(--accent-soft);
       font-size: 1.25rem;
       margin-bottom: 10px;
-      padding-right: 38px;
+      padding-right: 42px;
       font-family: "Lobster", cursive;
       font-weight: 400;
     }
@@ -1278,7 +1397,7 @@
         <div class="kali-line" id="tLine2">[ <span class="kali-ok">OK</span> ] loaded <span class="kali-sakura">sakura-glass.css</span> • drift_mode=<span class="kali-path">"surround-fade"</span></div>
         <div class="kali-line" id="tLine3"><span class="kali-code-dim">const</span> fx = { avatar: <span class="kali-sakura">"no-360-spin"</span>, petals: <span class="kali-sakura">"no-floor-drop"</span> };</div>
         <div class="kali-line" id="tLine4">[ <span class="kali-ok">OK</span> ] verified fb/ig/tg/wa sockets • crt_off() armed</div>
-        <div class="kali-line" id="tLine5"><span class="kali-prompt">&gt;&gt;</span> running <span class="kali-sakura">crt_off()</span> -&gt; <span class="kali-path">square_shatter(2.0s)</span> -&gt; <span class="kali-sakura">glitch_open()</span></div>
+        <div class="kali-line" id="tLine5"><span class="kali-prompt">&gt;&gt;</span> running <span class="kali-sakura">crt_off()</span> -&gt; <span class="kali-path">square_shatter()</span> -&gt; <span class="kali-sakura">glitch_open()</span></div>
         <div class="kali-footer-bar">
           <span>ALL PHONES + ALL PCs • SHATTER -&gt; GLITCH</span>
           <button class="kali-skip-btn" type="button" id="skipBootBtn">Skip [Enter]</button>
@@ -1315,6 +1434,7 @@
           <a href="#toolkit">Toolkit</a>
           <a href="#projects">Focus</a>
           <a href="#contact">Contact</a>
+          <button class="thunder-btn" type="button" id="thunderBtn" title="Thunder Sakura Surge" aria-label="Thunder effect">⚡</button>
           <button class="theme-btn" type="button" id="themeToggle" aria-label="Toggle theme">☀️</button>
         </nav>
       </header>
@@ -1606,13 +1726,18 @@
       });
     }
 
-    // Boot sequence -> reverse tileJoin -> stage reveal
+    // Boot sequence -> reverse tileJoin -> clean remove -> stage reveal
     const tvBootOverlay = document.getElementById("tvBootOverlay");
     const squareShatterLayer = document.getElementById("squareShatterLayer");
     const cyberStage = document.getElementById("cyberStage");
     const bootCmd = document.getElementById("bootCmd");
     const skipBootBtn = document.getElementById("skipBootBtn");
     let bootCompleted = false;
+
+    function clearShatterLayer() {
+      squareShatterLayer.classList.remove("active");
+      squareShatterLayer.innerHTML = "";
+    }
 
     function buildShatterTiles() {
       squareShatterLayer.innerHTML = "";
@@ -1626,8 +1751,8 @@
         tile.style.setProperty("--rx", `${(Math.random() - 0.5) * 320}deg`);
         tile.style.setProperty("--ry", `${(Math.random() - 0.5) * 320}deg`);
         tile.style.setProperty("--rz", `${(Math.random() - 0.5) * 180}deg`);
-        tile.style.setProperty("--delay", `${(Math.random() * 0.35).toFixed(2)}s`);
-        tile.style.setProperty("--dur", `${(1.15 + Math.random() * 0.45).toFixed(2)}s`);
+        tile.style.setProperty("--delay", `${(Math.random() * 0.22).toFixed(2)}s`);
+        tile.style.setProperty("--dur", `${(0.75 + Math.random() * 0.25).toFixed(2)}s`);
         squareShatterLayer.appendChild(tile);
       }
     }
@@ -1642,12 +1767,11 @@
       setTimeout(() => {
         tvBootOverlay.classList.add("tv-hidden");
         cyberStage.classList.add("glitch-open");
-      }, 420);
+      }, 360);
 
       setTimeout(() => {
-        squareShatterLayer.classList.remove("active");
-        squareShatterLayer.innerHTML = "";
-      }, 1950);
+        clearShatterLayer();
+      }, 1150);
     }
 
     const cmdText = "npm run start:sakura-glass";
@@ -1671,6 +1795,24 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !bootCompleted) finishBootSequence();
     });
+
+    // Thunder button surge
+    const thunderBtn = document.getElementById("thunderBtn");
+    if (thunderBtn) {
+      thunderBtn.addEventListener("click", () => {
+        cyberStage.classList.remove("thunder-flash");
+        void cyberStage.offsetWidth;
+        cyberStage.classList.add("thunder-flash");
+
+        const rect = thunderBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 18; i++) spawnPetal(cx, cy, true);
+
+        showToast("⚡ Thunder Sakura Surge!");
+        setTimeout(() => cyberStage.classList.remove("thunder-flash"), 460);
+      });
+    }
 
     // Role switcher typewriter
     const roles = [
@@ -1703,18 +1845,44 @@
     }
     tickRole();
 
-    // Custom desktop cursor & glass radial tracking
+    // Custom desktop cursor & hover ring tracking
     const cursorDot = document.getElementById("cursorDot");
     const cursorRing = document.getElementById("cursorRing");
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const hoverTargetsSelector = "a, button, .card, .chip, .insta-story-ring, .social-card, .filter-btn";
+
+    if (cursorDot && cursorRing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let curX = -100;
+      let curY = -100;
+
       document.addEventListener("mousemove", (e) => {
-        cursorDot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
-        cursorRing.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+        curX = e.clientX;
+        curY = e.clientY;
+        cursorDot.style.setProperty("--cx", `${curX}px`);
+        cursorDot.style.setProperty("--cy", `${curY}px`);
+        cursorDot.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+        cursorRing.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+
+        const overInteractive = Boolean(e.target && e.target.closest(hoverTargetsSelector));
+        cursorRing.classList.toggle("hover-active", overInteractive);
       });
 
-      document.querySelectorAll("a, button, .card, .chip, .insta-story-ring").forEach((el) => {
-        el.addEventListener("mouseenter", () => cursorRing.classList.add("hover-active"));
-        el.addEventListener("mouseleave", () => cursorRing.classList.remove("hover-active"));
+      document.addEventListener("mousedown", () => {
+        cursorDot.classList.add("click-pop");
+        cursorRing.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%) scale(0.84)`;
+      });
+
+      document.addEventListener("mouseup", (e) => {
+        cursorDot.classList.remove("click-pop");
+        cursorRing.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%) scale(1)`;
+        if (e.clientX || e.clientY) {
+          for (let i = 0; i < 4; i++) spawnPetal(e.clientX, e.clientY, true);
+        }
+      });
+
+      document.addEventListener("mouseleave", () => {
+        cursorDot.style.transform = "translate3d(-100px, -100px, 0) translate(-50%, -50%)";
+        cursorRing.style.transform = "translate3d(-100px, -100px, 0) translate(-50%, -50%)";
+        cursorRing.classList.remove("hover-active");
       });
     }
 
@@ -1739,7 +1907,7 @@
       });
     });
 
-    // Sakura Canvas: ambient drifting/fading petals around viewport (never dropping to floor)
+    // Sakura Canvas: ambient drifting/fading petals around viewport
     const canvas = document.getElementById("sakuraCanvas");
     const ctx = canvas.getContext("2d");
     let width = (canvas.width = window.innerWidth);
@@ -1803,7 +1971,7 @@
     }
     drawSakura();
 
-    // Avatar tap: soft pulse + outward sakura bloom (no 360 spin)
+    // Avatar tap: soft pulse + outward sakura bloom
     const profileRing = document.getElementById("profileRing");
     const mainAvatar = document.getElementById("mainAvatar");
     profileRing.addEventListener("click", () => {
