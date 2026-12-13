@@ -1938,5 +1938,23 @@
     resizeCanvas();
     requestAnimationFrame(stepSakura);
   </script>
-</body>
+
+<script>
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.animation = "none";
+        card.style.transitionDelay = "0ms";
+        card.style.transform =
+          `perspective(700px) rotateX(${-y * 12}deg) rotateY(${x * 12}deg) scale(1.03)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+</script></body>
 </html>
