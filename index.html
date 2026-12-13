@@ -1076,7 +1076,24 @@
         grid-template-rows: repeat(6, 1fr);
       }
     }
-  </style>
+  
+  .btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0%, 55% { left: -60%; }
+  85%, 100% { left: 130%; }
+}</style>
 </head>
 <body>
   <div class="sakura-cursor-dot" id="cursorDot" aria-hidden="true"></div>
