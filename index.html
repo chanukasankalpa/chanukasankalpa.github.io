@@ -51,7 +51,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Custom Sakura Cursor */
+    /* Custom Sakura Cursor & Trail */
     .sakura-cursor-dot,
     .sakura-cursor-ring {
       position: fixed;
@@ -92,9 +92,26 @@
       box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
     }
 
+    .cursor-trail-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fbcfe8 0%, #f472b6 65%, transparent 100%);
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.85);
+      pointer-events: none;
+      z-index: 1995;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
     @media (hover: none), (pointer: coarse) {
       .sakura-cursor-dot,
-      .sakura-cursor-ring {
+      .sakura-cursor-ring,
+      .cursor-trail-dot {
         display: none;
       }
     }
@@ -235,7 +252,7 @@
     .shatter-tile {
       background: rgba(244, 114, 182, 0.32);
       border: 1px solid rgba(251, 207, 232, 0.22);
-      animation: tileJoin var(--dur, 1.05s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+      animation: tileJoin var(--dur, 0.95s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
     }
 
     @keyframes tileJoin {
@@ -258,6 +275,60 @@
       }
     }
 
+    /* Lightning Bolt Overlay on Thunder Click */
+    .lightning-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1650;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 65% 15%,
+        rgba(251, 207, 232, 0.35),
+        rgba(232, 121, 249, 0.14) 45%,
+        transparent 75%
+      );
+    }
+
+    .lightning-overlay.active {
+      animation: skyFlash 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes skyFlash {
+      0% { opacity: 0; }
+      14% { opacity: 0.95; background-color: rgba(255, 255, 255, 0.28); }
+      28% { opacity: 0.2; background-color: transparent; }
+      44% { opacity: 0.85; background-color: rgba(244, 114, 182, 0.22); }
+      100% { opacity: 0; background-color: transparent; }
+    }
+
+    .lightning-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 14px #f472b6) drop-shadow(0 0 28px #e879f9);
+    }
+
+    .lightning-bolt-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+    }
+
+    .lightning-overlay.active .lightning-bolt-path {
+      animation: boltStrike 0.48s ease-out forwards;
+    }
+
+    @keyframes boltStrike {
+      0% { stroke-dashoffset: 900; opacity: 1; }
+      35% { stroke-dashoffset: 0; opacity: 1; }
+      70% { stroke-dashoffset: 0; opacity: 0.9; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
     .cyber-stage {
       opacity: 0;
       visibility: hidden;
@@ -275,14 +346,15 @@
       to { opacity: 1; filter: none; }
     }
 
-    .cyber-stage.thunder-flash {
-      animation: thunderPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .cyber-stage.screen-shake {
+      animation: thunderShake 0.36s ease;
     }
 
-    @keyframes thunderPulse {
-      0% { filter: brightness(1); transform: scale(1); }
-      35% { filter: brightness(1.85) contrast(1.25); transform: scale(1.012); }
-      100% { filter: brightness(1); transform: scale(1); }
+    @keyframes thunderShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-5px, 3px, 0); }
+      45% { transform: translate3d(5px, -3px, 0); }
+      70% { transform: translate3d(-3px, -2px, 0); }
     }
 
     #sakuraCanvas {
@@ -1408,6 +1480,19 @@
 
   <div class="square-shatter-layer" id="squareShatterLayer" aria-hidden="true"></div>
 
+  <div class="lightning-overlay" id="lightningOverlay" aria-hidden="true">
+    <svg class="lightning-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <polyline
+        class="lightning-bolt-path"
+        points="680,0 610,190 675,215 545,460 620,490 450,820 515,845 390,1000"
+      />
+      <polyline
+        class="lightning-bolt-path"
+        points="610,190 520,285 555,310 475,410"
+      />
+    </svg>
+  </div>
+
   <canvas id="sakuraCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -1751,8 +1836,8 @@
         tile.style.setProperty("--rx", `${(Math.random() - 0.5) * 320}deg`);
         tile.style.setProperty("--ry", `${(Math.random() - 0.5) * 320}deg`);
         tile.style.setProperty("--rz", `${(Math.random() - 0.5) * 180}deg`);
-        tile.style.setProperty("--delay", `${(Math.random() * 0.22).toFixed(2)}s`);
-        tile.style.setProperty("--dur", `${(0.75 + Math.random() * 0.25).toFixed(2)}s`);
+        tile.style.setProperty("--delay", `${(Math.random() * 0.18).toFixed(2)}s`);
+        tile.style.setProperty("--dur", `${(0.7 + Math.random() * 0.25).toFixed(2)}s`);
         squareShatterLayer.appendChild(tile);
       }
     }
@@ -1771,7 +1856,7 @@
 
       setTimeout(() => {
         clearShatterLayer();
-      }, 1150);
+      }, 1050);
     }
 
     const cmdText = "npm run start:sakura-glass";
@@ -1796,21 +1881,32 @@
       if (e.key === "Enter" && !bootCompleted) finishBootSequence();
     });
 
-    // Thunder button surge
+    // Thunder button -> Lightning bolt + sky flash + screen shake + sakura burst
     const thunderBtn = document.getElementById("thunderBtn");
+    const lightningOverlay = document.getElementById("lightningOverlay");
+
     if (thunderBtn) {
       thunderBtn.addEventListener("click", () => {
-        cyberStage.classList.remove("thunder-flash");
-        void cyberStage.offsetWidth;
-        cyberStage.classList.add("thunder-flash");
+        if (lightningOverlay) {
+          lightningOverlay.classList.remove("active");
+          void lightningOverlay.offsetWidth;
+          lightningOverlay.classList.add("active");
+          setTimeout(() => lightningOverlay.classList.remove("active"), 540);
+        }
+
+        if (cyberStage) {
+          cyberStage.classList.remove("screen-shake");
+          void cyberStage.offsetWidth;
+          cyberStage.classList.add("screen-shake");
+          setTimeout(() => cyberStage.classList.remove("screen-shake"), 380);
+        }
 
         const rect = thunderBtn.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        for (let i = 0; i < 18; i++) spawnPetal(cx, cy, true);
+        for (let i = 0; i < 20; i++) spawnPetal(cx, cy, true);
 
-        showToast("⚡ Thunder Sakura Surge!");
-        setTimeout(() => cyberStage.classList.remove("thunder-flash"), 460);
+        showToast("⚡ Lightning Strike!");
       });
     }
 
@@ -1845,7 +1941,7 @@
     }
     tickRole();
 
-    // Custom desktop cursor & hover ring tracking
+    // Custom desktop cursor, hover ring & trailing dots
     const cursorDot = document.getElementById("cursorDot");
     const cursorRing = document.getElementById("cursorRing");
     const hoverTargetsSelector = "a, button, .card, .chip, .insta-story-ring, .social-card, .filter-btn";
@@ -1853,10 +1949,29 @@
     if (cursorDot && cursorRing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       let curX = -100;
       let curY = -100;
+      let hasMoved = false;
+
+      const trailCount = 10;
+      const trailDots = [];
+      for (let i = 0; i < trailCount; i++) {
+        const dot = document.createElement("div");
+        dot.className = "cursor-trail-dot";
+        const scale = Math.max(0.35, 1 - i * 0.075);
+        dot.dataset.baseScale = scale.toFixed(2);
+        document.body.appendChild(dot);
+        trailDots.push({ el: dot, x: -100, y: -100 });
+      }
 
       document.addEventListener("mousemove", (e) => {
         curX = e.clientX;
         curY = e.clientY;
+        if (!hasMoved) {
+          hasMoved = true;
+          trailDots.forEach((d) => {
+            d.x = curX;
+            d.y = curY;
+          });
+        }
         cursorDot.style.setProperty("--cx", `${curX}px`);
         cursorDot.style.setProperty("--cy", `${curY}px`);
         cursorDot.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
@@ -1880,10 +1995,36 @@
       });
 
       document.addEventListener("mouseleave", () => {
+        hasMoved = false;
         cursorDot.style.transform = "translate3d(-100px, -100px, 0) translate(-50%, -50%)";
         cursorRing.style.transform = "translate3d(-100px, -100px, 0) translate(-50%, -50%)";
         cursorRing.classList.remove("hover-active");
+        trailDots.forEach((d) => {
+          d.el.style.opacity = "0";
+        });
       });
+
+      function animateTrail() {
+        let prevX = curX;
+        let prevY = curY;
+
+        trailDots.forEach((d, idx) => {
+          const ease = Math.max(0.16, 0.45 - idx * 0.03);
+          d.x += (prevX - d.x) * ease;
+          d.y += (prevY - d.y) * ease;
+
+          const s = parseFloat(d.el.dataset.baseScale || "1");
+          const alpha = hasMoved ? Math.max(0.08, 0.72 - idx * 0.065) : 0;
+          d.el.style.opacity = alpha.toFixed(2);
+          d.el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0) translate(-50%, -50%) scale(${s})`;
+
+          prevX = d.x;
+          prevY = d.y;
+        });
+
+        requestAnimationFrame(animateTrail);
+      }
+      animateTrail();
     }
 
     document.querySelectorAll(".glass-box").forEach((box) => {
