@@ -2100,5 +2100,21 @@
     layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: "ease-out" })
       .onfinish = () => { layer.remove(); striking = false; };
   });
+</script>
+<script>
+  document.querySelectorAll(".glass-box").forEach((box) => {
+    box.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, input, .chip")) return;
+      box.animate(
+        [
+          { transform: "none", filter: "none" },
+          { transform: "scale(1.02, .08)", filter: "blur(5px) brightness(2.5)", offset: 0.35 },
+          { transform: "scale(.98, 1.04)", filter: "blur(4px)", offset: 0.7 },
+          { transform: "none", filter: "none" }
+        ],
+        { duration: 500, easing: "ease-in-out" }
+      );
+    });
+  });
 </script></body>
 </html>
