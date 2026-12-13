@@ -2027,9 +2027,9 @@
 <script>
   const boltBtn = document.createElement("button");
   boltBtn.type = "button";
-  boltBtn.className = "btn-ghost";
+  boltBtn.className = "theme-btn";
   boltBtn.textContent = "⚡ Thunder";
-  document.querySelector(".hero-actions").appendChild(boltBtn);
+  document.querySelector("nav").appendChild(boltBtn);
 
   let striking = false;
   boltBtn.addEventListener("click", () => {
