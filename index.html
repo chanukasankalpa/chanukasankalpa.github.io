@@ -1099,6 +1099,34 @@
   font-family: "Lobster", cursive;
   font-weight: 400;
   text-transform: none;
+}
+  html.light {
+  --bg: #fff7fb;
+  --text: #2a1220;
+  --muted: #6b4a5e;
+  --accent: #db2777;
+  --accent-soft: #9d174d;
+  --glass-bg: rgba(255,255,255,.7);
+  --glass-bg-hover: rgba(255,255,255,.92);
+  --glass-border: rgba(219,39,119,.22);
+}
+.light header, .light .modal-box, .light .filter-btn, .light .top-btn,
+.light .toast, .light .quick-input { background: rgba(255,255,255,.9); }
+.light .filter-btn.active { background: #fbcfe8; }
+.light .chip, .light .role-pill { color: #831843; }
+.light .social-card.wa { color: #166534; }
+.light .brand, .light h1.shimmer-title {
+  background-image: linear-gradient(110deg, #2a1220 20%, #db2777 50%, #2a1220 80%);
+}
+.light .cover-title, .light .cover-sub { color: #500724; text-shadow: 0 0 10px #fff; }
+
+.theme-btn {
+  background: none;
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
 }</style>
 </head>
 <body>
@@ -1962,5 +1990,21 @@
       });
     });
   }
+</script><script>
+  const themeBtn = document.createElement("button");
+  themeBtn.type = "button";
+  themeBtn.className = "theme-btn";
+  document.querySelector("nav").appendChild(themeBtn);
+
+  function setTheme(light) {
+    document.documentElement.classList.toggle("light", light);
+    themeBtn.textContent = light ? "🌙 Dark" : "☀️ Light";
+    localStorage.setItem("theme", light ? "light" : "dark");
+  }
+
+  themeBtn.addEventListener("click", () =>
+    setTheme(!document.documentElement.classList.contains("light"))
+  );
+  setTheme(localStorage.getItem("theme") === "light");
 </script></body>
 </html>
