@@ -2023,5 +2023,34 @@
       oldDrawPetal(p);
     }
   };
+</script>
+<script>
+  const boltBtn = document.createElement("button");
+  boltBtn.type = "button";
+  boltBtn.className = "btn-ghost";
+  boltBtn.textContent = "⚡ Thunder";
+  document.querySelector(".hero-actions").appendChild(boltBtn);
+
+  let striking = false;
+  boltBtn.addEventListener("click", () => {
+    if (striking) return;
+    striking = true;
+
+    let x = Math.random() * innerWidth, y = 0;
+    let points = `${x},${y}`;
+    while (y < innerHeight) {
+      x += (Math.random() - 0.5) * 120;
+      y += 30 + Math.random() * 40;
+      points += ` ${x},${y}`;
+    }
+
+    const layer = document.createElement("div");
+    layer.style.cssText = "position:fixed;inset:0;z-index:1900;pointer-events:none;background:rgba(190,170,255,.25)";
+    layer.innerHTML = `<svg width="100%" height="100%"><polyline points="${points}" fill="none" stroke="#fff" stroke-width="4" style="filter:drop-shadow(0 0 10px #a855f7) drop-shadow(0 0 25px #a855f7)"/></svg>`;
+    document.body.appendChild(layer);
+
+    layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: "ease-out" })
+      .onfinish = () => { layer.remove(); striking = false; };
+  });
 </script></body>
 </html>
