@@ -2221,36 +2221,48 @@
     );
     document.querySelectorAll(".reveal-item").forEach((el) => revealObserver.observe(el));
 
-    // Seamless non-stop left-looping cards (idle + scroll boost)
+    // Zero-blank seamless non-stop left-looping cards (idle + scroll boost)
     const loopRails = [];
     document.querySelectorAll(".grid").forEach((grid) => {
-      const originals = Array.from(grid.querySelectorAll(".card"));
-      if (!originals.length) return;
+      const baseCards = Array.from(grid.querySelectorAll(".card")).filter(
+        (c) => c.dataset.loopClone !== "true"
+      );
+      if (!baseCards.length) return;
 
-      originals.forEach((orig) => {
-        const clone = orig.cloneNode(true);
-        clone.dataset.loopClone = "true";
-        clone.classList.add("is-visible");
-        grid.appendChild(clone);
-      });
+      const gridWidth = grid.clientWidth || window.innerWidth;
+      const sampleWidth = baseCards[0].getBoundingClientRect().width || 280;
+      const gapVal = parseFloat(getComputedStyle(grid).gap) || 16;
+      const oneSetWidth = baseCards.length * (sampleWidth + gapVal);
+      const neededSets = Math.max(2, Math.ceil((gridWidth + oneSetWidth) / Math.max(oneSetWidth, 1)) + 1);
+
+      for (let s = 1; s < neededSets; s++) {
+        baseCards.forEach((orig) => {
+          const clone = orig.cloneNode(true);
+          clone.dataset.loopClone = "true";
+          clone.classList.add("is-visible");
+          clone.addEventListener("click", () => openCardModal(clone));
+          grid.appendChild(clone);
+        });
+      }
 
       const rail = {
         grid,
+        baseCards,
         offset: 0,
         scrollBoost: 0,
         hoveredCard: null,
-        cycleWidth: 0
+        itemStep: sampleWidth + gapVal,
+        totalTrackWidth: baseCards.length * (sampleWidth + gapVal)
       };
 
       function measureCycle() {
-        const gapVal = parseFloat(getComputedStyle(grid).gap) || 16;
-        let w = 0;
-        originals.forEach((c) => {
-          if (!c.classList.contains("hidden-card")) {
-            w += c.getBoundingClientRect().width + gapVal;
-          }
-        });
-        rail.cycleWidth = Math.max(w, 1);
+        const visibleBase = rail.baseCards.filter((c) => !c.classList.contains("hidden-card"));
+        const activeCount = Math.max(visibleBase.length, 1);
+        const gap = parseFloat(getComputedStyle(grid).gap) || 16;
+        const firstCard = visibleBase[0] || rail.baseCards[0];
+        const cardW = firstCard ? firstCard.getBoundingClientRect().width : 280;
+        rail.itemStep = cardW + gap;
+        rail.totalTrackWidth = activeCount * rail.itemStep;
       }
 
       measureCycle();
@@ -2294,20 +2306,21 @@
       lastFrameTime = now;
 
       loopRails.forEach(({ rail }) => {
-        if (!rail.cycleWidth) return;
+        if (!rail.totalTrackWidth) return;
         const baseSpeed = rail.hoveredCard ? 8 : 34;
         const speed = baseSpeed + rail.scrollBoost;
-        rail.offset = (rail.offset + speed * dt) % rail.cycleWidth;
+        rail.offset = (rail.offset + speed * dt) % rail.totalTrackWidth;
         rail.scrollBoost = Math.max(0, rail.scrollBoost - 260 * dt);
 
-        const cards = Array.from(rail.grid.querySelectorAll(".card:not(.hidden-card)"));
-        const half = Math.ceil(cards.length / 2);
+        const visibleCards = Array.from(rail.grid.querySelectorAll(".card:not(.hidden-card)"));
+        const span = Math.max(visibleCards.length * rail.itemStep, rail.totalTrackWidth);
+        const leadIn = rail.itemStep * 1.5;
 
-        cards.forEach((card, i) => {
-          const isSecondSet = i >= half;
-          const x = -rail.offset + (isSecondSet ? rail.cycleWidth : 0);
+        visibleCards.forEach((card, idx) => {
+          const rawX = idx * rail.itemStep - rail.offset + leadIn;
+          const wrappedX = (((rawX % span) + span) % span) - leadIn;
           const lift = rail.hoveredCard === card ? -5 : 0;
-          card.style.transform = `translate3d(${x.toFixed(2)}px, ${lift}px, 0)`;
+          card.style.transform = `translate3d(${wrappedX.toFixed(2)}px, ${lift}px, 0)`;
         });
       });
 
