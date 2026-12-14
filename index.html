@@ -701,7 +701,6 @@
         0 14px 32px rgba(0, 0, 0, 0.48);
       isolation: isolate;
       transition:
-        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.24s ease,
         border-color 0.24s ease,
         background 0.24s ease;
@@ -1005,14 +1004,13 @@
       margin-bottom: clamp(28px, 4.5vw, 40px);
     }
 
-    /* Scroll-driven motion + Glowing border on Cards */
+    /* Left-moving scroll motion + Glowing border on Cards */
     .card {
       position: relative;
       cursor: pointer;
       user-select: none;
       transform: translate3d(var(--card-tx, 0px), var(--card-ty, 0px), 0) rotate(var(--card-rot, 0deg));
       transition:
-        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.24s ease,
         border-color 0.24s ease,
         background 0.24s ease;
@@ -1026,9 +1024,9 @@
       padding: 1.5px;
       background: linear-gradient(
         135deg,
-        rgba(251, 207, 232, 0.85),
-        rgba(244, 114, 182, 0.75),
-        rgba(232, 121, 249, 0.8)
+        rgba(251, 207, 232, 0.9),
+        rgba(244, 114, 182, 0.82),
+        rgba(232, 121, 249, 0.85)
       );
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
@@ -1040,13 +1038,12 @@
     }
 
     .card:hover {
-      transform: translate3d(var(--card-tx, 0px), calc(var(--card-ty, 0px) - 5px), 0) rotate(0deg) scale(1.015);
-      border-color: rgba(251, 207, 232, 0.55);
+      border-color: rgba(251, 207, 232, 0.65);
       box-shadow:
         inset 0 1px 0 var(--glass-highlight),
         0 18px 38px rgba(0, 0, 0, 0.62),
-        0 0 26px rgba(244, 114, 182, 0.36),
-        0 0 48px rgba(232, 121, 249, 0.16);
+        0 0 28px rgba(244, 114, 182, 0.42),
+        0 0 52px rgba(232, 121, 249, 0.2);
     }
 
     .card:hover::before {
@@ -1061,7 +1058,6 @@
 
     .toolkit-box:hover,
     .contact-box:hover {
-      transform: translate3d(0, -3px, 0);
       box-shadow:
         inset 0 1px 0 var(--glass-highlight),
         0 18px 36px rgba(0, 0, 0, 0.56),
@@ -2206,7 +2202,7 @@
       for (let i = 0; i < 14; i++) spawnPetal(cx, cy, true);
     });
 
-    // Scroll reveal + progress + back to top + scroll-driven card motion
+    // Scroll reveal + progress + back to top + left-moving card scroll motion
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -2216,7 +2212,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.05 }
     );
     document.querySelectorAll(".reveal-item").forEach((el) => revealObserver.observe(el));
 
@@ -2232,15 +2228,16 @@
         const rect = card.getBoundingClientRect();
         const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
         const clamped = Math.max(-1, Math.min(1, centerOffset));
-        const dir = idx % 2 === 0 ? 1 : -1;
+        const vDir = idx % 2 === 0 ? 1 : -1;
 
-        const ty = (-clamped * 14 * dir).toFixed(2);
-        const tx = (clamped * 5 * dir).toFixed(2);
-        const rot = (clamped * 1.1 * dir).toFixed(2);
+        const tx = (-Math.abs(clamped) * 26).toFixed(2);
+        const ty = (-clamped * 16 * vDir).toFixed(2);
+        const rot = (-Math.abs(clamped) * 1.4).toFixed(2);
 
-        card.style.setProperty("--card-ty", `${ty}px`);
         card.style.setProperty("--card-tx", `${tx}px`);
+        card.style.setProperty("--card-ty", `${ty}px`);
         card.style.setProperty("--card-rot", `${rot}deg`);
+        card.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
       });
     }
 
