@@ -233,7 +233,7 @@
       cursor: pointer;
     }
 
-    /* Square Shatter Layer (auto-cleans after join animation) */
+    /* Square Shatter Layer */
     .square-shatter-layer {
       position: fixed;
       inset: 0;
@@ -997,19 +997,24 @@
       background: #fbcfe8;
     }
 
+    /* Non-stop left-looping card rail */
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      display: flex;
       gap: clamp(14px, 2.5vw, 18px);
       margin-bottom: clamp(28px, 4.5vw, 40px);
+      overflow: hidden;
+      padding: 10px 4px 16px;
+      position: relative;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
     }
 
-    /* Left-moving scroll motion + Glowing border on Cards */
     .card {
       position: relative;
+      flex: 0 0 clamp(255px, 31vw, 295px);
       cursor: pointer;
       user-select: none;
-      transform: translate3d(var(--card-tx, 0px), var(--card-ty, 0px), 0) rotate(var(--card-rot, 0deg));
+      will-change: transform;
       transition:
         box-shadow 0.24s ease,
         border-color 0.24s ease,
@@ -2202,7 +2207,7 @@
       for (let i = 0; i < 14; i++) spawnPetal(cx, cy, true);
     });
 
-    // Scroll reveal + progress + back to top + left-moving card scroll motion
+    // Scroll reveal + progress + back to top
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -2216,50 +2221,99 @@
     );
     document.querySelectorAll(".reveal-item").forEach((el) => revealObserver.observe(el));
 
-    const motionCards = Array.from(document.querySelectorAll(".card"));
-    let scrollMotionRaf = null;
+    // Seamless non-stop left-looping cards (idle + scroll boost)
+    const loopRails = [];
+    document.querySelectorAll(".grid").forEach((grid) => {
+      const originals = Array.from(grid.querySelectorAll(".card"));
+      if (!originals.length) return;
 
-    function updateCardsOnScroll() {
-      scrollMotionRaf = null;
-      const vh = window.innerHeight || 800;
-
-      motionCards.forEach((card, idx) => {
-        if (card.classList.contains("hidden-card")) return;
-        const rect = card.getBoundingClientRect();
-        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-        const clamped = Math.max(-1, Math.min(1, centerOffset));
-        const vDir = idx % 2 === 0 ? 1 : -1;
-
-        const tx = (-Math.abs(clamped) * 26).toFixed(2);
-        const ty = (-clamped * 16 * vDir).toFixed(2);
-        const rot = (-Math.abs(clamped) * 1.4).toFixed(2);
-
-        card.style.setProperty("--card-tx", `${tx}px`);
-        card.style.setProperty("--card-ty", `${ty}px`);
-        card.style.setProperty("--card-rot", `${rot}deg`);
-        card.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
+      originals.forEach((orig) => {
+        const clone = orig.cloneNode(true);
+        clone.dataset.loopClone = "true";
+        clone.classList.add("is-visible");
+        grid.appendChild(clone);
       });
-    }
 
-    function scheduleCardScrollMotion() {
-      if (!scrollMotionRaf) {
-        scrollMotionRaf = requestAnimationFrame(updateCardsOnScroll);
+      const rail = {
+        grid,
+        offset: 0,
+        scrollBoost: 0,
+        hoveredCard: null,
+        cycleWidth: 0
+      };
+
+      function measureCycle() {
+        const gapVal = parseFloat(getComputedStyle(grid).gap) || 16;
+        let w = 0;
+        originals.forEach((c) => {
+          if (!c.classList.contains("hidden-card")) {
+            w += c.getBoundingClientRect().width + gapVal;
+          }
+        });
+        rail.cycleWidth = Math.max(w, 1);
       }
-    }
+
+      measureCycle();
+      window.addEventListener("resize", measureCycle, { passive: true });
+
+      grid.querySelectorAll(".card").forEach((c) => {
+        c.addEventListener("pointerenter", () => {
+          rail.hoveredCard = c;
+        });
+        c.addEventListener("pointerleave", () => {
+          if (rail.hoveredCard === c) rail.hoveredCard = null;
+        });
+      });
+
+      loopRails.push({ rail, measureCycle });
+    });
+
+    let lastScrollY = window.scrollY;
+    let lastFrameTime = performance.now();
 
     const scrollProgress = document.getElementById("scrollProgress");
     const backToTopBtn = document.getElementById("backToTopBtn");
+
     window.addEventListener("scroll", () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
       scrollProgress.style.width = `${pct}%`;
       backToTopBtn.classList.toggle("show", window.scrollY > 280);
-      scheduleCardScrollMotion();
+
+      const dy = Math.abs(window.scrollY - lastScrollY);
+      lastScrollY = window.scrollY;
+      loopRails.forEach(({ rail }) => {
+        rail.scrollBoost = Math.min(rail.scrollBoost + dy * 1.4, 240);
+      });
     }, { passive: true });
-    window.addEventListener("resize", scheduleCardScrollMotion, { passive: true });
-    updateCardsOnScroll();
 
     backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    function tickCardLoop(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+
+      loopRails.forEach(({ rail }) => {
+        if (!rail.cycleWidth) return;
+        const baseSpeed = rail.hoveredCard ? 8 : 34;
+        const speed = baseSpeed + rail.scrollBoost;
+        rail.offset = (rail.offset + speed * dt) % rail.cycleWidth;
+        rail.scrollBoost = Math.max(0, rail.scrollBoost - 260 * dt);
+
+        const cards = Array.from(rail.grid.querySelectorAll(".card:not(.hidden-card)"));
+        const half = Math.ceil(cards.length / 2);
+
+        cards.forEach((card, i) => {
+          const isSecondSet = i >= half;
+          const x = -rail.offset + (isSecondSet ? rail.cycleWidth : 0);
+          const lift = rail.hoveredCard === card ? -5 : 0;
+          card.style.transform = `translate3d(${x.toFixed(2)}px, ${lift}px, 0)`;
+        });
+      });
+
+      requestAnimationFrame(tickCardLoop);
+    }
+    requestAnimationFrame(tickCardLoop);
 
     // Category filter tabs for What I Do
     document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -2271,11 +2325,11 @@
           const match = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("hidden-card", !match);
         });
-        scheduleCardScrollMotion();
+        loopRails.forEach(({ measureCycle }) => measureCycle());
       });
     });
 
-    // TV Blur + Box Grid Preview Modal for all 6 cards
+    // TV Blur + Box Grid Preview Modal for all cards (originals & clones)
     const previewModal = document.getElementById("previewModal");
     const modalBox = document.getElementById("modalBox");
     const tvModalBoxes = document.getElementById("tvModalBoxes");
