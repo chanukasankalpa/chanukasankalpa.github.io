@@ -233,7 +233,7 @@
       cursor: pointer;
     }
 
-    /* Square Shatter Layer (auto-cleans after join animation so pink tiles never linger) */
+    /* Square Shatter Layer (auto-cleans after join animation) */
     .square-shatter-layer {
       position: fixed;
       inset: 0;
@@ -1005,12 +1005,60 @@
       margin-bottom: clamp(28px, 4.5vw, 40px);
     }
 
+    /* Scroll-driven motion + Glowing border on Cards */
     .card {
+      position: relative;
       cursor: pointer;
       user-select: none;
+      transform: translate3d(var(--card-tx, 0px), var(--card-ty, 0px), 0) rotate(var(--card-rot, 0deg));
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s ease,
+        border-color 0.24s ease,
+        background 0.24s ease;
     }
 
-    .card:hover,
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(
+        135deg,
+        rgba(251, 207, 232, 0.85),
+        rgba(244, 114, 182, 0.75),
+        rgba(232, 121, 249, 0.8)
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card:hover {
+      transform: translate3d(var(--card-tx, 0px), calc(var(--card-ty, 0px) - 5px), 0) rotate(0deg) scale(1.015);
+      border-color: rgba(251, 207, 232, 0.55);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 18px 38px rgba(0, 0, 0, 0.62),
+        0 0 26px rgba(244, 114, 182, 0.36),
+        0 0 48px rgba(232, 121, 249, 0.16);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover h3 {
+      color: var(--accent-soft);
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+      transition: color 0.22s ease, text-shadow 0.22s ease;
+    }
+
     .toolkit-box:hover,
     .contact-box:hover {
       transform: translate3d(0, -3px, 0);
@@ -1145,7 +1193,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 13px;
-      min-height: 54px;
+      min-height: 58px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 600;
@@ -1153,19 +1201,33 @@
       color: var(--text);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(251, 207, 232, 0.18);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .social-card:hover {
       transform: translate3d(0, -2px, 0);
       background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(251, 207, 232, 0.42);
+      border-color: rgba(251, 207, 232, 0.45);
+      box-shadow: 0 10px 24px rgba(244, 114, 182, 0.18);
     }
 
     .social-left {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .social-text-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .social-followers {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent-soft);
+      opacity: 0.9;
     }
 
     .social-card svg {
@@ -1196,7 +1258,7 @@
       color: #166534;
     }
 
-    /* TV Blur + Box Grid Preview Modal */
+    /* TV Blur + Box Grid Preview Modal (Card Open Effect) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1445,53 +1507,7 @@
         grid-template-rows: repeat(6, 1fr);
       }
     }
-  
-  .card {
-      position: relative;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: linear-gradient(
-        135deg,
-        rgba(251, 207, 232, 0.85),
-        rgba(244, 114, 182, 0.75),
-        rgba(232, 121, 249, 0.8)
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .card:hover {
-      transform: translate3d(0, -4px, 0);
-      border-color: rgba(251, 207, 232, 0.55);
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        0 18px 38px rgba(0, 0, 0, 0.62),
-        0 0 26px rgba(244, 114, 182, 0.36),
-        0 0 48px rgba(232, 121, 249, 0.16);
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover h3 {
-      color: var(--accent-soft);
-      text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
-      transition: color 0.22s ease, text-shadow 0.22s ease;
-    }</style>
+  </style>
 </head>
 <body>
   <div class="sakura-cursor-dot" id="cursorDot" aria-hidden="true"></div>
@@ -1781,7 +1797,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
               </svg>
-              Facebook
+              <span class="social-text-stack">
+                <span>Facebook</span>
+                <span class="social-followers" id="fbFollowersText">1.2K Followers</span>
+              </span>
             </span>
             <img src="avatar.jpg" alt="Chanuka Sankalpa Facebook" class="social-profile-thumb" />
           </a>
@@ -1791,7 +1810,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
               </svg>
-              Instagram
+              <span class="social-text-stack">
+                <span>Instagram</span>
+                <span class="social-followers" id="igFollowersText">850 Followers</span>
+              </span>
             </span>
             <img src="avatar.jpg" alt="Chanuka Sankalpa Instagram" class="social-profile-thumb" />
           </a>
@@ -1824,7 +1846,7 @@
     </div>
   </div>
 
-  <!-- TV Blur + Box Grid Preview Modal -->
+  <!-- TV Blur + Box Grid Preview Modal (Card Open Effect) -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box" id="modalBox">
       <div class="tv-modal-scanlines" aria-hidden="true"></div>
@@ -1846,6 +1868,18 @@
 
   <script>
     const WA_PHONE = "94779197528";
+
+    // Edit your Facebook & Instagram follower counts here anytime
+    const SOCIAL_COUNTS = {
+      fb: "1.2K Followers",
+      ig: "850 Followers"
+    };
+
+    const fbFollowersEl = document.getElementById("fbFollowersText");
+    const igFollowersEl = document.getElementById("igFollowersText");
+    if (fbFollowersEl) fbFollowersEl.textContent = SOCIAL_COUNTS.fb;
+    if (igFollowersEl) igFollowersEl.textContent = SOCIAL_COUNTS.ig;
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // Light / Dark theme toggle
@@ -2172,7 +2206,7 @@
       for (let i = 0; i < 14; i++) spawnPetal(cx, cy, true);
     });
 
-    // Scroll reveal + progress + back to top
+    // Scroll reveal + progress + back to top + scroll-driven card motion
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -2186,6 +2220,36 @@
     );
     document.querySelectorAll(".reveal-item").forEach((el) => revealObserver.observe(el));
 
+    const motionCards = Array.from(document.querySelectorAll(".card"));
+    let scrollMotionRaf = null;
+
+    function updateCardsOnScroll() {
+      scrollMotionRaf = null;
+      const vh = window.innerHeight || 800;
+
+      motionCards.forEach((card, idx) => {
+        if (card.classList.contains("hidden-card")) return;
+        const rect = card.getBoundingClientRect();
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const clamped = Math.max(-1, Math.min(1, centerOffset));
+        const dir = idx % 2 === 0 ? 1 : -1;
+
+        const ty = (-clamped * 14 * dir).toFixed(2);
+        const tx = (clamped * 5 * dir).toFixed(2);
+        const rot = (clamped * 1.1 * dir).toFixed(2);
+
+        card.style.setProperty("--card-ty", `${ty}px`);
+        card.style.setProperty("--card-tx", `${tx}px`);
+        card.style.setProperty("--card-rot", `${rot}deg`);
+      });
+    }
+
+    function scheduleCardScrollMotion() {
+      if (!scrollMotionRaf) {
+        scrollMotionRaf = requestAnimationFrame(updateCardsOnScroll);
+      }
+    }
+
     const scrollProgress = document.getElementById("scrollProgress");
     const backToTopBtn = document.getElementById("backToTopBtn");
     window.addEventListener("scroll", () => {
@@ -2193,7 +2257,11 @@
       const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
       scrollProgress.style.width = `${pct}%`;
       backToTopBtn.classList.toggle("show", window.scrollY > 280);
-    });
+      scheduleCardScrollMotion();
+    }, { passive: true });
+    window.addEventListener("resize", scheduleCardScrollMotion, { passive: true });
+    updateCardsOnScroll();
+
     backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     // Category filter tabs for What I Do
@@ -2206,6 +2274,7 @@
           const match = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("hidden-card", !match);
         });
+        scheduleCardScrollMotion();
       });
     });
 
